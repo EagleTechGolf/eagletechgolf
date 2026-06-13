@@ -1,0 +1,2208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EagleTech Golf - Premium Golf Apparel, Gear & Accessories</title>
+    <meta name="description" content="Elevate your game with EagleTech Golf. Premium golf equipment, accessories, and apparel for golfers of all levels. Quality you can trust, style you'll love.">
+    <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="apple-touch-icon" href="/images/logo.png">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://eagletechgolf.org">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="EagleTech Golf - Premium Golf Apparel & Equipment">
+    <meta property="og:description" content="Premium golf equipment, accessories, and apparel for golfers of all levels. Quality you can trust, style you'll love.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://eagletechgolf.org">
+    <meta property="og:image" content="https://pub-629428d185ca4960a0a73c850d32294b.r2.dev/company_2448/images/939fa5d9-7560-42c9-b142-9c1c9d888709.png">
+    <meta property="og:site_name" content="EagleTech Golf">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="EagleTech Golf - Premium Golf Apparel & Equipment">
+    <meta name="twitter:description" content="Premium golf equipment, accessories, and apparel for golfers of all levels. Quality you can trust, style you'll love.">
+    <meta name="twitter:image" content="https://pub-629428d185ca4960a0a73c850d32294b.r2.dev/company_2448/images/939fa5d9-7560-42c9-b142-9c1c9d888709.png">
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["Organization", "Store"],
+      "name": "EagleTech Golf",
+      "url": "https://eagletechgolf.org",
+      "logo": "https://pub-629428d185ca4960a0a73c850d32294b.r2.dev/company_2448/images/939fa5d9-7560-42c9-b142-9c1c9d888709.png",
+      "description": "Premium golf apparel, GPS accessories, gloves, and performance gear for serious golfers. Shop the full catalog at EagleTech Golf.",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "EagleTech Golf Product Catalog",
+        "url": "https://eagletechgolf.org/catalog"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "Customer Service",
+        "email": "support@eagletech-golf.polsia.app"
+      },
+      "sameAs": []
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "EagleTech Golf",
+      "url": "https://eagletechgolf.org",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://eagletechgolf.org/catalog?search={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <!-- Facebook Pixel Loader -->
+    <script src="/js/fb-pixel.js" defer></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --green: #1B5E20;
+            --green-light: #2E8B57;
+            --gold: #D4A574;
+            --white: #FFFFFF;
+            --bg: #0F1419;
+            --bg-light: #1A1F2E;
+            --text: #E8E8E8;
+            --text-muted: #A8A8A8;
+            --border: #2A3640;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ========== NAVIGATION ========== */
+        header {
+            padding: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            background: rgba(15, 20, 25, 0.95);
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 48px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            color: var(--text-muted);
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .btn-nav {
+            background: var(--green);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-nav:hover {
+            background: var(--green-light);
+            transform: translateY(-2px);
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 24px;
+            color: var(--gold);
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-left: 16px;
+        }
+
+        .cart-icon:hover {
+            color: var(--white);
+            transform: scale(1.1);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--gold);
+            color: var(--bg);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        /* ========== SPRING SALE BANNER ========== */
+        .spring-banner {
+            background: linear-gradient(135deg, #1B5E20, #2E8B57);
+            border: 2px solid #D4A574;
+            border-radius: 10px;
+            padding: 16px 24px;
+            text-align: center;
+            margin-bottom: 8px;
+            margin-top: 24px;
+            box-shadow: 0 4px 20px rgba(27, 94, 32, 0.3);
+        }
+        .spring-banner .banner-eyebrow {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #D4A574;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .spring-banner h2 {
+            font-size: clamp(20px, 4vw, 28px);
+            color: #fff;
+            font-weight: 800;
+            margin-bottom: 6px;
+            font-family: 'Playfair Display', serif;
+        }
+        .spring-banner h2 .highlight {
+            color: #D4A574;
+        }
+        .spring-banner .promo-code {
+            display: inline-block;
+            background: rgba(212, 165, 116, 0.2);
+            border: 2px dashed #D4A574;
+            color: #D4A574;
+            font-family: 'Courier New', monospace;
+            font-size: 18px;
+            font-weight: 800;
+            padding: 6px 18px;
+            border-radius: 6px;
+            letter-spacing: 0.08em;
+            margin: 8px 0;
+        }
+        .spring-banner .urgency {
+            font-size: 12px;
+            color: rgba(255,255,255,0.75);
+            font-weight: 500;
+        }
+        .spring-banner .urgency span {
+            color: #FFD700;
+            font-weight: 700;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            padding: 48px 0 40px;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(212, 165, 116, 0.1);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 7vw, 64px);
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .hero h1 .highlight {
+            color: var(--gold);
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--green), var(--green-light));
+            color: var(--white);
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(27, 94, 32, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(212, 165, 116, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .trust-line {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 16px;
+        }
+
+        .trust-line span {
+            margin: 0 8px;
+        }
+
+        /* ========== HERO EMAIL CAPTURE ========== */
+        .hero-email-capture {
+            background: linear-gradient(135deg, rgba(27, 94, 32, 0.2), rgba(212, 165, 116, 0.15));
+            border: 2px solid var(--gold);
+            border-radius: 12px;
+            padding: 32px 40px;
+            margin: 40px auto 20px;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .discount-badge {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--bg);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-email-capture h3 {
+            font-size: 28px;
+            color: var(--white);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .capture-subtext {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .hero-subscribe-form {
+            display: flex;
+            gap: 12px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .hero-subscribe-form input {
+            flex: 1;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            color: var(--text);
+            padding: 16px 20px;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .hero-subscribe-form input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.15);
+        }
+
+        .btn-subscribe {
+            background: linear-gradient(135deg, var(--green), var(--green-light));
+            color: var(--white);
+            padding: 16px 32px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .btn-subscribe:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(27, 94, 32, 0.4);
+        }
+
+        .btn-subscribe:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .hero-form-message {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .hero-form-message.success {
+            background: rgba(46, 139, 87, 0.25);
+            color: #7FD8BE;
+            display: block;
+        }
+
+        .hero-form-message.error {
+            background: rgba(211, 47, 47, 0.25);
+            color: #FF9A9A;
+            display: block;
+        }
+
+        /* ========== SECTION ========== */
+        .section {
+            margin-bottom: 80px;
+            scroll-margin-top: 100px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-label {
+            font-size: 12px;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .section-header h2 {
+            font-size: clamp(32px, 5vw, 48px);
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            font-size: 16px;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ========== FEATURED PRODUCTS ========== */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .product-card {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(212, 165, 116, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: rgba(27, 94, 32, 0.1);
+        }
+
+        .product-info {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-info h3 {
+            font-size: 18px;
+            color: var(--white);
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .product-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--gold);
+            margin: 8px 0;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .product-rating .stars {
+            color: var(--gold);
+        }
+
+        .product-card .btn-primary {
+            width: 100%;
+            padding: 12px;
+            font-size: 14px;
+            margin-top: auto;
+        }
+
+        /* ========== PRODUCT CATEGORIES ========== */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .category-card {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 40px 32px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(212, 165, 116, 0.15);
+        }
+
+        .category-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .category-card h3 {
+            font-size: 24px;
+            color: var(--white);
+            margin-bottom: 12px;
+        }
+
+        .category-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .category-link {
+            display: inline-block;
+            margin-top: 16px;
+            color: var(--gold);
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .category-card:hover .category-link {
+            transform: translateX(4px);
+        }
+
+        /* ========== BRAND STORY ========== */
+        .brand-story {
+            background: linear-gradient(135deg, rgba(27, 94, 32, 0.15), rgba(212, 165, 116, 0.08));
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 80px 60px;
+            text-align: center;
+        }
+
+        .brand-story h2 {
+            font-size: clamp(36px, 5vw, 52px);
+            color: var(--white);
+            margin-bottom: 24px;
+        }
+
+        .brand-story p {
+            font-size: 18px;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 48px;
+            line-height: 1.8;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            margin-top: 60px;
+        }
+
+        .value-item {
+            text-align: center;
+        }
+
+        .value-icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .value-item h4 {
+            font-size: 18px;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .value-item p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ========== BLOG SECTION ========== */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .blog-card {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(212, 165, 116, 0.15);
+        }
+
+        .blog-card-header {
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.1), rgba(27, 94, 32, 0.1));
+            padding: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .blog-card-header h3 {
+            font-size: 18px;
+            color: var(--gold);
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .blog-card-meta {
+            display: flex;
+            gap: 12px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .blog-card-content {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-card-content p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            flex: 1;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .blog-card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .blog-tag {
+            background: rgba(212, 165, 116, 0.1);
+            color: var(--gold);
+            padding: 4px 10px;
+            border-radius: 16px;
+            font-size: 11px;
+            border: 1px solid rgba(212, 165, 116, 0.3);
+        }
+
+        .blog-read-more {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .blog-card:hover .blog-read-more {
+            transform: translateX(4px);
+        }
+
+        .blog-read-more::after {
+            content: ' →';
+        }
+
+        .blog-card-footer {
+            padding: 12px 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 768px) {
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ========== EMAIL CAPTURE ========== */
+        .newsletter-section {
+            background: var(--bg-light);
+            border: 2px solid var(--gold);
+            border-radius: 12px;
+            padding: 60px 40px;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .newsletter-section h2 {
+            font-size: 36px;
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+
+        .newsletter-section p {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 12px;
+            max-width: 500px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            min-width: 250px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 14px 20px;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.1);
+        }
+
+        .newsletter-form button {
+            background: linear-gradient(135deg, var(--green), var(--green-light));
+            color: var(--white);
+            padding: 14px 32px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .newsletter-form button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(27, 94, 32, 0.3);
+        }
+
+        .newsletter-form button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .form-message {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .form-message.success {
+            background: rgba(46, 139, 87, 0.2);
+            color: #7FD8BE;
+            display: block;
+        }
+
+        .form-message.error {
+            background: rgba(211, 47, 47, 0.2);
+            color: #FF9A9A;
+            display: block;
+        }
+
+        /* ========== SOCIAL PROOF ========== */
+        .social-proof {
+            padding: 60px 0;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .testimonial-card {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 32px;
+            transition: all 0.3s;
+        }
+
+        .testimonial-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-4px);
+        }
+
+        .stars {
+            color: var(--gold);
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+
+        .testimonial-text {
+            font-size: 15px;
+            color: var(--text);
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--green), var(--gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .author-info h5 {
+            font-size: 14px;
+            color: var(--white);
+            margin-bottom: 2px;
+        }
+
+        .author-info p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 60px 0 40px;
+            margin-top: 120px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand h3 {
+            font-size: 24px;
+            color: var(--white);
+            margin-bottom: 12px;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .footer-section h4 {
+            font-size: 14px;
+            color: var(--white);
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            font-size: 14px;
+            color: var(--text-muted);
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 32px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .footer-bottom a {
+            color: var(--gold);
+            transition: color 0.3s;
+        }
+
+        .footer-bottom a:hover {
+            color: var(--white);
+        }
+
+        /* ========== TRUST BAR ========== */
+        .trust-bar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 48px;
+            padding: 32px 24px;
+            background: linear-gradient(135deg, rgba(27, 94, 32, 0.1), rgba(212, 165, 116, 0.08));
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 60px;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .trust-icon {
+            font-size: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .trust-bar {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+
+        /* ========== WHOLESALE CTA ========== */
+        .wholesale-cta {
+            background: linear-gradient(135deg, rgba(27, 94, 32, 0.15), rgba(212, 165, 116, 0.1));
+            border: 2px solid var(--gold);
+            border-radius: 12px;
+            padding: 60px 40px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .wholesale-icon {
+            font-size: 64px;
+            margin-bottom: 24px;
+        }
+
+        .wholesale-cta h2 {
+            font-size: clamp(32px, 5vw, 42px);
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+
+        .wholesale-cta p {
+            font-size: 17px;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 32px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 40px 0 30px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+                margin-bottom: 16px;
+            }
+
+            .hero p {
+                font-size: 16px;
+                margin-bottom: 32px;
+            }
+
+            .hero-email-capture {
+                padding: 24px 20px;
+                margin-top: 32px !important;
+            }
+
+            .hero-subscribe-form {
+                flex-direction: column;
+            }
+
+            .hero-subscribe-form input {
+                width: 100%;
+            }
+
+            .btn-subscribe {
+                width: 100%;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .brand-story {
+                padding: 60px 32px;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-form input {
+                min-width: 100%;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-group {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+            }
+        }
+    </style>
+
+    <!-- Exit-intent popup + sticky bar styles -->
+    <style>
+        /* EXIT-INTENT POPUP */
+        #exitIntentOverlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.75);
+            z-index: 99998;
+            align-items: center;
+            justify-content: center;
+        }
+        #exitIntentOverlay.active {
+            display: flex;
+        }
+        #exitIntentModal {
+            background: var(--card);
+            border: 2px solid var(--gold);
+            border-radius: 16px;
+            padding: 40px 36px;
+            max-width: 480px;
+            width: calc(100% - 32px);
+            text-align: center;
+            position: relative;
+            box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+        }
+        #exitIntentModal .exit-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 24px;
+            cursor: pointer;
+            line-height: 1;
+        }
+        #exitIntentModal h2 {
+            font-size: 26px;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+        #exitIntentModal p {
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        #exitIntentModal .exit-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold), #b8860b);
+            color: var(--bg);
+            font-weight: 800;
+            font-size: 13px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            letter-spacing: 0.05em;
+            margin-bottom: 16px;
+        }
+        #exitIntentForm {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        #exitIntentForm input[type="email"] {
+            padding: 14px 16px;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            color: var(--white);
+            font-size: 15px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        #exitIntentForm input[type="email"]:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+        #exitIntentForm button[type="submit"] {
+            padding: 14px;
+            background: linear-gradient(135deg, var(--green), var(--green-light));
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        #exitIntentForm button[type="submit"]:hover { opacity: 0.9; }
+        #exitIntentMessage {
+            margin-top: 12px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        #exitIntentMessage.success { color: #7FD8BE; }
+        #exitIntentMessage.error { color: #FF9A9A; }
+        #exitIntentModal .skip-link {
+            display: block;
+            margin-top: 14px;
+            color: var(--text-muted);
+            font-size: 13px;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* STICKY BOTTOM BAR */
+        #stickyEmailBar {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #1a2e1a, #1a1a2e);
+            border-top: 2px solid var(--gold);
+            padding: 14px 24px;
+            z-index: 9999;
+            box-shadow: 0 -4px 24px rgba(0,0,0,0.5);
+        }
+        #stickyEmailBar.visible { display: block; }
+        #stickyEmailBar .bar-inner {
+            max-width: 700px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        #stickyEmailBar .bar-text {
+            flex: 1;
+            min-width: 160px;
+            font-size: 14px;
+            color: var(--white);
+            font-weight: 600;
+        }
+        #stickyEmailBar .bar-text span {
+            color: var(--gold);
+        }
+        #stickyBarForm {
+            display: flex;
+            gap: 10px;
+            flex: 2;
+            min-width: 240px;
+        }
+        #stickyBarEmail {
+            flex: 1;
+            padding: 10px 14px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--white);
+            font-size: 14px;
+        }
+        #stickyBarEmail::placeholder { color: rgba(255,255,255,0.45); }
+        #stickyBarEmail:focus { outline: none; border-color: var(--gold); }
+        #stickyBarSubmit {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, var(--green), var(--green-light));
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        #stickyBarClose {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 22px;
+            cursor: pointer;
+            line-height: 1;
+            padding: 4px;
+            flex-shrink: 0;
+        }
+        #stickyBarMessage {
+            width: 100%;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+        #stickyBarMessage.success { color: #7FD8BE; }
+        #stickyBarMessage.error { color: #FF9A9A; }
+
+        @media (max-width: 480px) {
+            #exitIntentModal { padding: 28px 20px; }
+            #exitIntentModal h2 { font-size: 20px; }
+            #stickyEmailBar .bar-text { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- EXIT-INTENT POPUP -->
+    <div id="exitIntentOverlay" role="dialog" aria-modal="true" aria-label="Special offer">
+        <div id="exitIntentModal">
+            <button class="exit-close" id="exitIntentClose" aria-label="Close">&times;</button>
+            <div class="exit-badge">🎁 Wait — Before You Go!</div>
+            <h2>Get 10% Off Your First Order</h2>
+            <p>Join the EagleTech Golf community. Get your exclusive discount code delivered instantly to your inbox.</p>
+            <form id="exitIntentForm">
+                <input type="email" id="exitIntentEmail" placeholder="Enter your email address" required autocomplete="email">
+                <button type="submit" id="exitIntentSubmit">Claim My 10% Discount →</button>
+            </form>
+            <div id="exitIntentMessage"></div>
+            <a class="skip-link" id="exitIntentSkip">No thanks, I'll pay full price</a>
+        </div>
+    </div>
+
+    <!-- STICKY BOTTOM EMAIL BAR (shows after 30% scroll) -->
+    <div id="stickyEmailBar">
+        <div class="bar-inner">
+            <div class="bar-text">🎁 <span>20% off</span> site-wide — code SPRING20</div>
+            <form id="stickyBarForm">
+                <input type="email" id="stickyBarEmail" placeholder="Your email address" required autocomplete="email">
+                <button type="submit" id="stickyBarSubmit">Get Discount</button>
+            </form>
+            <button id="stickyBarClose" aria-label="Close">×</button>
+        </div>
+        <div id="stickyBarMessage"></div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <header class="container">
+        <a href="/" class="logo">
+            <img src="/images/logo.png" alt="EagleTech Golf">
+        </a>
+        <nav class="nav-links">
+            <a href="#shop">Shop</a>
+            <a href="/blog">Blog</a>
+            <a href="#about">About</a>
+            <a href="#newsletter">Updates</a>
+            <a href="/corporate" style="color: var(--gold);">Corporate Orders</a>
+            <a href="/admin/products" class="btn-nav">Admin Dashboard</a>
+            <a href="/catalog" class="cart-icon" title="View Cart">
+                🛒
+                <span class="cart-badge" id="cart-count">0</span>
+            </a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- SPRING SALE BANNER -->
+        <div class="spring-banner">
+            <div class="banner-eyebrow">🌿 Limited Time Offer</div>
+            <h2>Spring Sale — <span class="highlight">20% Off</span> All Apparel</h2>
+            <div class="promo-code">SPRING20</div>
+            <div class="urgency">Use code at checkout &bull; <span>Ends May 31, 2026</span></div>
+        </div>
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <span class="hero-badge">🌿 Spring Sale — 20% Off Apparel</span>
+            <h1>Elevate Your Game with <span class="highlight">EagleTech Golf</span></h1>
+            <p>Premium golf equipment, accessories, and apparel designed for golfers of all levels. Where quality meets performance, and style meets substance.</p>
+
+            <div class="cta-group">
+                <a href="/catalog" class="btn-primary" style="display: inline-block; padding: 1.5rem 3rem; border-radius: 8px; background: linear-gradient(135deg, var(--green), var(--green-light)); color: var(--white); text-decoration: none; font-weight: 700; font-size: 20px; transition: all 0.3s; box-shadow: 0 8px 24px rgba(27, 94, 32, 0.4);">🛒 Shop Now →</a>
+                <a href="#featured" class="btn-secondary" style="display: inline-block; padding: 14px 30px;">Browse Featured Products</a>
+            </div>
+
+            <div class="trust-line">
+                <span>✓ Premium Quality</span>
+                <span>•</span>
+                <span>✓ Free Shipping $75+</span>
+                <span>•</span>
+                <span>✓ 30-Day Returns</span>
+            </div>
+
+            <!-- Email Capture - 10% Discount (moved below CTA) -->
+            <div class="hero-email-capture" style="margin-top: 48px;">
+                <div class="discount-badge">🎁 Special Offer</div>
+                <h3>Get 10% Off + Exclusive Access</h3>
+                <p class="capture-subtext">Join our community or use code <strong style="color:#D4A574;">SPRING20</strong> for 20% off your order</p>
+                <form id="heroSubscribeForm" class="hero-subscribe-form">
+                    <input type="email" id="heroEmail" name="email" placeholder="Enter your email" required>
+                    <button type="submit" class="btn-subscribe">Get My Discount</button>
+                </form>
+                <div id="heroFormMessage" class="hero-form-message"></div>
+            </div>
+        </section>
+
+        <!-- TRUST BAR -->
+        <section class="trust-bar">
+            <div class="trust-item">
+                <div class="trust-icon">🚚</div>
+                <span>Free Shipping on Orders $75+</span>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">↩️</div>
+                <span>30-Day Returns</span>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">💎</div>
+                <span>Premium Quality Materials</span>
+            </div>
+        </section>
+
+        <!-- FEATURED PRODUCTS -->
+        <section id="featured" class="section">
+            <div class="section-header">
+                <span class="section-label">Bestsellers</span>
+                <h2>Featured Products</h2>
+                <p>Our most popular products, trusted by golfers everywhere</p>
+            </div>
+
+            <div class="products-grid" id="featured-products">
+                <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-muted);">
+                    <p>Loading products...</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 48px;">
+                <a href="/catalog" class="btn-primary" style="display: inline-block; padding: 18px 48px; border-radius: 8px; background: linear-gradient(135deg, var(--green), var(--green-light)); color: var(--white); text-decoration: none; font-weight: 700; font-size: 18px; transition: all 0.3s; box-shadow: 0 8px 24px rgba(27, 94, 32, 0.4);">
+                    🛒 View All Products →
+                </a>
+            </div>
+        </section>
+
+        <!-- PRODUCT CATEGORIES -->
+        <section id="shop" class="section">
+            <div class="section-header">
+                <span class="section-label">Our Collections</span>
+                <h2>Shop by Category</h2>
+                <p>Discover premium golf products crafted for performance and style. Every piece designed to help you play your best.</p>
+            </div>
+
+            <div class="categories-grid">
+                <div class="category-card" onclick="window.location.href='/catalog?category=equipment'">
+                    <div class="category-icon">⛳</div>
+                    <h3>Golf Equipment</h3>
+                    <p>Premium drivers, irons, putters, and complete club sets. Engineered for precision and distance.</p>
+                    <span class="category-link">Explore Gear →</span>
+                </div>
+
+                <div class="category-card" onclick="window.location.href='/catalog?category=accessories'">
+                    <div class="category-icon">🎒</div>
+                    <h3>Accessories</h3>
+                    <p>Golf bags, gloves, balls, tees, and essentials. Everything you need for a perfect round.</p>
+                    <span class="category-link">Shop Accessories →</span>
+                </div>
+
+                <div class="category-card" onclick="window.location.href='/catalog?category=apparel'">
+                    <div class="category-icon">👕</div>
+                    <h3>Apparel</h3>
+                    <p>Performance polos, pants, shorts, and outerwear. Comfortable, stylish, and built for the course.</p>
+                    <span class="category-link">View Apparel →</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- BRAND STORY -->
+        <section id="about" class="section">
+            <div class="brand-story">
+                <h2>Built by Golfers, for Golfers</h2>
+                <p>EagleTech Golf was founded on a simple belief: every golfer deserves access to premium equipment and apparel that enhances their game. We're building a brand that combines quality craftsmanship, innovative design, and community-driven values.</p>
+
+                <div class="values-grid">
+                    <div class="value-item">
+                        <div class="value-icon">💎</div>
+                        <h4>Quality</h4>
+                        <p>Premium materials and craftsmanship in every product</p>
+                    </div>
+
+                    <div class="value-item">
+                        <div class="value-icon">🤝</div>
+                        <h4>Community</h4>
+                        <p>Built by golfers who understand the game</p>
+                    </div>
+
+                    <div class="value-item">
+                        <div class="value-icon">⚡</div>
+                        <h4>Innovation</h4>
+                        <p>Modern design meets performance technology</p>
+                    </div>
+
+                    <div class="value-item">
+                        <div class="value-icon">✓</div>
+                        <h4>Trust</h4>
+                        <p>Products you can rely on, round after round</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOG SECTION -->
+        <section id="blog" class="section">
+            <div class="section-header">
+                <span class="section-label">Expert Insights</span>
+                <h2>Latest from the Blog</h2>
+                <p>Expert tips, buying guides, and equipment reviews to master your game</p>
+            </div>
+
+            <div class="blog-grid" id="blog-articles">
+                <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-muted);">
+                    <p>Loading articles...</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="/blog" class="btn-primary" style="display: inline-block; padding: 12px 32px; border-radius: 6px; background: var(--green); color: var(--white); text-decoration: none; font-weight: 600; transition: all 0.3s;">
+                    Read All Articles →
+                </a>
+            </div>
+        </section>
+
+        <!-- EMAIL NEWSLETTER -->
+        <section id="newsletter" class="section">
+            <div class="newsletter-section">
+                <h2>Be the First to Know</h2>
+                <p>Join our community and get exclusive updates on new product launches, special offers, and golf tips delivered to your inbox.</p>
+
+                <form class="newsletter-form" id="newsletterForm" onsubmit="handleNewsletterSubmit(event)">
+                    <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                    <button type="submit">Get Updates</button>
+                </form>
+                <div id="newsletterMessage" class="form-message"></div>
+            </div>
+        </section>
+
+        <!-- SOCIAL PROOF -->
+        <section class="section social-proof">
+            <div class="section-header">
+                <span class="section-label">What Golfers Say</span>
+                <h2>Trusted by the Community</h2>
+                <p id="testimonials-subtitle">Join thousands of golfers who trust EagleTech Golf for their game.</p>
+            </div>
+
+            <div class="testimonials-grid" id="testimonials-grid">
+                <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-muted);">
+                    <p>Loading testimonials...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOTTOM CTA -->
+        <section class="section">
+            <div style="text-align: center; padding: 80px 40px; background: linear-gradient(135deg, rgba(27, 94, 32, 0.2), rgba(212, 165, 116, 0.15)); border: 2px solid var(--gold); border-radius: 12px; margin-bottom: 80px;">
+                <h2 style="font-size: clamp(32px, 5vw, 42px); color: var(--white); margin-bottom: 20px;">Ready to Elevate Your Game?</h2>
+                <p style="font-size: 18px; color: var(--text-muted); margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto;">Explore our full collection of premium golf equipment, accessories, and apparel.</p>
+                <a href="/catalog" class="btn-primary" style="display: inline-block; padding: 18px 48px; border-radius: 8px; background: linear-gradient(135deg, var(--green), var(--green-light)); color: var(--white); text-decoration: none; font-weight: 700; font-size: 18px; transition: all 0.3s; box-shadow: 0 8px 24px rgba(27, 94, 32, 0.4);">🛒 Shop Now →</a>
+            </div>
+        </section>
+
+        <!-- WHOLESALE CTA -->
+        <section class="section">
+            <div class="wholesale-cta">
+                <div class="wholesale-icon">🏌️</div>
+                <h2>Pro Shop Partnerships</h2>
+                <p>Outfit your pro shop with premium EagleTech Golf products. Competitive wholesale pricing, reliable fulfillment, and quality your members will love.</p>
+                <a href="mailto:eagletechgolf@polsia.app?subject=Wholesale Inquiry" class="btn-primary" style="display: inline-block; padding: 16px 32px; margin-top: 24px;">Request Wholesale Pricing</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="container">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="/" style="display:inline-block;margin-bottom:12px;">
+                    <img src="/images/logo.png" alt="EagleTech Golf" style="height:56px;width:auto;">
+                </a>
+                <p>Premium golf equipment, accessories, and apparel for golfers of all levels. Elevate your game with quality you can trust.</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="#shop">Golf Equipment</a></li>
+                    <li><a href="#shop">Accessories</a></li>
+                    <li><a href="#shop">Apparel</a></li>
+                    <li><a href="#newsletter">New Arrivals</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#newsletter">Contact</a></li>
+                    <li><a href="#newsletter">Newsletter</a></li>
+                    <li><a href="/admin/products">Admin</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#newsletter">Shipping Info</a></li>
+                    <li><a href="#newsletter">Returns</a></li>
+                    <li><a href="#newsletter">Size Guide</a></li>
+                    <li><a href="#newsletter">FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 EagleTech Golf. Farmingdale, NY. | <a href="/admin/products">Admin Dashboard</a></p>
+        </div>
+    </footer>
+
+    <script>
+    // Hero discount form submission
+    async function handleHeroSubscribe(event) {
+        event.preventDefault();
+
+        const messageDiv = document.getElementById('heroFormMessage');
+        const submitBtn = event.target.querySelector('button');
+        const emailInput = document.getElementById('heroEmail');
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Subscribing...';
+
+        try {
+            const response = await fetch('/api/subscribers', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: emailInput.value, source: 'landing_hero_discount' })
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                messageDiv.textContent = data.message || '✓ Success! Check your email for your discount code.';
+                messageDiv.className = 'hero-form-message success';
+                messageDiv.style.display = 'block';
+                emailInput.value = '';
+                submitBtn.textContent = '✓ Sent!';
+            } else {
+                messageDiv.textContent = data.error || 'Failed to subscribe. Please try again.';
+                messageDiv.className = 'hero-form-message error';
+                messageDiv.style.display = 'block';
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Get My Discount';
+            }
+        } catch (err) {
+            messageDiv.textContent = 'Network error. Please try again.';
+            messageDiv.className = 'hero-form-message error';
+            messageDiv.style.display = 'block';
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Get My Discount';
+        }
+    }
+
+    // Newsletter form submission
+    async function handleNewsletterSubmit(event) {
+        event.preventDefault();
+
+        const messageDiv = document.getElementById('newsletterMessage');
+        const submitBtn = event.target.querySelector('button');
+        const emailInput = document.getElementById('email');
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Subscribing...';
+
+        try {
+            const response = await fetch('/api/newsletter', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: emailInput.value, source: 'landing_page_newsletter' })
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                messageDiv.textContent = data.message || '✓ Subscribed! You\'ll hear from us soon.';
+                messageDiv.className = 'form-message success';
+                messageDiv.style.display = 'block';
+                emailInput.value = '';
+                submitBtn.textContent = '✓ Subscribed!';
+                setTimeout(() => {
+                    messageDiv.style.display = 'none';
+                    messageDiv.className = 'form-message';
+                }, 5000);
+            } else {
+                const error = await response.json();
+                messageDiv.textContent = error.error || 'Failed to subscribe. Please try again.';
+                messageDiv.className = 'form-message error';
+                messageDiv.style.display = 'block';
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Get Updates';
+            }
+        } catch (err) {
+            messageDiv.textContent = 'Network error. Please try again.';
+            messageDiv.className = 'form-message error';
+            messageDiv.style.display = 'block';
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Get Updates';
+        }
+    }
+
+    // Attach event listener to hero form
+    document.getElementById('heroSubscribeForm').addEventListener('submit', handleHeroSubscribe);
+
+    // Update cart count
+    function updateCartCount() {
+        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        const cartBadge = document.getElementById('cart-count');
+        if (cartBadge) {
+            const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+            cartBadge.textContent = totalItems;
+        }
+    }
+
+    // Add to cart from homepage
+    function addToCartFromHomepage(productId, productName, priceCents, imageUrl, slug, btnEl) {
+        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+
+        // Check if product already in cart
+        const existingItem = cart.find(item => item.id === productId);
+
+        if (existingItem) {
+            existingItem.quantity = (existingItem.quantity || 1) + 1;
+        } else {
+            cart.push({
+                id: productId,
+                name: productName,
+                price: priceCents / 100,
+                price_cents: priceCents,
+                image: imageUrl,
+                slug: slug,
+                quantity: 1
+            });
+        }
+
+        localStorage.setItem('cart', JSON.stringify(cart));
+        updateCartCount();
+
+        // Visual feedback
+        const btn = btnEl || event.target;
+        const originalText = btn.textContent;
+        btn.textContent = '✓ Added!';
+        btn.style.background = 'var(--gold)';
+        setTimeout(() => {
+            btn.textContent = originalText;
+            btn.style.background = '';
+        }, 1500);
+
+        // Track event
+        fetch('/api/track', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                event: 'add_to_cart',
+                path: window.location.pathname,
+                metadata: { product_id: productId, product_name: productName, price_usd: priceCents / 100, source: 'homepage_featured' }
+            })
+        }).catch(err => console.log('Track error:', err));
+
+        // Facebook Pixel: AddToCart
+        if (typeof window.fbTrack === 'function') {
+            window.fbTrack('AddToCart', {
+                content_ids: [productId],
+                content_name: productName,
+                content_type: 'product',
+                value: priceCents / 100,
+                currency: 'USD'
+            });
+        }
+    }
+
+    // Load featured products
+    async function loadFeaturedProducts() {
+        try {
+            const response = await fetch('/api/products/featured');
+            const products = await response.json();
+
+            const productsGrid = document.getElementById('featured-products');
+            productsGrid.innerHTML = '';
+
+            if (products.length === 0) {
+                productsGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">Products coming soon!</p>';
+                return;
+            }
+
+            products.forEach(product => {
+                const priceUsd = (product.price_cents / 100).toFixed(2);
+                const avgRating = parseFloat(product.avg_rating) || 0;
+                const reviewCount = parseInt(product.review_count) || 0;
+                const stars = '★'.repeat(Math.round(avgRating)) + '☆'.repeat(5 - Math.round(avgRating));
+
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <img src="${escapeHtml(product.image_url)}" alt="${escapeHtml(product.name)}" class="product-image" loading="lazy" onclick="window.location.href='/product/${product.slug}'" style="cursor: pointer;">
+                    <div class="product-info">
+                        <h3 onclick="window.location.href='/product/${product.slug}'" style="cursor: pointer;">${escapeHtml(product.name)}</h3>
+                        <div class="product-price" style="font-size: 28px; font-weight: 800; margin: 12px 0;">$${priceUsd}</div>
+                        ${reviewCount > 0 ? `
+                        <div class="product-rating">
+                            <span class="stars">${stars}</span>
+                            <span>(${reviewCount})</span>
+                        </div>
+                        ` : '<div style="height: 24px;"></div>'}
+                        <button class="btn-primary" onclick="addToCartFromHomepage('${product.id}', '${escapeHtml(product.name)}', ${product.price_cents}, '${escapeHtml(product.image_url)}', '${product.slug}', this)" style="margin-top: 12px; font-size: 15px; font-weight: 700; width: 100%; cursor: pointer;">🛒 Add to Cart</button>
+                    </div>
+                `;
+
+                productsGrid.appendChild(card);
+
+                // Track product_view for each featured product shown
+                fetch('/api/track', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        event: 'product_view',
+                        path: window.location.pathname,
+                        metadata: { product_id: product.id, product_name: product.name, source: 'homepage_featured' }
+                    })
+                }).catch(() => {});
+
+                // Facebook Pixel: ViewContent for each product displayed
+                if (typeof window.fbTrack === 'function') {
+                    window.fbTrack('ViewContent', {
+                        content_ids: [product.id],
+                        content_name: product.name,
+                        content_type: 'product',
+                        value: product.price_cents / 100,
+                        currency: 'USD'
+                    });
+                }
+            });
+        } catch (err) {
+            console.error('Error loading featured products:', err);
+            document.getElementById('featured-products').innerHTML =
+                '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">Unable to load products</p>';
+        }
+    }
+
+    // Load blog articles
+    async function loadBlogArticles() {
+        try {
+            const response = await fetch('/api/blog/articles');
+            const articles = await response.json();
+
+            const blogGrid = document.getElementById('blog-articles');
+            blogGrid.innerHTML = '';
+
+            // Show only 2 most recent articles
+            const recentArticles = articles.slice(0, 2);
+
+            if (recentArticles.length === 0) {
+                blogGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">Articles coming soon!</p>';
+                return;
+            }
+
+            recentArticles.forEach(article => {
+                const date = new Date(article.publishedDate);
+                const formattedDate = date.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric'
+                });
+
+                const card = document.createElement('article');
+                card.className = 'blog-card';
+                card.style.cursor = 'pointer';
+                card.innerHTML = `
+                    <div class="blog-card-header">
+                        <h3>${escapeHtml(article.title)}</h3>
+                        <div class="blog-card-meta">
+                            <span>${escapeHtml(article.author)}</span>
+                            <span>${formattedDate}</span>
+                        </div>
+                    </div>
+                    <div class="blog-card-content">
+                        <p>${escapeHtml(article.excerpt)}</p>
+                        <div class="blog-card-tags">
+                            ${article.keywords.slice(0, 2).map(tag =>
+                                `<span class="blog-tag">${escapeHtml(tag)}</span>`
+                            ).join('')}
+                        </div>
+                        <a href="/blog/${article.slug}" class="blog-read-more">Read Article</a>
+                    </div>
+                    <div class="blog-card-footer">
+                        <span>${article.readTime}</span>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => {
+                    window.location.href = `/blog/${article.slug}`;
+                });
+
+                blogGrid.appendChild(card);
+            });
+        } catch (err) {
+            console.error('Error loading blog articles:', err);
+            document.getElementById('blog-articles').innerHTML =
+                '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">Unable to load articles</p>';
+        }
+    }
+
+    // Load testimonials from database
+    async function loadTestimonials() {
+        try {
+            const response = await fetch('/api/homepage/testimonials');
+            const data = await response.json();
+
+            const testimonialsGrid = document.getElementById('testimonials-grid');
+            const subtitle = document.getElementById('testimonials-subtitle');
+
+            // Update subtitle with real stats
+            if (data.total_reviews > 0) {
+                subtitle.textContent = `${data.avg_rating}⭐ average from ${data.total_reviews} verified reviews`;
+            }
+
+            testimonialsGrid.innerHTML = '';
+
+            if (data.testimonials.length === 0) {
+                testimonialsGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">Reviews coming soon!</p>';
+                return;
+            }
+
+            data.testimonials.forEach(testimonial => {
+                const stars = '★'.repeat(testimonial.rating);
+                const initials = testimonial.reviewer_name.split(' ').map(n => n[0]).join('').toUpperCase();
+
+                const card = document.createElement('div');
+                card.className = 'testimonial-card';
+                card.innerHTML = `
+                    <div class="stars">${stars}</div>
+                    <p class="testimonial-text">"${escapeHtml(testimonial.body)}"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">${initials}</div>
+                        <div class="author-info">
+                            <h5>${escapeHtml(testimonial.reviewer_name)}</h5>
+                            <p>${escapeHtml(testimonial.product_name)}</p>
+                        </div>
+                    </div>
+                `;
+
+                testimonialsGrid.appendChild(card);
+            });
+        } catch (err) {
+            console.error('Error loading testimonials:', err);
+            document.getElementById('testimonials-grid').innerHTML =
+                '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">Unable to load testimonials</p>';
+        }
+    }
+
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    // Load content when DOM is ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+            loadFeaturedProducts();
+            loadBlogArticles();
+            loadTestimonials();
+            updateCartCount();
+        });
+    } else {
+        loadFeaturedProducts();
+        loadBlogArticles();
+        loadTestimonials();
+        updateCartCount();
+    }
+
+    // Update cart count when storage changes (e.g., from product pages)
+    window.addEventListener('storage', updateCartCount);
+
+    // ========== EMAIL CAPTURE HELPERS ==========
+
+    async function submitEmailCapture(email, source, btnEl, msgEl, successText) {
+        btnEl.disabled = true;
+        var origText = btnEl.textContent;
+        btnEl.textContent = 'Subscribing...';
+        msgEl.className = '';
+        msgEl.textContent = '';
+        msgEl.style.display = '';
+
+        try {
+            var response = await fetch((window.APP_ORIGIN || '') + '/api/subscribers', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: email, source: source })
+            });
+            var data = await response.json();
+            if (response.ok) {
+                msgEl.textContent = data.message || successText;
+                msgEl.className = 'success';
+                msgEl.style.display = 'block';
+                return true;
+            } else {
+                msgEl.textContent = data.error || 'Failed to subscribe. Please try again.';
+                msgEl.className = 'error';
+                msgEl.style.display = 'block';
+                btnEl.disabled = false;
+                btnEl.textContent = origText;
+                return false;
+            }
+        } catch (err) {
+            msgEl.textContent = 'Network error. Please try again.';
+            msgEl.className = 'error';
+            msgEl.style.display = 'block';
+            btnEl.disabled = false;
+            btnEl.textContent = origText;
+            return false;
+        }
+    }
+
+    // ========== EXIT-INTENT POPUP ==========
+    (function() {
+        var overlay = document.getElementById('exitIntentOverlay');
+        var form = document.getElementById('exitIntentForm');
+        var emailInput = document.getElementById('exitIntentEmail');
+        var submitBtn = document.getElementById('exitIntentSubmit');
+        var msgEl = document.getElementById('exitIntentMessage');
+        var closeBtn = document.getElementById('exitIntentClose');
+        var skipLink = document.getElementById('exitIntentSkip');
+
+        // Don't show if already dismissed or subscribed this session
+        var DISMISS_KEY = 'eagletechgolf_exitintent_v1';
+        if (sessionStorage.getItem(DISMISS_KEY)) return;
+
+        var shown = false;
+        function showPopup() {
+            if (shown) return;
+            if (sessionStorage.getItem(DISMISS_KEY)) return;
+            shown = true;
+            overlay.classList.add('active');
+            if (emailInput) emailInput.focus();
+        }
+
+        function dismissPopup() {
+            overlay.classList.remove('active');
+            sessionStorage.setItem(DISMISS_KEY, '1');
+        }
+
+        // Trigger 1: Mouse leaves viewport toward top (desktop)
+        document.addEventListener('mouseleave', function(e) {
+            if (e.clientY < 20) showPopup();
+        });
+
+        // Trigger 2: 25-second timer fallback (mobile-friendly)
+        var timer = setTimeout(function() {
+            if (!shown) showPopup();
+        }, 25000);
+
+        // Trigger 3: Back button intent (mobile)
+        window.addEventListener('beforeunload', function() {
+            clearTimeout(timer);
+        });
+
+        // Close / dismiss
+        closeBtn && closeBtn.addEventListener('click', dismissPopup);
+        skipLink && skipLink.addEventListener('click', dismissPopup);
+        overlay.addEventListener('click', function(e) {
+            if (e.target === overlay) dismissPopup();
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') dismissPopup();
+        });
+
+        // Submit
+        form && form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            var email = emailInput.value.trim();
+            var success = await submitEmailCapture(
+                email, 'exit_intent_popup',
+                submitBtn, msgEl,
+                '✓ Discount code sent! Check your inbox.'
+            );
+            if (success) {
+                submitBtn.textContent = '✓ Sent!';
+                setTimeout(function() {
+                    sessionStorage.setItem(DISMISS_KEY, '1');
+                    overlay.classList.remove('active');
+                }, 2500);
+            }
+        });
+    })();
+
+    // ========== STICKY BOTTOM EMAIL BAR ==========
+    (function() {
+        var bar = document.getElementById('stickyEmailBar');
+        var form = document.getElementById('stickyBarForm');
+        var emailInput = document.getElementById('stickyBarEmail');
+        var submitBtn = document.getElementById('stickyBarSubmit');
+        var msgEl = document.getElementById('stickyBarMessage');
+        var closeBtn = document.getElementById('stickyBarClose');
+
+        var BAR_DISMISS_KEY = 'eagletechgolf_stickybar_v1';
+        if (localStorage.getItem(BAR_DISMISS_KEY)) return;
+
+        var barShown = false;
+        function checkScroll() {
+            if (barShown) return;
+            var scrollPct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+            if (scrollPct >= 30) {
+                barShown = true;
+                bar.classList.add('visible');
+                window.removeEventListener('scroll', checkScroll);
+            }
+        }
+        window.addEventListener('scroll', checkScroll, { passive: true });
+
+        closeBtn && closeBtn.addEventListener('click', function() {
+            bar.classList.remove('visible');
+            localStorage.setItem(BAR_DISMISS_KEY, '1');
+        });
+
+        form && form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            var email = emailInput.value.trim();
+            var success = await submitEmailCapture(
+                email, 'sticky_bar',
+                submitBtn, msgEl,
+                '✓ Discount code sent! Check your inbox.'
+            );
+            if (success) {
+                submitBtn.textContent = '✓ Done!';
+                localStorage.setItem(BAR_DISMISS_KEY, '1');
+                setTimeout(function() {
+                    bar.classList.remove('visible');
+                }, 3000);
+            }
+        });
+    })();
+
+    // Analytics
+    (function() {
+        var slug = 'eagletechos';
+        if (!slug) return;
+        var vid = localStorage.getItem('polsia_vid');
+        if (!vid) {
+            vid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                var r = Math.random() * 16 | 0;
+                return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+            });
+            localStorage.setItem('polsia_vid', vid);
+        }
+        new Image().src = 'https://polsia.com/api/beacon/pixel?s=' + encodeURIComponent(slug) + '&v=' + encodeURIComponent(vid);
+    })();
+    </script>
+<script src="/js/payment-banner.js"></script>
+</body>
+</html>

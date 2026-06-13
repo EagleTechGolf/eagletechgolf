@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin: Bay Booking System - EagleTech Golf</title>
+    <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="apple-touch-icon" href="/images/logo.png">
+    <meta name="robots" content="noindex, nofollow">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --green: #10B981;
+            --green-dark: #059669;
+            --green-light: #34D399;
+            --red: #EF4444;
+            --bg: #0A0A0A;
+            --bg-card: #141414;
+            --bg-card-hover: #1A1A1A;
+            --text: #F5F5F5;
+            --text-muted: #9CA3AF;
+            --border: #222;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav {
+            display: flex;
+            gap: 24px;
+            margin-left: 32px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--green);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 22px;
+            color: var(--text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--green);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--green);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            background: var(--green-light);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .btn-danger {
+            background: var(--red);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #DC2626;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 24px;
+        }
+
+        .main {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .card h2 {
+            margin-bottom: 16px;
+            font-size: 18px;
+        }
+
+        /* Calendar View */
+        .calendar-container {
+            margin-bottom: 24px;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding: 12px;
+            background: var(--bg-card-hover);
+            border-radius: 8px;
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 8px;
+        }
+
+        .calendar-nav button {
+            padding: 6px 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text);
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .calendar-nav button:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .calendar-nav button.active {
+            background: var(--green);
+            color: #000;
+            border-color: var(--green);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .calendar-day-header {
+            text-align: center;
+            font-weight: 600;
+            font-size: 12px;
+            color: var(--text-muted);
+            padding: 8px;
+        }
+
+        .calendar-day {
+            background: var(--bg-card-hover);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px;
+            min-height: 100px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .calendar-day:hover {
+            border-color: var(--green);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .calendar-day.other-month {
+            opacity: 0.3;
+        }
+
+        .day-number {
+            font-weight: 600;
+            margin-bottom: 4px;
+            font-size: 12px;
+        }
+
+        .day-bookings {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* Bookings List */
+        .bookings-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .booking-item {
+            background: var(--bg-card-hover);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .booking-info {
+            flex: 1;
+            font-size: 13px;
+        }
+
+        .booking-customer {
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .booking-time {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .booking-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .booking-actions button {
+            padding: 4px 8px;
+            border: none;
+            border-radius: 4px;
+            background: var(--bg-card);
+            color: var(--text);
+            font-size: 11px;
+            cursor: pointer;
+            border: 1px solid var(--border);
+        }
+
+        .booking-actions button:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .booking-actions button.delete:hover {
+            background: var(--red);
+            border-color: var(--red);
+        }
+
+        /* Revenue Summary */
+        .revenue-summary {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .revenue-card {
+            background: var(--bg-card-hover);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .revenue-label {
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .revenue-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--green);
+        }
+
+        .revenue-sublabel {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--bg-card-hover);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--green);
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.1);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .modal-header h3 {
+            font-size: 18px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .modal-close:hover {
+            color: var(--green);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .sidebar-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .sidebar-card h3 {
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .sidebar-stat {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        .sidebar-stat:last-child {
+            border-bottom: none;
+        }
+
+        .sidebar-stat-value {
+            font-weight: 600;
+            color: var(--green);
+        }
+
+        @media (max-width: 900px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+
+            .revenue-summary {
+                grid-template-columns: 1fr;
+            }
+
+            .calendar-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .calendar-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .booking-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .booking-actions {
+                margin-top: 8px;
+            }
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--green);
+            color: #000;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            animation: slideIn 0.3s ease-out;
+            z-index: 2000;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-left">
+                <a href="/" class="logo"><img src="/images/logo.png" alt="EagleTech Golf" style="height:44px;width:auto;display:block;"></a>
+                <nav>
+                    <a href="/dashboard" class="active">Bookings</a>
+                    <a href="/customers">Customers</a>
+                    <a href="/admin/products">Products</a>
+                </nav>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-primary" onclick="openBookingModal()">+ New Booking</button>
+                <button class="btn btn-secondary" onclick="loadPage('/')">Home</button>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="main">
+                <!-- Calendar View -->
+                <div class="card calendar-container">
+                    <div class="calendar-header">
+                        <h2>Calendar</h2>
+                        <div class="calendar-nav">
+                            <button class="active" onclick="setView('day')">Day</button>
+                            <button onclick="setView('week')">Week</button>
+                            <button onclick="prevPeriod()">← Prev</button>
+                            <button onclick="today()">Today</button>
+                            <button onclick="nextPeriod()">Next →</button>
+                        </div>
+                    </div>
+                    <div id="calendar-view"></div>
+                </div>
+
+                <!-- Revenue Summary -->
+                <div class="card">
+                    <h2>Revenue Summary</h2>
+                    <div class="revenue-summary" id="revenue-summary">
+                        <div class="revenue-card">
+                            <div class="revenue-label">Today's Revenue</div>
+                            <div class="revenue-value" id="today-revenue">$0.00</div>
+                            <div class="revenue-sublabel" id="today-bookings">0 bookings</div>
+                        </div>
+                        <div class="revenue-card">
+                            <div class="revenue-label">This Week</div>
+                            <div class="revenue-value" id="week-revenue">$0.00</div>
+                            <div class="revenue-sublabel" id="week-bookings">0 bookings</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Today's Bookings -->
+                <div class="card">
+                    <h2>Today's Bookings</h2>
+                    <div class="bookings-list" id="bookings-list">
+                        <p style="color: var(--text-muted);">Loading bookings...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <!-- Quick Stats -->
+                <div class="sidebar-card">
+                    <h3>Quick Stats</h3>
+                    <div class="sidebar-stat">
+                        <span>Total Bookings (Today)</span>
+                        <span class="sidebar-stat-value" id="stat-today-count">0</span>
+                    </div>
+                    <div class="sidebar-stat">
+                        <span>Avg Price</span>
+                        <span class="sidebar-stat-value" id="stat-avg-price">$0.00</span>
+                    </div>
+                    <div class="sidebar-stat">
+                        <span>Active Bays</span>
+                        <span class="sidebar-stat-value" id="stat-active-bays">0</span>
+                    </div>
+                </div>
+
+                <!-- Customer Stats -->
+                <div class="sidebar-card">
+                    <h3>Customer Stats</h3>
+                    <div class="sidebar-stat">
+                        <span>Total Customers</span>
+                        <span class="sidebar-stat-value" id="stat-total-customers">0</span>
+                    </div>
+                    <div class="sidebar-stat">
+                        <span>Active This Month</span>
+                        <span class="sidebar-stat-value" id="stat-active-customers">0</span>
+                    </div>
+                    <div class="sidebar-stat">
+                        <span>New This Month</span>
+                        <span class="sidebar-stat-value" id="stat-new-customers">0</span>
+                    </div>
+                    <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);">
+                        <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Active by Tier</div>
+                        <div class="sidebar-stat">
+                            <span>Standard</span>
+                            <span class="sidebar-stat-value" id="stat-tier-standard">0</span>
+                        </div>
+                        <div class="sidebar-stat">
+                            <span>Premium</span>
+                            <span class="sidebar-stat-value" id="stat-tier-premium">0</span>
+                        </div>
+                        <div class="sidebar-stat">
+                            <span>VIP</span>
+                            <span class="sidebar-stat-value" id="stat-tier-vip">0</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary" onclick="window.location.href='/customers'" style="width: 100%; margin-top: 16px;">View All Customers</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="booking-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">New Booking</h3>
+                <button class="modal-close" onclick="closeBookingModal()">×</button>
+            </div>
+            <form onsubmit="handleBookingSubmit(event)">
+                <div class="form-group">
+                    <label>Customer Name *</label>
+                    <input type="text" id="customer-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Bay Number *</label>
+                    <input type="number" id="bay-number" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Start Time *</label>
+                    <input type="datetime-local" id="start-time" required>
+                </div>
+                <div class="form-group">
+                    <label>End Time *</label>
+                    <input type="datetime-local" id="end-time" required>
+                </div>
+                <div class="form-group">
+                    <label>Price ($)</label>
+                    <input type="number" id="price" min="0" step="0.01" value="0">
+                </div>
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea id="notes" rows="3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Booking</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeBookingModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let currentDate = new Date();
+        let currentView = 'day';
+        let bookings = [];
+        let editingBookingId = null;
+
+        // Load customer stats
+        async function loadCustomerStats() {
+            try {
+                const response = await fetch('/api/customers/stats');
+                const stats = await response.json();
+
+                document.getElementById('stat-total-customers').textContent = stats.totalCustomers || 0;
+                document.getElementById('stat-new-customers').textContent = stats.newThisMonth || 0;
+
+                const activeCount = Object.values(stats.activeByTier || {}).reduce((sum, count) => sum + count, 0);
+                document.getElementById('stat-active-customers').textContent = activeCount;
+
+                document.getElementById('stat-tier-standard').textContent = stats.activeByTier?.standard || 0;
+                document.getElementById('stat-tier-premium').textContent = stats.activeByTier?.premium || 0;
+                document.getElementById('stat-tier-vip').textContent = stats.activeByTier?.vip || 0;
+            } catch (err) {
+                console.error('Error loading customer stats:', err);
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadBookings();
+            renderCalendar();
+            updateRevenueSummary();
+            loadCustomerStats();
+            setInterval(() => {
+                loadBookings();
+                updateRevenueSummary();
+                loadCustomerStats();
+            }, 30000); // Refresh every 30 seconds
+        });
+
+        // Set calendar view
+        function setView(view) {
+            currentView = view;
+            document.querySelectorAll('.calendar-nav button').forEach((btn, i) => {
+                btn.classList.remove('active');
+                if (i === ['day', 'week'].indexOf(view)) btn.classList.add('active');
+            });
+            renderCalendar();
+        }
+
+        // Navigate calendar
+        function prevPeriod() {
+            if (currentView === 'day') {
+                currentDate.setDate(currentDate.getDate() - 1);
+            } else {
+                currentDate.setDate(currentDate.getDate() - 7);
+            }
+            renderCalendar();
+        }
+
+        function nextPeriod() {
+            if (currentView === 'day') {
+                currentDate.setDate(currentDate.getDate() + 1);
+            } else {
+                currentDate.setDate(currentDate.getDate() + 7);
+            }
+            renderCalendar();
+        }
+
+        function today() {
+            currentDate = new Date();
+            renderCalendar();
+        }
+
+        // Render calendar
+        function renderCalendar() {
+            const container = document.getElementById('calendar-view');
+
+            if (currentView === 'day') {
+                renderDayView(container);
+            } else {
+                renderWeekView(container);
+            }
+        }
+
+        function renderDayView(container) {
+            const start = new Date(currentDate);
+            start.setHours(0, 0, 0, 0);
+            const end = new Date(start);
+            end.setDate(end.getDate() + 1);
+
+            const dayBookings = bookings.filter(b => {
+                const bStart = new Date(b.start_time);
+                return bStart >= start && bStart < end;
+            });
+
+            const monthYear = currentDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+            const dayName = currentDate.toLocaleDateString('en-US', { weekday: 'long' });
+
+            let html = `<div style="margin-bottom: 16px; padding: 12px; background: var(--bg-card-hover); border-radius: 8px;">
+                <h3 style="font-size: 16px; margin-bottom: 4px;">${dayName}</h3>
+                <p style="color: var(--text-muted); font-size: 13px;">${monthYear}</p>
+            </div>`;
+
+            if (dayBookings.length === 0) {
+                html += '<p style="color: var(--text-muted); text-align: center; padding: 20px;">No bookings today</p>';
+            } else {
+                // Group bookings by bay
+                const byBay = {};
+                dayBookings.forEach(b => {
+                    if (!byBay[b.bay_number]) byBay[b.bay_number] = [];
+                    byBay[b.bay_number].push(b);
+                });
+
+                Object.keys(byBay).sort().forEach(bay => {
+                    html += `<div style="margin-bottom: 16px; padding: 12px; background: var(--bg-card-hover); border-radius: 8px;">
+                        <div style="font-weight: 600; margin-bottom: 8px;">Bay ${bay}</div>`;
+
+                    byBay[bay].forEach(booking => {
+                        const start = new Date(booking.start_time).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+                        const end = new Date(booking.end_time).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+                        const price = booking.price_cents ? `$${(booking.price_cents / 100).toFixed(2)}` : 'No charge';
+
+                        html += `<div style="font-size: 12px; padding: 8px; background: var(--bg-card); border-radius: 4px; margin-bottom: 4px;">
+                            <strong>${booking.customer_name}</strong> • ${start} - ${end} • ${price}
+                        </div>`;
+                    });
+
+                    html += '</div>';
+                });
+            }
+
+            container.innerHTML = html;
+        }
+
+        function renderWeekView(container) {
+            const start = new Date(currentDate);
+            start.setDate(start.getDate() - start.getDay());
+            start.setHours(0, 0, 0, 0);
+
+            const weekDays = [];
+            for (let i = 0; i < 7; i++) {
+                const day = new Date(start);
+                day.setDate(day.getDate() + i);
+                weekDays.push(day);
+            }
+
+            let html = '<div class="calendar-grid">';
+
+            weekDays.forEach(day => {
+                const dayBookings = bookings.filter(b => {
+                    const bStart = new Date(b.start_time);
+                    return bStart.toDateString() === day.toDateString();
+                });
+
+                const dayNum = day.getDate();
+                const dayName = day.toLocaleDateString('en-US', { weekday: 'short' });
+
+                html += `<div class="calendar-day" onclick="selectDate(new Date('${day.toISOString()}'))">
+                    <div class="day-number">${dayName} ${dayNum}</div>
+                    <div class="day-bookings">${dayBookings.length} bookings</div>
+                </div>`;
+            });
+
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        // Load bookings from API
+        async function loadBookings() {
+            try {
+                const response = await fetch('/api/bookings');
+                bookings = await response.json();
+                renderCalendar();
+                loadTodaysBookings();
+            } catch (err) {
+                console.error('Error loading bookings:', err);
+            }
+        }
+
+        // Load and display today's bookings
+        function loadTodaysBookings() {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+
+            const todayBookings = bookings.filter(b => {
+                const bStart = new Date(b.start_time);
+                return bStart >= today && bStart < tomorrow && b.status !== 'cancelled';
+            }).sort((a, b) => new Date(a.start_time) - new Date(b.start_time));
+
+            const container = document.getElementById('bookings-list');
+
+            if (todayBookings.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-muted);">No bookings today</p>';
+                return;
+            }
+
+            let html = '';
+            todayBookings.forEach(booking => {
+                const start = new Date(booking.start_time).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+                const end = new Date(booking.end_time).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+
+                html += `<div class="booking-item">
+                    <div class="booking-info">
+                        <div class="booking-customer">${booking.customer_name}</div>
+                        <div class="booking-time">Bay ${booking.bay_number} • ${start} - ${end}</div>
+                    </div>
+                    <div class="booking-actions">
+                        <button onclick="editBooking(${booking.id})">Edit</button>
+                        <button class="delete" onclick="deleteBooking(${booking.id})">Delete</button>
+                    </div>
+                </div>`;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // Update revenue summary
+        async function updateRevenueSummary() {
+            try {
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                const tomorrow = new Date(today);
+                tomorrow.setDate(tomorrow.getDate() + 1);
+
+                const weekStart = new Date(today);
+                weekStart.setDate(today.getDate() - today.getDay());
+                const weekEnd = new Date(weekStart);
+                weekEnd.setDate(weekEnd.getDate() + 7);
+
+                const response = await fetch(`/api/revenue/summary?startDate=${weekStart.toISOString()}&endDate=${weekEnd.toISOString()}`);
+                const data = await response.json();
+
+                // Today's stats
+                const todayData = data.daily.find(d => d.date === today.toISOString().split('T')[0]);
+                const todayRevenue = todayData ? (todayData.total_cents / 100).toFixed(2) : '0.00';
+                const todayCount = todayData ? todayData.booking_count : 0;
+                const avgPrice = todayData ? ((todayData.avg_price_cents || 0) / 100).toFixed(2) : '0.00';
+
+                document.getElementById('today-revenue').textContent = `$${todayRevenue}`;
+                document.getElementById('today-bookings').textContent = `${todayCount} booking${todayCount !== 1 ? 's' : ''}`;
+                document.getElementById('stat-today-count').textContent = todayCount;
+                document.getElementById('stat-avg-price').textContent = `$${avgPrice}`;
+
+                // This week
+                let weekTotal = 0;
+                let weekBookings = 0;
+                data.daily.forEach(d => {
+                    weekTotal += d.total_cents || 0;
+                    weekBookings += d.booking_count || 0;
+                });
+                document.getElementById('week-revenue').textContent = `$${(weekTotal / 100).toFixed(2)}`;
+                document.getElementById('week-bookings').textContent = `${weekBookings} booking${weekBookings !== 1 ? 's' : ''}`;
+
+                // Active bays today
+                const baysSet = new Set();
+                bookings.forEach(b => {
+                    const bStart = new Date(b.start_time);
+                    if (bStart >= today && bStart < tomorrow && b.status !== 'cancelled') {
+                        baysSet.add(b.bay_number);
+                    }
+                });
+                document.getElementById('stat-active-bays').textContent = baysSet.size;
+            } catch (err) {
+                console.error('Error updating revenue:', err);
+            }
+        }
+
+        // Modal functions
+        function openBookingModal() {
+            editingBookingId = null;
+            document.getElementById('modal-title').textContent = 'New Booking';
+            document.getElementById('customer-name').value = '';
+            document.getElementById('bay-number').value = '';
+            document.getElementById('start-time').value = '';
+            document.getElementById('end-time').value = '';
+            document.getElementById('price').value = '0';
+            document.getElementById('notes').value = '';
+            document.getElementById('booking-modal').classList.add('active');
+        }
+
+        function closeBookingModal() {
+            document.getElementById('booking-modal').classList.remove('active');
+            editingBookingId = null;
+        }
+
+        function selectDate(date) {
+            currentDate = new Date(date);
+            currentView = 'day';
+            renderCalendar();
+        }
+
+        // Booking CRUD
+        async function handleBookingSubmit(event) {
+            event.preventDefault();
+
+            const booking = {
+                customerName: document.getElementById('customer-name').value,
+                bayNumber: parseInt(document.getElementById('bay-number').value),
+                startTime: new Date(document.getElementById('start-time').value).toISOString(),
+                endTime: new Date(document.getElementById('end-time').value).toISOString(),
+                priceCents: Math.round(parseFloat(document.getElementById('price').value || 0) * 100),
+                notes: document.getElementById('notes').value
+            };
+
+            try {
+                let response;
+                if (editingBookingId) {
+                    response = await fetch(`/api/bookings/${editingBookingId}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(booking)
+                    });
+                } else {
+                    response = await fetch('/api/bookings', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(booking)
+                    });
+                }
+
+                if (response.ok) {
+                    showToast(editingBookingId ? 'Booking updated' : 'Booking created');
+                    closeBookingModal();
+                    loadBookings();
+                    updateRevenueSummary();
+                } else {
+                    alert('Error saving booking');
+                }
+            } catch (err) {
+                console.error('Error:', err);
+                alert('Error saving booking');
+            }
+        }
+
+        async function editBooking(id) {
+            const booking = bookings.find(b => b.id === id);
+            if (!booking) return;
+
+            editingBookingId = id;
+            document.getElementById('modal-title').textContent = 'Edit Booking';
+            document.getElementById('customer-name').value = booking.customer_name;
+            document.getElementById('bay-number').value = booking.bay_number;
+            document.getElementById('start-time').value = new Date(booking.start_time).toISOString().slice(0, 16);
+            document.getElementById('end-time').value = new Date(booking.end_time).toISOString().slice(0, 16);
+            document.getElementById('price').value = (booking.price_cents / 100).toFixed(2);
+            document.getElementById('notes').value = booking.notes || '';
+            document.getElementById('booking-modal').classList.add('active');
+        }
+
+        async function deleteBooking(id) {
+            if (!confirm('Cancel this booking?')) return;
+
+            try {
+                const response = await fetch(`/api/bookings/${id}`, { method: 'DELETE' });
+                if (response.ok) {
+                    showToast('Booking cancelled');
+                    loadBookings();
+                    updateRevenueSummary();
+                }
+            } catch (err) {
+                console.error('Error:', err);
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function loadPage(url) {
+            window.location.href = url;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Drip Sequence | EagleTech Golf Admin</title>
+    <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="apple-touch-icon" href="/images/logo.png">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #0a1e2e 0%, #0d2e3e 100%);
+      color: #e0e0e0;
+      min-height: 100vh;
+    }
+
+    header {
+      background: rgba(10, 30, 46, 0.95);
+      border-bottom: 2px solid #d4af37;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      color: #a0a0a0;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #d4af37;
+    }
+
+    main {
+      max-width: 1400px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .page-header {
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      color: #d4af37;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      color: #a0a0a0;
+      font-size: 0.95rem;
+    }
+
+    /* Stats Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: rgba(20, 50, 70, 0.6);
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+
+    .stat-label {
+      color: #a0a0a0;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-value {
+      color: #d4af37;
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    .stat-icon {
+      font-size: 1.5rem;
+      margin-right: 0.5rem;
+    }
+
+    /* Content Card */
+    .content-card {
+      background: rgba(20, 50, 70, 0.6);
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .card-title {
+      font-size: 1.3rem;
+      color: #d4af37;
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.5rem 1rem;
+      background: rgba(30, 60, 80, 0.8);
+      border: 1px solid #d4af37;
+      color: #e0e0e0;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .filter-btn:hover {
+      background: rgba(212, 175, 55, 0.2);
+    }
+
+    .filter-btn.active {
+      background: #d4af37;
+      color: #0a1e2e;
+      font-weight: 600;
+    }
+
+    /* Table */
+    .table-container {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: rgba(30, 60, 80, 0.8);
+      color: #d4af37;
+      padding: 1rem;
+      text-align: left;
+      font-weight: 600;
+      border-bottom: 2px solid #d4af37;
+    }
+
+    td {
+      padding: 1rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    tr:hover {
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    /* Status Badges */
+    .status-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .status-pending {
+      background: rgba(59, 130, 246, 0.2);
+      color: #60a5fa;
+      border: 1px solid #60a5fa;
+    }
+
+    .status-sent {
+      background: rgba(34, 197, 94, 0.2);
+      color: #4ade80;
+      border: 1px solid #4ade80;
+    }
+
+    .status-failed {
+      background: rgba(239, 68, 68, 0.2);
+      color: #f87171;
+      border: 1px solid #f87171;
+    }
+
+    /* Email Number Badges */
+    .email-badge {
+      display: inline-block;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: rgba(212, 175, 55, 0.2);
+      color: #d4af37;
+      border: 1px solid #d4af37;
+    }
+
+    /* Loading */
+    .loading {
+      text-align: center;
+      padding: 2rem;
+      color: #a0a0a0;
+    }
+
+    /* Action Buttons */
+    .action-btn {
+      padding: 0.5rem 1rem;
+      background: #d4af37;
+      color: #0a1e2e;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .action-btn:hover {
+      background: #b8941f;
+      transform: translateY(-2px);
+    }
+
+    .action-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: #a0a0a0;
+    }
+
+    .empty-state-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Email Breakdown */
+    .email-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .email-breakdown-item {
+      background: rgba(30, 60, 80, 0.6);
+      padding: 1rem;
+      border-radius: 6px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .email-breakdown-title {
+      font-size: 0.85rem;
+      color: #a0a0a0;
+      margin-bottom: 0.5rem;
+    }
+
+    .email-breakdown-stats {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .email-breakdown-stat {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    code {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><img src="/images/logo.png" alt="EagleTech Golf" style="height:40px;width:auto;display:block;"><span style="color:#d4af37;font-size:0.8rem;margin-left:8px;">Admin</span></div>
+    <nav class="nav-links">
+      <a href="/dashboard">Dashboard</a>
+      <a href="/admin/products">Products</a>
+      <a href="/admin/orders">Orders</a>
+      <a href="/admin/subscribers">Subscribers</a>
+      <a href="/admin/drip" class="active">Email Drip</a>
+      <a href="/admin/blog">Blog</a>
+      <a href="/admin/discounts">Discounts</a>
+      <a href="/admin/metrics">Metrics</a>
+      <a href="/">← Site</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <h1>📧 Email Drip Sequence</h1>
+      <p class="subtitle">Automated follow-up emails for new subscribers</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">⏳ Pending</div>
+        <div class="stat-value" id="stat-pending">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">✅ Sent</div>
+        <div class="stat-value" id="stat-sent">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">❌ Failed</div>
+        <div class="stat-value" id="stat-failed">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">📅 Upcoming (24h)</div>
+        <div class="stat-value" id="stat-upcoming">-</div>
+      </div>
+    </div>
+
+    <!-- Email Breakdown by Number -->
+    <div class="content-card">
+      <div class="card-header">
+        <h2 class="card-title">Email Sequence Breakdown</h2>
+      </div>
+      <div class="email-breakdown" id="email-breakdown">
+        <div class="loading">Loading breakdown...</div>
+      </div>
+    </div>
+
+    <!-- Manual Trigger -->
+    <div class="content-card">
+      <div class="card-header">
+        <h2 class="card-title">Manual Processing</h2>
+      </div>
+      <p style="color: #a0a0a0; margin-bottom: 1rem;">
+        Manually trigger the drip email processor. This checks for pending emails due to be sent and sends them immediately.
+      </p>
+      <button class="action-btn" id="process-now-btn" onclick="processNow()">
+        Process Pending Emails Now
+      </button>
+      <div id="process-result" style="margin-top: 1rem; color: #a0a0a0;"></div>
+    </div>
+
+    <!-- Queue -->
+    <div class="content-card">
+      <div class="card-header">
+        <h2 class="card-title">Email Queue</h2>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterQueue('all')">All</button>
+        <button class="filter-btn" onclick="filterQueue('pending')">Pending</button>
+        <button class="filter-btn" onclick="filterQueue('sent')">Sent</button>
+        <button class="filter-btn" onclick="filterQueue('failed')">Failed</button>
+      </div>
+
+      <div class="table-container">
+        <table id="queue-table">
+          <thead>
+            <tr>
+              <th>Email</th>
+              <th>#</th>
+              <th>Scheduled</th>
+              <th>Sent</th>
+              <th>Status</th>
+              <th>Error</th>
+            </tr>
+          </thead>
+          <tbody id="queue-body">
+            <tr>
+              <td colspan="6" class="loading">Loading queue...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Sequence Info -->
+    <div class="content-card">
+      <div class="card-header">
+        <h2 class="card-title">Sequence Configuration</h2>
+      </div>
+      <div style="color: #a0a0a0; line-height: 1.8;">
+        <p><strong style="color: #d4af37;">Email 1:</strong> Welcome email with <code>WELCOME10</code> discount (sent immediately)</p>
+        <p><strong style="color: #d4af37;">Email 2 (Day 3):</strong> "Our Bestsellers" - Top 3 products showcase</p>
+        <p><strong style="color: #d4af37;">Email 3 (Day 7):</strong> "Golf Tips + Gear Guide" - Educational content + product recommendations</p>
+        <p><strong style="color: #d4af37;">Email 4 (Day 14):</strong> "Last Chance" - Discount urgency/scarcity</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">All drip emails include unsubscribe links. When a subscriber unsubscribes, all pending drip emails are automatically cancelled.</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let currentFilter = 'all';
+
+    async function loadStats() {
+      try {
+        const response = await fetch('/api/drip/stats');
+        const data = await response.json();
+
+        document.getElementById('stat-pending').textContent = data.overall.pending || 0;
+        document.getElementById('stat-sent').textContent = data.overall.sent || 0;
+        document.getElementById('stat-failed').textContent = data.overall.failed || 0;
+        document.getElementById('stat-upcoming').textContent = data.upcomingToday || 0;
+
+        // Build email breakdown
+        const breakdownHtml = data.byEmailNumber.map(item => `
+          <div class="email-breakdown-item">
+            <div class="email-breakdown-title">Email ${item.email_number} ${getEmailName(item.email_number)}</div>
+            <div class="email-breakdown-stats">
+              <div class="email-breakdown-stat">
+                <span style="color: #60a5fa;">⏳ ${item.pending || 0}</span>
+              </div>
+              <div class="email-breakdown-stat">
+                <span style="color: #4ade80;">✅ ${item.sent || 0}</span>
+              </div>
+              <div class="email-breakdown-stat">
+                <span style="color: #f87171;">❌ ${item.failed || 0}</span>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        document.getElementById('email-breakdown').innerHTML = breakdownHtml || '<div class="empty-state">No data yet</div>';
+      } catch (err) {
+        console.error('Error loading stats:', err);
+      }
+    }
+
+    function getEmailName(number) {
+      const names = {
+        1: '(Welcome)',
+        2: '(Day 3 - Bestsellers)',
+        3: '(Day 7 - Tips)',
+        4: '(Day 14 - Last Chance)'
+      };
+      return names[number] || '';
+    }
+
+    async function loadQueue() {
+      try {
+        const response = await fetch(`/api/drip/queue?status=${currentFilter}&limit=100`);
+        const data = await response.json();
+
+        const tbody = document.getElementById('queue-body');
+
+        if (data.emails.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="6" class="empty-state">
+                <div class="empty-state-icon">📭</div>
+                <div>No ${currentFilter === 'all' ? '' : currentFilter} emails found</div>
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        tbody.innerHTML = data.emails.map(email => `
+          <tr>
+            <td>${email.email}</td>
+            <td><span class="email-badge">#${email.email_number}</span></td>
+            <td>${formatDate(email.scheduled_at)}</td>
+            <td>${email.sent_at ? formatDate(email.sent_at) : '-'}</td>
+            <td><span class="status-badge status-${email.status}">${email.status}</span></td>
+            <td style="font-size: 0.85rem; color: ${email.error_message ? '#f87171' : '#666'};">
+              ${email.error_message || '-'}
+            </td>
+          </tr>
+        `).join('');
+      } catch (err) {
+        console.error('Error loading queue:', err);
+        document.getElementById('queue-body').innerHTML = `
+          <tr>
+            <td colspan="6" style="color: #f87171; text-align: center; padding: 2rem;">
+              Error loading queue: ${err.message}
+            </td>
+          </tr>
+        `;
+      }
+    }
+
+    function formatDate(dateString) {
+      const date = new Date(dateString);
+      const now = new Date();
+      const diffMs = date - now;
+      const diffMins = Math.round(diffMs / 60000);
+      const diffHours = Math.round(diffMs / 3600000);
+      const diffDays = Math.round(diffMs / 86400000);
+
+      if (diffMins < 60 && diffMins > -60) {
+        return diffMins > 0 ? `in ${diffMins}m` : `${Math.abs(diffMins)}m ago`;
+      } else if (diffHours < 24 && diffHours > -24) {
+        return diffHours > 0 ? `in ${diffHours}h` : `${Math.abs(diffHours)}h ago`;
+      } else if (diffDays < 7 && diffDays > -7) {
+        return diffDays > 0 ? `in ${diffDays}d` : `${Math.abs(diffDays)}d ago`;
+      }
+
+      return date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function filterQueue(status) {
+      currentFilter = status;
+
+      // Update active button
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+
+      loadQueue();
+    }
+
+    async function processNow() {
+      const btn = document.getElementById('process-now-btn');
+      const resultDiv = document.getElementById('process-result');
+
+      btn.disabled = true;
+      btn.textContent = 'Processing...';
+      resultDiv.innerHTML = '<span style="color: #60a5fa;">⏳ Processing pending emails...</span>';
+
+      try {
+        const response = await fetch('/api/cron/process-drip', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' }
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          resultDiv.innerHTML = `
+            <span style="color: #4ade80;">✅ Processed ${data.processed} emails</span><br>
+            <span style="color: #a0a0a0; font-size: 0.9rem;">
+              Sent: ${data.sent} | Failed: ${data.failed}
+            </span>
+          `;
+
+          // Reload data
+          setTimeout(() => {
+            loadStats();
+            loadQueue();
+          }, 1000);
+        } else {
+          resultDiv.innerHTML = `<span style="color: #f87171;">❌ Error: ${data.error}</span>`;
+        }
+      } catch (err) {
+        resultDiv.innerHTML = `<span style="color: #f87171;">❌ Error: ${err.message}</span>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Process Pending Emails Now';
+      }
+    }
+
+    // Load data on page load
+    loadStats();
+    loadQueue();
+
+    // Auto-refresh every 30 seconds
+    setInterval(() => {
+      loadStats();
+      loadQueue();
+    }, 30000);
+  </script>
+</body>
+</html>

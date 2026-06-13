@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products Admin - EagleTech Golf</title>
+    <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="apple-touch-icon" href="/images/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --green: #10B981;
+            --green-dark: #059669;
+            --red: #EF4444;
+            --gold: #d4af37;
+            --bg: #0A0A0A;
+            --bg-card: #141414;
+            --bg-card-hover: #1A1A1A;
+            --text: #F5F5F5;
+            --text-muted: #9CA3AF;
+            --border: #222;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 24px;
+            color: var(--gold);
+        }
+
+        nav {
+            display: flex;
+            gap: 24px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--gold);
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            background: #e8c547;
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .btn-danger {
+            background: var(--red);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            opacity: 0.8;
+        }
+
+        .products-table {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: var(--bg-card-hover);
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--gold);
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tr:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .product-name {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .category {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--gold);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        .stock-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .stock-badge.in-stock {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--green);
+        }
+
+        .stock-badge.out-of-stock {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--red);
+        }
+
+        .featured-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.3);
+            color: var(--gold);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            background: var(--bg-card-hover);
+            border: 1px solid var(--border);
+            color: var(--text);
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .action-btn:hover {
+            background: var(--gold);
+            color: #000;
+        }
+
+        .action-btn.delete:hover {
+            background: var(--red);
+            color: white;
+            border-color: var(--red);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 24px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: var(--gold);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 4px;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .checkbox-group input {
+            width: auto;
+            margin-right: 8px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .modal-actions button {
+            flex: 1;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+        }
+
+        .error {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--red);
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+        }
+
+        .success {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--green);
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+        }
+
+        .price-display {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            table {
+                font-size: 0.9rem;
+            }
+
+            td, th {
+                padding: 12px;
+            }
+
+            .actions {
+                flex-direction: column;
+                gap: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div style="display: flex; align-items: center; gap: 24px;">
+                <span class="logo"><img src="/images/logo.png" alt="EagleTech Golf" style="height:40px;width:auto;display:block;"><span style="color:#d4af37;font-size:0.8rem;margin-left:8px;">Admin</span></span>
+                <nav>
+                    <a href="/dashboard">← Back to Dashboard</a>
+                </nav>
+            </div>
+            <button class="btn btn-primary" onclick="openProductModal()">+ Add Product</button>
+        </header>
+
+        <div id="message"></div>
+
+        <div class="products-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Featured</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="products-body">
+                    <tr><td colspan="6" class="loading">Loading products...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header" id="modalTitle">Add Product</div>
+
+            <form id="productForm" onsubmit="saveProduct(event)">
+                <input type="hidden" id="productId">
+
+                <div class="form-group">
+                    <label>Product Name *</label>
+                    <input type="text" id="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Slug (URL-friendly name) *</label>
+                    <input type="text" id="slug" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="description"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Price (in cents, e.g. 9999 = $99.99) *</label>
+                    <input type="number" id="price_cents" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Category *</label>
+                    <select id="category" required>
+                        <option value="">-- Select Category --</option>
+                        <option value="equipment">Equipment</option>
+                        <option value="accessories">Accessories</option>
+                        <option value="apparel">Apparel</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Details / Features</label>
+                    <textarea id="details" placeholder="e.g. Features: Carbon composite face, adjustable loft..."></textarea>
+                </div>
+
+                <div class="checkbox-group">
+                    <label>
+                        <input type="checkbox" id="in_stock" checked>
+                        In Stock
+                    </label>
+                    <label>
+                        <input type="checkbox" id="featured">
+                        Featured
+                    </label>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeProductModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Product</button>
+                    <button type="button" class="btn btn-danger" id="deleteBtn" style="display:none;" onclick="deleteProduct()">Delete</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let products = [];
+
+        async function loadProducts() {
+            try {
+                const response = await fetch('/api/admin/products');
+                products = await response.json();
+                renderProducts();
+            } catch (error) {
+                console.error('Error loading products:', error);
+                showMessage('Error loading products', 'error');
+            }
+        }
+
+        function renderProducts() {
+            const body = document.getElementById('products-body');
+
+            if (!products || products.length === 0) {
+                body.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 40px; color: var(--text-muted);">No products found</td></tr>';
+                return;
+            }
+
+            body.innerHTML = products.map(product => `
+                <tr>
+                    <td><span class="product-name">${product.name}</span></td>
+                    <td><span class="category">${product.category || 'N/A'}</span></td>
+                    <td><span class="price-display">$${(product.price_cents / 100).toFixed(2)}</span></td>
+                    <td>
+                        <span class="stock-badge ${product.in_stock ? 'in-stock' : 'out-of-stock'}">
+                            ${product.in_stock ? '✓ In Stock' : '✗ Out'}
+                        </span>
+                    </td>
+                    <td>
+                        ${product.featured ? '<span class="featured-badge">⭐ Featured</span>' : ''}
+                    </td>
+                    <td>
+                        <div class="actions">
+                            <button class="action-btn" onclick="editProduct(${product.id})">Edit</button>
+                            <button class="action-btn delete" onclick="confirmDelete(${product.id})">Delete</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function openProductModal() {
+            document.getElementById('productId').value = '';
+            document.getElementById('productForm').reset();
+            document.getElementById('modalTitle').textContent = 'Add Product';
+            document.getElementById('deleteBtn').style.display = 'none';
+            document.getElementById('productModal').classList.add('open');
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.remove('open');
+        }
+
+        function editProduct(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            document.getElementById('productId').value = product.id;
+            document.getElementById('name').value = product.name;
+            document.getElementById('slug').value = product.slug;
+            document.getElementById('description').value = product.description || '';
+            document.getElementById('price_cents').value = product.price_cents;
+            document.getElementById('category').value = product.category || '';
+            document.getElementById('details').value = product.details || '';
+            document.getElementById('in_stock').checked = product.in_stock;
+            document.getElementById('featured').checked = product.featured;
+
+            document.getElementById('modalTitle').textContent = 'Edit Product';
+            document.getElementById('deleteBtn').style.display = 'block';
+            document.getElementById('productModal').classList.add('open');
+        }
+
+        async function saveProduct(event) {
+            event.preventDefault();
+
+            const productId = document.getElementById('productId').value;
+            const data = {
+                name: document.getElementById('name').value,
+                slug: document.getElementById('slug').value,
+                description: document.getElementById('description').value,
+                price_cents: parseInt(document.getElementById('price_cents').value),
+                category: document.getElementById('category').value,
+                details: document.getElementById('details').value,
+                in_stock: document.getElementById('in_stock').checked,
+                featured: document.getElementById('featured').checked
+            };
+
+            try {
+                let response;
+                if (productId) {
+                    response = await fetch(`/api/admin/products/${productId}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                } else {
+                    response = await fetch('/api/admin/products', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                }
+
+                if (!response.ok) {
+                    throw new Error('Failed to save product');
+                }
+
+                showMessage(productId ? 'Product updated' : 'Product created', 'success');
+                closeProductModal();
+                loadProducts();
+            } catch (error) {
+                console.error('Error saving product:', error);
+                showMessage('Error saving product', 'error');
+            }
+        }
+
+        async function deleteProduct() {
+            const productId = document.getElementById('productId').value;
+            if (!productId || !confirm('Are you sure? This cannot be undone.')) return;
+
+            try {
+                const response = await fetch(`/api/admin/products/${productId}`, {
+                    method: 'DELETE'
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to delete product');
+                }
+
+                showMessage('Product deleted', 'success');
+                closeProductModal();
+                loadProducts();
+            } catch (error) {
+                console.error('Error deleting product:', error);
+                showMessage('Error deleting product', 'error');
+            }
+        }
+
+        function confirmDelete(id) {
+            editProduct(id);
+            // Show delete button, user clicks it
+        }
+
+        function showMessage(text, type) {
+            const msg = document.getElementById('message');
+            msg.innerHTML = `<div class="${type}">${text}</div>`;
+            setTimeout(() => msg.innerHTML = '', 3000);
+        }
+
+        // Load on page load
+        loadProducts();
+    </script>
+</body>
+</html>

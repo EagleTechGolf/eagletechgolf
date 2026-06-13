@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You | EagleTech Golf</title>
+    <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="apple-touch-icon" href="/images/logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Thank You | EagleTech Golf">
+  <meta property="og:image" content="https://pub-629428d185ca4960a0a73c850d32294b.r2.dev/company_2448/images/939fa5d9-7560-42c9-b142-9c1c9d888709.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://pub-629428d185ca4960a0a73c850d32294b.r2.dev/company_2448/images/939fa5d9-7560-42c9-b142-9c1c9d888709.png">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #0a1e2e 0%, #0d2e3e 100%);
+      color: #e0e0e0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: rgba(10, 30, 46, 0.95);
+      border-bottom: 2px solid #d4af37;
+      padding: 1rem 2rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .thank-you-container {
+      background: rgba(20, 50, 70, 0.6);
+      border: 2px solid #d4af37;
+      border-radius: 12px;
+      padding: 3rem;
+      max-width: 600px;
+      text-align: center;
+    }
+
+    .success-icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      color: #d4af37;
+      margin-bottom: 1rem;
+      font-size: 2.5rem;
+    }
+
+    .subtitle {
+      color: #b0b0b0;
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .order-summary {
+      background: rgba(10, 30, 46, 0.5);
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      text-align: left;
+    }
+
+    .order-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+      color: #e0e0e0;
+    }
+
+    .order-total {
+      border-top: 2px solid #d4af37;
+      padding-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #d4af37;
+    }
+
+    .email-confirmation {
+      background: rgba(40, 167, 69, 0.1);
+      border: 1px solid #28a745;
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 2rem;
+      color: #28a745;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 1rem 2rem;
+      border-radius: 4px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: #d4af37;
+      color: #0a1e2e;
+    }
+
+    .btn-primary:hover {
+      background: #e6c547;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid #d4af37;
+      color: #d4af37;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .order-id {
+      color: #999;
+      font-size: 0.9rem;
+      margin-top: 1.5rem;
+    }
+
+    .loading {
+      text-align: center;
+      color: #999;
+    }
+
+    @media (max-width: 600px) {
+      .thank-you-container {
+        padding: 1.5rem;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+  <!-- Facebook Pixel Loader -->
+  <script src="/js/fb-pixel.js" defer></script>
+</head>
+<body>
+  <header>
+    <a href="/" class="logo"><img src="/images/logo.png" alt="EagleTech Golf" style="height:44px;width:auto;display:block;"></a>
+  </header>
+
+  <main>
+    <div class="thank-you-container">
+      <div class="success-icon">✅</div>
+      <h1>Thank You!</h1>
+      <p class="subtitle">Your order has been received. We'll process it shortly and send you a confirmation email.</p>
+
+      <div class="email-confirmation" id="emailConfirmation" style="display: none;">
+        ✓ Confirmation sent to <strong id="orderEmail"></strong>
+      </div>
+
+      <div id="paymentStatus" style="display: none; background: rgba(40, 167, 69, 0.1); border: 1px solid #28a745; border-radius: 8px; padding: 1rem; margin-bottom: 2rem; color: #28a745;">
+        <div id="paymentStatusText"></div>
+      </div>
+
+      <div class="order-summary" id="orderSummary" style="display: none;">
+        <div id="orderItems"></div>
+        <div class="order-total">
+          <span>Order Total:</span>
+          <span id="orderTotal">$0.00</span>
+        </div>
+      </div>
+
+      <div class="loading" id="loading">
+        Loading order details...
+      </div>
+
+      <div class="cta-buttons">
+        <a href="/catalog" class="btn btn-primary">Continue Shopping</a>
+        <a href="/" class="btn btn-secondary">Return Home</a>
+      </div>
+
+      <div class="order-id">
+        Order #<span id="orderId"></span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Get order ID and session ID from URL params
+    const params = new URLSearchParams(window.location.search);
+    let orderId = params.get('orderId') || params.get('order_id');
+    const stripeSessionId = params.get('session_id') || params.get('checkout_session_id');
+    const email = sessionStorage.getItem('orderEmail');
+
+    // If we have a Stripe session ID but no order ID, retrieve order from localStorage
+    var pendingPurchase = null;
+    try {
+      var stored = localStorage.getItem('pending_purchase');
+      if (stored) pendingPurchase = JSON.parse(stored);
+    } catch(e) {}
+
+    if (!orderId && pendingPurchase) {
+      orderId = pendingPurchase.order_id;
+    }
+
+    if (email || (pendingPurchase && pendingPurchase.email)) {
+      var displayEmail = email || pendingPurchase.email;
+      document.getElementById('orderEmail').textContent = displayEmail;
+      document.getElementById('emailConfirmation').style.display = 'block';
+    }
+
+    // Track order_complete event (fires when customer reaches thank-you page)
+    function trackOrderComplete(orderData) {
+      fetch((window.APP_ORIGIN || '') + '/api/track', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          event: 'order_complete',
+          path: window.location.pathname,
+          email: orderData.customer_email || email || null,
+          metadata: {
+            order_id: orderId,
+            total_cents: orderData.total_cents,
+            status: orderData.status,
+            items_count: Array.isArray(orderData.items) ? orderData.items.length : 0
+          }
+        })
+      }).then(() => console.log('[analytics] order_complete tracked'))
+        .catch(err => console.warn('[analytics] Track failed:', err.message));
+
+      // Facebook Pixel: Purchase (only for confirmed/paid orders)
+      if (typeof window.fbTrack === 'function') {
+        var items = Array.isArray(orderData.items) ? orderData.items : [];
+        window.fbTrack('Purchase', {
+          content_ids: items.map(function(i) { return i.id || i.product_id; }),
+          content_type: 'product',
+          num_items: items.reduce(function(sum, i) { return sum + (i.quantity || 1); }, 0),
+          value: (orderData.total_cents || 0) / 100,
+          currency: 'USD'
+        });
+      }
+    }
+
+    // Auto-verify payment when returning from Stripe with a real session ID.
+    // Retries up to 3 times with backoff — handles deploy restarts and transient failures.
+    async function verifyStripeSession(oid, sid, attempt) {
+      attempt = attempt || 1;
+      var maxAttempts = 3;
+      if (!oid || !sid || !sid.startsWith('cs_')) return false;
+      try {
+        var res = await fetch((window.APP_ORIGIN || '') + '/api/orders/' + oid + '/verify-stripe-session', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ session_id: sid })
+        });
+        var data = await res.json();
+        if (data.success) {
+          console.log('[payment] Verified via Stripe session (attempt ' + attempt + '):', data.status);
+          localStorage.removeItem('pending_purchase');
+          return data.verified || data.status === 'paid' || data.status === 'completed';
+        }
+        console.log('[payment] Session stored, verification pending:', data.message);
+        return false;
+      } catch(err) {
+        console.warn('[payment] Verification attempt ' + attempt + ' failed:', err.message);
+        if (attempt < maxAttempts) {
+          var delay = attempt * 2000;
+          console.log('[payment] Retrying in ' + delay + 'ms...');
+          await new Promise(function(r) { setTimeout(r, delay); });
+          return verifyStripeSession(oid, sid, attempt + 1);
+        }
+        return false;
+      }
+    }
+
+    function displayOrder(order, wasAutoVerified) {
+      document.getElementById('loading').style.display = 'none';
+      document.getElementById('orderSummary').style.display = 'block';
+
+      // Display order items
+      const items = order.items;
+      if (Array.isArray(items)) {
+        document.getElementById('orderItems').innerHTML = items.map(item =>
+          '<div class="order-item"><span>' + item.name + ' x' + item.quantity + '</span><span>$' + (item.price * item.quantity).toFixed(2) + '</span></div>'
+        ).join('');
+      }
+
+      // Display order total
+      document.getElementById('orderTotal').textContent = '$' + (order.total_cents / 100).toFixed(2);
+
+      // Show email if we have it from order
+      if (order.customer_email && !email) {
+        document.getElementById('orderEmail').textContent = order.customer_email;
+        document.getElementById('emailConfirmation').style.display = 'block';
+      }
+
+      // Display payment status
+      var paymentStatusEl = document.getElementById('paymentStatus');
+      var paymentStatusText = document.getElementById('paymentStatusText');
+
+      var effectiveStatus = wasAutoVerified ? 'completed' : order.status;
+
+      if (effectiveStatus === 'completed' || effectiveStatus === 'paid') {
+        paymentStatusEl.style.display = 'block';
+        paymentStatusText.innerHTML = '✓ <strong>Payment Confirmed!</strong> Your order has been received and confirmed. Thank you!';
+        localStorage.removeItem('pending_purchase');
+        trackOrderComplete(order);
+      } else if (stripeSessionId && stripeSessionId.startsWith('cs_')) {
+        // Customer returned from Stripe with a valid session — payment was submitted.
+        // Server-side already marked as 'paid' and fired order_complete.
+        // Show confirmed UI to customer.
+        paymentStatusEl.style.display = 'block';
+        paymentStatusText.innerHTML = '✓ <strong>Payment Received!</strong> Your order is being processed. Thank you!';
+        localStorage.removeItem('pending_purchase');
+        trackOrderComplete(order);
+      } else if (effectiveStatus === 'pending') {
+        paymentStatusEl.style.display = 'block';
+        paymentStatusEl.style.borderColor = '#ffc107';
+        paymentStatusEl.style.backgroundColor = 'rgba(255, 193, 7, 0.1)';
+        paymentStatusEl.style.color = '#ffc107';
+        paymentStatusText.innerHTML = '⏳ <strong>Payment Processing</strong> — Your payment is being verified. This usually takes a few seconds. <a href="javascript:location.reload()" style="color: #d4af37;">Refresh to check</a>';
+      }
+    }
+
+    if (orderId) {
+      document.getElementById('orderId').textContent = orderId;
+
+      // If we have a real Stripe session ID, verify it first, then load order
+      if (stripeSessionId && stripeSessionId.startsWith('cs_')) {
+        verifyStripeSession(orderId, stripeSessionId).then(function(wasVerified) {
+          // Now fetch the updated order
+          fetch((window.APP_ORIGIN || '') + '/api/orders/' + orderId)
+            .then(function(res) { return res.json(); })
+            .then(function(order) { displayOrder(order, wasVerified); })
+            .catch(function(err) {
+              console.error('Failed to load order:', err);
+              document.getElementById('loading').textContent = 'Order details unavailable';
+            });
+        });
+      } else {
+        // No session ID — just load the order as before
+        fetch((window.APP_ORIGIN || '') + '/api/orders/' + orderId)
+          .then(function(res) { return res.json(); })
+          .then(function(order) { displayOrder(order, false); })
+          .catch(function(err) {
+            console.error('Failed to load order:', err);
+            document.getElementById('loading').textContent = 'Order details unavailable';
+          });
+      }
+    } else {
+      document.getElementById('loading').textContent = 'No order found';
+    }
+
+    // Clear session storage
+    sessionStorage.removeItem('orderId');
+    sessionStorage.removeItem('orderEmail');
+  </script>
+<script src="/js/payment-banner.js"></script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete Payment - EagleTech Golf</title>
+    <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="apple-touch-icon" href="/images/logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Complete Payment - EagleTech Golf">
+  <meta property="og:image" content="https://pub-629428d185ca4960a0a73c850d32294b.r2.dev/company_2448/images/939fa5d9-7560-42c9-b142-9c1c9d888709.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://pub-629428d185ca4960a0a73c850d32294b.r2.dev/company_2448/images/939fa5d9-7560-42c9-b142-9c1c9d888709.png">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0a0a1a;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .checkout-card {
+      background: #1a1a2e;
+      border: 1px solid #333;
+      border-radius: 16px;
+      padding: 40px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+    }
+    .checkout-card h1 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+      color: #d4af37;
+    }
+    .checkout-card .order-info {
+      font-size: 1.1rem;
+      color: #ccc;
+      margin-bottom: 24px;
+    }
+    .checkout-card .amount {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 32px;
+    }
+    .steps {
+      text-align: left;
+      margin-bottom: 32px;
+      padding: 0 16px;
+    }
+    .steps .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+      color: #ccc;
+      font-size: 0.95rem;
+    }
+    .steps .step-num {
+      background: #d4af37;
+      color: #1a1a2e;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .pay-btn {
+      display: block;
+      width: 100%;
+      background: #d4af37;
+      color: #1a1a2e;
+      border: none;
+      padding: 16px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 12px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .pay-btn:hover { background: #c9a032; }
+    .confirm-btn {
+      display: block;
+      width: 100%;
+      background: #28a745;
+      color: #fff;
+      border: none;
+      padding: 16px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 12px;
+      transition: background 0.2s;
+    }
+    .confirm-btn:hover { background: #22943d; }
+    .cancel-link {
+      color: #999;
+      font-size: 0.85rem;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 8px;
+    }
+    .cancel-link:hover { color: #ccc; }
+    .success-msg {
+      display: none;
+      background: #1a3a1a;
+      border: 1px solid #28a745;
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 16px;
+    }
+    .success-msg h2 { color: #28a745; margin-bottom: 8px; }
+    .error-state {
+      color: #ff6b6b;
+      margin-top: 12px;
+      display: none;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="logo"><img src="/images/logo.png" alt="EagleTech Golf" style="height:44px;width:auto;display:block;"></div>
+  <div class="checkout-card">
+    <h1>Complete Your Payment</h1>
+    <p class="order-info" id="orderInfo">Loading order...</p>
+    <div class="amount" id="orderAmount"></div>
+
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <span>Click <strong>"Pay with Stripe"</strong> below to open the secure payment page</span>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <span>Complete your payment on Stripe (card, Cash App, or bank)</span>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <span>Come back here and click <strong>"I've Completed Payment"</strong></span>
+      </div>
+    </div>
+
+    <a class="pay-btn" id="payBtn" href="#" target="_blank" rel="noopener">Pay with Stripe →</a>
+    <button class="confirm-btn" id="confirmBtn">✓ I've Completed My Payment</button>
+
+    <div class="error-state" id="errorMsg"></div>
+    <div class="success-msg" id="successMsg">
+      <h2>Payment Confirmed!</h2>
+      <p>Thank you for your order. Redirecting...</p>
+    </div>
+
+    <a class="cancel-link" href="/catalog">← Back to catalog</a>
+  </div>
+
+  <script>
+    var pending = null;
+    try {
+      var stored = localStorage.getItem('pending_purchase');
+      if (stored) pending = JSON.parse(stored);
+    } catch(e) {}
+
+    // Also check URL params as fallback
+    var params = new URLSearchParams(window.location.search);
+    var orderId = params.get('order_id');
+
+    if (!pending && !orderId) {
+      document.getElementById('orderInfo').textContent = 'No pending order found.';
+      document.getElementById('payBtn').style.display = 'none';
+      document.getElementById('confirmBtn').style.display = 'none';
+    } else {
+      if (pending) {
+        document.getElementById('orderInfo').textContent = 'Order #' + pending.order_id;
+        document.getElementById('orderAmount').textContent = '$' + pending.total_usd;
+        document.getElementById('payBtn').href = pending.checkout_url || '#';
+        orderId = pending.order_id;
+      } else {
+        document.getElementById('orderInfo').textContent = 'Order #' + orderId;
+        document.getElementById('orderAmount').textContent = '';
+        document.getElementById('payBtn').style.display = 'none';
+      }
+    }
+
+    // Confirm payment
+    document.getElementById('confirmBtn').addEventListener('click', function() {
+      var btn = this;
+      var oid = orderId || (pending && pending.order_id);
+      if (!oid) {
+        document.getElementById('errorMsg').style.display = 'block';
+        document.getElementById('errorMsg').textContent = 'No order found to confirm.';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Confirming...';
+
+      fetch((window.APP_ORIGIN || '') + '/api/orders/' + oid + '/confirm-payment', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' }
+      })
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        if (data.success) {
+          localStorage.removeItem('pending_purchase');
+          if (pending) sessionStorage.setItem('orderEmail', pending.email);
+          document.getElementById('successMsg').style.display = 'block';
+          btn.style.display = 'none';
+          document.getElementById('payBtn').style.display = 'none';
+          setTimeout(function() {
+            window.location.href = '/checkout/success?order_id=' + oid;
+          }, 1500);
+        } else {
+          document.getElementById('errorMsg').style.display = 'block';
+          document.getElementById('errorMsg').textContent = data.error || 'Could not confirm. Try again.';
+          btn.disabled = false;
+          btn.textContent = '✓ I\'ve Completed My Payment';
+        }
+      })
+      .catch(function() {
+        document.getElementById('errorMsg').style.display = 'block';
+        document.getElementById('errorMsg').textContent = 'Network error. Please try again.';
+        btn.disabled = false;
+        btn.textContent = '✓ I\'ve Completed My Payment';
+      });
+    });
+  </script>
+<script src="/js/payment-banner.js"></script>
+</body>
+</html>

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reviews Moderation | EagleTech Golf Admin</title>
+    <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="apple-touch-icon" href="/images/logo.png">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #0a1e2e 0%, #0d2e3e 100%);
+      color: #e0e0e0;
+      min-height: 100vh;
+    }
+
+    header {
+      background: rgba(10, 30, 46, 0.95);
+      border-bottom: 2px solid #d4af37;
+      padding: 1rem 2rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    main {
+      max-width: 1400px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    h1 {
+      color: #d4af37;
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stats {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: rgba(20, 50, 70, 0.6);
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      padding: 1rem 1.5rem;
+      flex: 1;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #d4af37;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      color: #a0a0a0;
+      font-size: 0.9rem;
+    }
+
+    .filters {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    select {
+      background: rgba(20, 50, 70, 0.6);
+      border: 1px solid #d4af37;
+      color: #e0e0e0;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+    }
+
+    select:focus {
+      outline: none;
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+    }
+
+    .reviews-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .review-card {
+      background: rgba(20, 50, 70, 0.6);
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .review-card.pending {
+      border-left: 4px solid #ffc107;
+    }
+
+    .review-card.approved {
+      border-left: 4px solid #28a745;
+    }
+
+    .review-card.rejected {
+      border-left: 4px solid #ff6b6b;
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 1rem;
+    }
+
+    .review-info {
+      flex: 1;
+    }
+
+    .product-name {
+      font-weight: bold;
+      color: #d4af37;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-name a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .product-name a:hover {
+      text-decoration: underline;
+    }
+
+    .reviewer-info {
+      color: #a0a0a0;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .stars {
+      display: inline-flex;
+      gap: 2px;
+      color: #d4af37;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .review-date {
+      color: #666;
+      font-size: 0.85rem;
+    }
+
+    .review-content {
+      margin-top: 0.5rem;
+    }
+
+    .review-title {
+      font-weight: bold;
+      color: #e0e0e0;
+      margin-bottom: 0.5rem;
+      font-size: 1.05rem;
+    }
+
+    .review-body {
+      color: #b0b0b0;
+      line-height: 1.6;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .status-pending {
+      background: rgba(255, 193, 7, 0.2);
+      color: #ffc107;
+    }
+
+    .status-approved {
+      background: rgba(40, 167, 69, 0.2);
+      color: #28a745;
+    }
+
+    .status-rejected {
+      background: rgba(139, 0, 0, 0.2);
+      color: #ff6b6b;
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .btn-approve {
+      background: #28a745;
+      color: white;
+    }
+
+    .btn-approve:hover {
+      background: #218838;
+    }
+
+    .btn-reject {
+      background: #dc3545;
+      color: white;
+    }
+
+    .btn-reject:hover {
+      background: #c82333;
+    }
+
+    .btn-delete {
+      background: #6c757d;
+      color: white;
+    }
+
+    .btn-delete:hover {
+      background: #5a6268;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 3rem;
+      color: #d4af37;
+      font-size: 1.2rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: #a0a0a0;
+    }
+
+    .message {
+      padding: 1rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+
+    .message-success {
+      background: rgba(40, 167, 69, 0.2);
+      color: #28a745;
+    }
+
+    .message-error {
+      background: rgba(220, 53, 69, 0.2);
+      color: #dc3545;
+    }
+
+    @media (max-width: 768px) {
+      .stats {
+        flex-direction: column;
+      }
+
+      .review-header {
+        flex-direction: column;
+      }
+
+      .actions {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><img src="/images/logo.png" alt="EagleTech Golf" style="height:40px;width:auto;display:block;"><span style="color:#d4af37;font-size:0.8rem;margin-left:8px;">Admin</span></div>
+  </header>
+
+  <main>
+    <h1>
+      <span>Reviews Moderation</span>
+      <a href="/dashboard" style="font-size: 0.9rem; color: #d4af37; text-decoration: none;">← Back to Dashboard</a>
+    </h1>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-value" id="pending-count">0</div>
+        <div class="stat-label">Pending Reviews</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="approved-count">0</div>
+        <div class="stat-label">Approved Reviews</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="total-count">0</div>
+        <div class="stat-label">Total Reviews</div>
+      </div>
+    </div>
+
+    <div class="filters">
+      <div class="filter-group">
+        <label for="status-filter">Status:</label>
+        <select id="status-filter">
+          <option value="all">All</option>
+          <option value="pending">Pending</option>
+          <option value="approved">Approved</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="content">
+      <div class="loading">Loading reviews...</div>
+    </div>
+  </main>
+
+  <script>
+    let allReviews = [];
+
+    async function loadReviews() {
+      try {
+        const response = await fetch('/api/admin/reviews');
+        const reviews = await response.json();
+        allReviews = reviews;
+        updateStats();
+        renderReviews(reviews);
+      } catch (error) {
+        console.error('Error loading reviews:', error);
+        document.getElementById('content').innerHTML = `
+          <div class="message message-error">
+            Failed to load reviews. Please try again.
+          </div>
+        `;
+      }
+    }
+
+    function updateStats() {
+      const pending = allReviews.filter(r => !r.approved).length;
+      const approved = allReviews.filter(r => r.approved).length;
+
+      document.getElementById('pending-count').textContent = pending;
+      document.getElementById('approved-count').textContent = approved;
+      document.getElementById('total-count').textContent = allReviews.length;
+    }
+
+    function renderStars(rating) {
+      return '★'.repeat(rating) + '☆'.repeat(5 - rating);
+    }
+
+    function renderReviews(reviews) {
+      if (reviews.length === 0) {
+        document.getElementById('content').innerHTML = `
+          <div class="empty-state">
+            <h2>No reviews found</h2>
+            <p>Reviews will appear here when customers submit them.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const html = reviews.map(review => {
+        const status = review.approved ? 'approved' : 'pending';
+        const date = new Date(review.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+        return `
+          <div class="review-card ${status}">
+            <div class="review-header">
+              <div class="review-info">
+                <div class="product-name">
+                  <a href="/product/${review.product_slug}" target="_blank">${review.product_name}</a>
+                </div>
+                <div class="reviewer-info">
+                  <strong>${review.reviewer_name}</strong> (${review.reviewer_email})
+                </div>
+                <div class="stars">${renderStars(review.rating)}</div>
+                <div class="review-date">${date}</div>
+              </div>
+              <div class="actions">
+                <span class="status-badge status-${status}">${status}</span>
+                ${!review.approved ? `
+                  <button class="btn btn-approve" onclick="approveReview(${review.id})">Approve</button>
+                  <button class="btn btn-reject" onclick="rejectReview(${review.id})">Reject</button>
+                ` : `
+                  <button class="btn btn-reject" onclick="rejectReview(${review.id})">Unapprove</button>
+                `}
+                <button class="btn btn-delete" onclick="deleteReview(${review.id})">Delete</button>
+              </div>
+            </div>
+            <div class="review-content">
+              <div class="review-title">${review.title}</div>
+              <div class="review-body">${review.body}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('content').innerHTML = `<div class="reviews-list">${html}</div>`;
+    }
+
+    async function approveReview(id) {
+      try {
+        const response = await fetch(`/api/admin/reviews/${id}/approve`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ approved: true })
+        });
+
+        if (response.ok) {
+          showMessage('Review approved successfully!', 'success');
+          loadReviews();
+        } else {
+          throw new Error('Failed to approve review');
+        }
+      } catch (error) {
+        console.error('Error approving review:', error);
+        showMessage('Failed to approve review. Please try again.', 'error');
+      }
+    }
+
+    async function rejectReview(id) {
+      try {
+        const response = await fetch(`/api/admin/reviews/${id}/approve`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ approved: false })
+        });
+
+        if (response.ok) {
+          showMessage('Review status updated successfully!', 'success');
+          loadReviews();
+        } else {
+          throw new Error('Failed to update review');
+        }
+      } catch (error) {
+        console.error('Error updating review:', error);
+        showMessage('Failed to update review. Please try again.', 'error');
+      }
+    }
+
+    async function deleteReview(id) {
+      if (!confirm('Are you sure you want to delete this review? This action cannot be undone.')) {
+        return;
+      }
+
+      try {
+        const response = await fetch(`/api/admin/reviews/${id}`, {
+          method: 'DELETE'
+        });
+
+        if (response.ok) {
+          showMessage('Review deleted successfully!', 'success');
+          loadReviews();
+        } else {
+          throw new Error('Failed to delete review');
+        }
+      } catch (error) {
+        console.error('Error deleting review:', error);
+        showMessage('Failed to delete review. Please try again.', 'error');
+      }
+    }
+
+    function showMessage(text, type) {
+      const message = document.createElement('div');
+      message.className = `message message-${type}`;
+      message.textContent = text;
+      document.querySelector('main').insertBefore(message, document.getElementById('content'));
+      setTimeout(() => message.remove(), 3000);
+    }
+
+    // Filter functionality
+    document.getElementById('status-filter').addEventListener('change', (e) => {
+      const filter = e.target.value;
+      let filtered = allReviews;
+
+      if (filter === 'pending') {
+        filtered = allReviews.filter(r => !r.approved);
+      } else if (filter === 'approved') {
+        filtered = allReviews.filter(r => r.approved);
+      }
+
+      renderReviews(filtered);
+    });
+
+    // Initial load
+    loadReviews();
+  </script>
+</body>
+</html>

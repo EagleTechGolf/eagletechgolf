@@ -1,0 +1,174 @@
+{
+  "version": 2,
+  "lastComputedDate": "2026-06-12",
+  "dailyActivity": [
+    {
+      "date": "2026-02-14",
+      "messageCount": 294,
+      "sessionCount": 4,
+      "toolCallCount": 101
+    },
+    {
+      "date": "2026-02-15",
+      "messageCount": 349,
+      "sessionCount": 3,
+      "toolCallCount": 129
+    },
+    {
+      "date": "2026-02-17",
+      "messageCount": 135,
+      "sessionCount": 1,
+      "toolCallCount": 52
+    },
+    {
+      "date": "2026-02-18",
+      "messageCount": 107,
+      "sessionCount": 1,
+      "toolCallCount": 38
+    },
+    {
+      "date": "2026-02-19",
+      "messageCount": 210,
+      "sessionCount": 2,
+      "toolCallCount": 76
+    },
+    {
+      "date": "2026-02-20",
+      "messageCount": 248,
+      "sessionCount": 2,
+      "toolCallCount": 90
+    },
+    {
+      "date": "2026-02-21",
+      "messageCount": 394,
+      "sessionCount": 2,
+      "toolCallCount": 138
+    },
+    {
+      "date": "2026-02-22",
+      "messageCount": 599,
+      "sessionCount": 6,
+      "toolCallCount": 216
+    },
+    {
+      "date": "2026-02-24",
+      "messageCount": 324,
+      "sessionCount": 2,
+      "toolCallCount": 112
+    }
+  ],
+  "dailyModelTokens": [
+    {
+      "date": "2026-02-14",
+      "tokensByModel": {
+        "claude-haiku-4-5-20251001": 536,
+        "claude-sonnet-4-5-20250929": 19425
+      }
+    },
+    {
+      "date": "2026-02-15",
+      "tokensByModel": {
+        "claude-haiku-4-5-20251001": 7914,
+        "claude-sonnet-4-5-20250929": 4613
+      }
+    },
+    {
+      "date": "2026-02-17",
+      "tokensByModel": {
+        "claude-haiku-4-5-20251001": 8696
+      }
+    },
+    {
+      "date": "2026-02-18",
+      "tokensByModel": {
+        "claude-sonnet-4-5-20250929": 7261
+      }
+    },
+    {
+      "date": "2026-02-19",
+      "tokensByModel": {
+        "claude-opus-4-6": 578,
+        "claude-sonnet-4-5-20250929": 1517
+      }
+    },
+    {
+      "date": "2026-02-20",
+      "tokensByModel": {
+        "claude-sonnet-4-5-20250929": 19402
+      }
+    },
+    {
+      "date": "2026-02-21",
+      "tokensByModel": {
+        "claude-haiku-4-5-20251001": 4806
+      }
+    },
+    {
+      "date": "2026-02-22",
+      "tokensByModel": {
+        "claude-sonnet-4-5-20250929": 30612,
+        "claude-haiku-4-5-20251001": 560
+      }
+    },
+    {
+      "date": "2026-02-24",
+      "tokensByModel": {
+        "claude-haiku-4-5-20251001": 4538,
+        "claude-sonnet-4-5-20250929": 3724
+      }
+    }
+  ],
+  "modelUsage": {
+    "claude-haiku-4-5-20251001": {
+      "inputTokens": 24930,
+      "outputTokens": 2120,
+      "cacheReadInputTokens": 42441895,
+      "cacheCreationInputTokens": 2558464,
+      "webSearchRequests": 0,
+      "costUSD": 0,
+      "contextWindow": 0,
+      "maxOutputTokens": 0
+    },
+    "claude-sonnet-4-5-20250929": {
+      "inputTokens": 84236,
+      "outputTokens": 2318,
+      "cacheReadInputTokens": 48417666,
+      "cacheCreationInputTokens": 3221473,
+      "webSearchRequests": 0,
+      "costUSD": 0,
+      "contextWindow": 0,
+      "maxOutputTokens": 0
+    },
+    "claude-opus-4-6": {
+      "inputTokens": 47,
+      "outputTokens": 531,
+      "cacheReadInputTokens": 2088911,
+      "cacheCreationInputTokens": 199998,
+      "webSearchRequests": 0,
+      "costUSD": 0,
+      "contextWindow": 0,
+      "maxOutputTokens": 0
+    }
+  },
+  "totalSessions": 23,
+  "totalMessages": 2660,
+  "longestSession": {
+    "sessionId": "5f77b962-9ed8-47a2-b449-aa76b14ca67f",
+    "duration": 765566,
+    "messageCount": 154,
+    "timestamp": "2026-02-14T13:37:42.362Z"
+  },
+  "firstSessionDate": "2026-02-14T00:16:27.515Z",
+  "hourCounts": {
+    "0": 1,
+    "13": 8,
+    "15": 4,
+    "16": 2,
+    "17": 2,
+    "18": 1,
+    "19": 1,
+    "20": 1,
+    "21": 3
+  },
+  "totalSpeculationTimeSavedMs": 0
+}

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metrics Dashboard | EagleTech Golf</title>
+    <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="apple-touch-icon" href="/images/logo.png">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #0a1e2e 0%, #0d2e3e 100%);
+      color: #e0e0e0;
+      min-height: 100vh;
+    }
+
+    header {
+      background: rgba(10, 30, 46, 0.95);
+      border-bottom: 2px solid #d4af37;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: #e0e0e0;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #d4af37;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+
+    h1 {
+      color: #d4af37;
+      margin-bottom: 2rem;
+      font-size: 2.5rem;
+    }
+
+    .time-filters {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .time-filters button {
+      background: rgba(20, 40, 60, 0.8);
+      border: 1px solid #d4af37;
+      color: #e0e0e0;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+
+    .time-filters button:hover,
+    .time-filters button.active {
+      background: #d4af37;
+      color: #0a1e2e;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: rgba(20, 40, 60, 0.8);
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+
+    .stat-card h3 {
+      color: #d4af37;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      letter-spacing: 1px;
+    }
+
+    .stat-value {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .section {
+      background: rgba(20, 40, 60, 0.8);
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .section h2 {
+      color: #d4af37;
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+    }
+
+    .funnel-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .funnel-step {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .funnel-bar-container {
+      flex: 1;
+      background: rgba(10, 30, 46, 0.8);
+      border-radius: 8px;
+      height: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .funnel-bar {
+      height: 100%;
+      background: linear-gradient(to right, #d4af37, #e8c56a);
+      display: flex;
+      align-items: center;
+      padding: 0 1rem;
+      transition: all 0.5s ease;
+    }
+
+    .funnel-label {
+      position: absolute;
+      left: 1rem;
+      color: #0a1e2e;
+      font-weight: bold;
+      z-index: 10;
+      font-size: 1.1rem;
+    }
+
+    .funnel-value {
+      min-width: 100px;
+      text-align: right;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #d4af37;
+    }
+
+    .funnel-conversion {
+      min-width: 80px;
+      text-align: right;
+      color: #a0a0a0;
+      font-size: 0.9rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: rgba(10, 30, 46, 0.8);
+      color: #d4af37;
+      text-align: left;
+      padding: 1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+    }
+
+    td {
+      padding: 1rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    tr:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .loading {
+      text-align: center;
+      padding: 3rem;
+      color: #d4af37;
+      font-size: 1.2rem;
+    }
+
+    .error {
+      background: rgba(220, 53, 69, 0.2);
+      border: 1px solid #dc3545;
+      color: #ff6b7a;
+      padding: 1rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" class="logo"><img src="/images/logo.png" alt="EagleTech Golf" style="height:44px;width:auto;display:block;"></a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/shop">Shop</a>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/admin/metrics" style="color: #d4af37;">Metrics</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1>📊 Metrics & Conversion Funnel</h1>
+
+    <div class="time-filters">
+      <button onclick="loadMetrics(1)" id="btn-1">24 Hours</button>
+      <button onclick="loadMetrics(7)" id="btn-7" class="active">7 Days</button>
+      <button onclick="loadMetrics(30)" id="btn-30">30 Days</button>
+    </div>
+
+    <div id="error-container"></div>
+    <div id="loading" class="loading">Loading metrics...</div>
+
+    <div id="content" style="display: none;">
+      <!-- Overview Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>Page Views (24h)</h3>
+          <div class="stat-value" id="stat-pageviews-24h">0</div>
+        </div>
+        <div class="stat-card">
+          <h3>Page Views (7d)</h3>
+          <div class="stat-value" id="stat-pageviews-7d">0</div>
+        </div>
+        <div class="stat-card">
+          <h3>Unique Visitors</h3>
+          <div class="stat-value" id="stat-visitors">0</div>
+        </div>
+      </div>
+
+      <!-- Conversion Funnel -->
+      <div class="section">
+        <h2>E-Commerce Conversion Funnel</h2>
+        <div class="funnel-container" id="funnel-container"></div>
+      </div>
+
+      <!-- Top Pages -->
+      <div class="section">
+        <h2>Top Pages</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Page</th>
+              <th>Views</th>
+              <th>% of Total</th>
+            </tr>
+          </thead>
+          <tbody id="top-pages"></tbody>
+        </table>
+      </div>
+
+      <!-- Recent Events -->
+      <div class="section">
+        <h2>Recent Activity</h2>
+        <p style="color: #a0a0a0; margin-top: 0.5rem;">
+          Tracking product views, cart additions, checkout starts, and completed orders
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentDays = 7;
+
+    async function loadMetrics(days) {
+      currentDays = days;
+
+      // Update active button
+      document.querySelectorAll('.time-filters button').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      document.getElementById(`btn-${days}`).classList.add('active');
+
+      document.getElementById('loading').style.display = 'block';
+      document.getElementById('content').style.display = 'none';
+      document.getElementById('error-container').innerHTML = '';
+
+      try {
+        const response = await fetch(`/api/metrics/overview?days=${days}`);
+        if (!response.ok) throw new Error('Failed to fetch metrics');
+
+        const data = await response.json();
+        renderMetrics(data);
+
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('content').style.display = 'block';
+      } catch (error) {
+        console.error('Error loading metrics:', error);
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('error-container').innerHTML = `
+          <div class="error">
+            <strong>Error:</strong> Failed to load metrics data. ${error.message}
+          </div>
+        `;
+      }
+    }
+
+    function renderMetrics(data) {
+      const { pageViews, uniqueVisitors, topPages, funnel } = data;
+
+      // Overview stats
+      document.getElementById('stat-pageviews-24h').textContent = (pageViews['24h'] || 0).toLocaleString();
+      document.getElementById('stat-pageviews-7d').textContent = (pageViews['7d'] || 0).toLocaleString();
+      document.getElementById('stat-visitors').textContent = (uniqueVisitors || 0).toLocaleString();
+
+      // Conversion funnel
+      renderFunnel(funnel);
+
+      // Top pages table
+      const totalViews = pageViews['7d'] || 1;
+      const topPagesHtml = topPages.map(page => {
+        const percentage = ((page.views / totalViews) * 100).toFixed(1);
+        return `
+          <tr>
+            <td><strong>${page.path}</strong></td>
+            <td>${page.views.toLocaleString()}</td>
+            <td>${percentage}%</td>
+          </tr>
+        `;
+      }).join('');
+      document.getElementById('top-pages').innerHTML = topPagesHtml || '<tr><td colspan="3" style="text-align: center; padding: 2rem; color: #888;">No data available</td></tr>';
+    }
+
+    function renderFunnel(funnel) {
+      const steps = [
+        { key: 'product_view', label: 'Product Views', count: funnel.product_view || 0 },
+        { key: 'add_to_cart', label: 'Add to Cart', count: funnel.add_to_cart || 0 },
+        { key: 'checkout_start', label: 'Checkout Started', count: funnel.checkout_start || 0 },
+        { key: 'order_complete', label: 'Orders Completed', count: funnel.order_complete || 0 }
+      ];
+
+      const maxCount = Math.max(...steps.map(s => s.count), 1);
+      const container = document.getElementById('funnel-container');
+
+      const stepsHtml = steps.map((step, index) => {
+        const percentage = maxCount > 0 ? (step.count / maxCount * 100) : 0;
+        const conversionRate = index > 0 && steps[index - 1].count > 0
+          ? ((step.count / steps[index - 1].count) * 100).toFixed(1)
+          : '100.0';
+
+        return `
+          <div class="funnel-step">
+            <div class="funnel-bar-container">
+              <div class="funnel-label">${step.label}</div>
+              <div class="funnel-bar" style="width: ${percentage}%"></div>
+            </div>
+            <div class="funnel-value">${step.count.toLocaleString()}</div>
+            <div class="funnel-conversion">${conversionRate}%</div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = stepsHtml;
+    }
+
+    // Load initial data
+    loadMetrics(7);
+  </script>
+</body>
+</html>
