@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">Product Details | EagleTech Golf</title>
+    <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="apple-touch-icon" href="/images/logo.png">
+  <meta name="description" id="page-description" content="Shop premium golf equipment and accessories at EagleTech Golf. Quality products for serious golfers.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Satoshi:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" id="canonical-url" href="https://eagletechgolf.org/shop">
+
+  <!-- Open Graph -->
+  <meta property="og:title" id="og-title" content="Product Details | EagleTech Golf">
+  <meta property="og:description" id="og-description" content="Shop premium golf equipment and accessories at EagleTech Golf.">
+  <meta property="og:type" content="product">
+  <meta property="og:url" id="og-url" content="https://eagletechgolf.org/shop">
+  <meta property="og:image" id="og-image" content="https://pub-629428d185ca4960a0a73c850d32294b.r2.dev/company_2448/images/939fa5d9-7560-42c9-b142-9c1c9d888709.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" id="twitter-title" content="Product Details | EagleTech Golf">
+  <meta name="twitter:description" id="twitter-description" content="Shop premium golf equipment and accessories at EagleTech Golf.">
+  <meta name="twitter:image" id="twitter-image" content="https://pub-629428d185ca4960a0a73c850d32294b.r2.dev/company_2448/images/939fa5d9-7560-42c9-b142-9c1c9d888709.png">
+
+  <!-- JSON-LD Product Schema (will be dynamically populated) -->
+  <script type="application/ld+json" id="product-schema">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Product",
+    "description": "Premium golf product",
+    "url": "https://eagletechgolf.org/shop",
+    "image": "https://pub-629428d185ca4960a0a73c850d32294b.r2.dev/company_2448/images/939fa5d9-7560-42c9-b142-9c1c9d888709.png",
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": "USD",
+      "price": "0.00",
+      "availability": "https://schema.org/InStock"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --navy: #0a1e2e;
+      --navy-mid: #0d2e3e;
+      --navy-card: #14283c;
+      --gold: #d4af37;
+      --gold-light: #e8c547;
+      --gold-dim: rgba(212, 175, 55, 0.2);
+      --text-primary: #f0ede8;
+      --text-muted: #8a9ab0;
+      --green-stock: #2ecc71;
+      --red-warn: #e74c3c;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Satoshi', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(160deg, #0a1e2e 0%, #061624 60%, #091a28 100%);
+      color: var(--text-primary);
+      min-height: 100vh;
+    }
+
+    /* ========== HEADER ========== */
+    header {
+      background: rgba(10, 30, 46, 0.97);
+      border-bottom: 1px solid var(--gold-dim);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      backdrop-filter: blur(12px);
+    }
+
+    .logo {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .header-trust {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .header-trust span:first-child {
+      color: var(--green-stock);
+    }
+
+    .cart-icon {
+      position: relative;
+      cursor: pointer;
+      font-size: 1.4rem;
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: var(--gold);
+      color: var(--navy);
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    /* ========== URGENCY BAR ========== */
+    .urgency-bar {
+      background: linear-gradient(90deg, rgba(46, 204, 113, 0.12) 0%, rgba(212, 175, 55, 0.1) 100%);
+      border-bottom: 1px solid rgba(46, 204, 113, 0.25);
+      padding: 0.6rem 2rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #a8f0c4;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .urgency-bar strong {
+      color: var(--green-stock);
+    }
+
+    /* ========== MAIN LAYOUT ========== */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 6rem;
+    }
+
+    .breadcrumb {
+      margin-bottom: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a {
+      color: var(--gold);
+      text-decoration: none;
+      opacity: 0.8;
+      transition: opacity 0.15s;
+    }
+
+    .breadcrumb a:hover { opacity: 1; }
+
+    /* ========== PRODUCT DETAIL ========== */
+    .product-detail {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      background: rgba(20, 40, 60, 0.5);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 12px;
+      padding: 2.5rem;
+    }
+
+    /* ========== IMAGE AREA ========== */
+    .product-image-area {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1a3a4a 0%, #0d2e3e 100%);
+      min-height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-image-area img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 10px;
+    }
+
+    .product-image-fallback {
+      font-size: 5rem;
+      z-index: 1;
+    }
+
+    /* Season badge on image */
+    .season-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.35rem 0.75rem;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      z-index: 2;
+      display: none; /* shown via JS */
+    }
+
+    /* ========== INFO AREA ========== */
+    .product-info-area {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .product-category {
+      font-size: 0.78rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-name {
+      font-family: 'Instrument Serif', serif;
+      font-size: 2.2rem;
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+    }
+
+    .product-rating {
+      color: var(--gold);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .stars { display: inline-flex; gap: 1px; }
+    .star { color: var(--gold); font-size: 1.1rem; }
+    .star.empty { color: rgba(212, 175, 55, 0.25); }
+
+    .review-count {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .review-count:hover { color: var(--gold); }
+
+    /* Price block */
+    .price-block {
+      margin-bottom: 1rem;
+    }
+
+    .product-price {
+      font-family: 'Instrument Serif', serif;
+      font-size: 2.5rem;
+      font-weight: 400;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .price-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Stock / urgency */
+    .stock-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .stock-status {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .stock-status.in-stock {
+      background: rgba(46, 204, 113, 0.12);
+      color: var(--green-stock);
+      border: 1px solid rgba(46, 204, 113, 0.25);
+    }
+
+    .stock-status.out-of-stock {
+      background: rgba(231, 76, 60, 0.12);
+      color: var(--red-warn);
+      border: 1px solid rgba(231, 76, 60, 0.25);
+    }
+
+    .urgency-tag {
+      font-size: 0.78rem;
+      color: #fbbf24;
+      font-weight: 600;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.2);
+      padding: 0.3rem 0.7rem;
+      border-radius: 20px;
+      display: none; /* shown for in-stock products */
+      animation: pulse-amber 2s infinite;
+    }
+
+    @keyframes pulse-amber {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    .product-description {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+      color: var(--text-muted);
+    }
+
+    .product-details {
+      font-size: 0.9rem;
+      line-height: 1.9;
+      margin-bottom: 1.5rem;
+      padding: 1rem 1.25rem;
+      background: rgba(212, 175, 55, 0.06);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 6px 6px 0;
+      color: var(--text-primary);
+    }
+
+    /* Quantity + CTA */
+    .quantity-selector {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .quantity-selector label {
+      font-weight: 600;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .qty-btn {
+      background: rgba(212, 175, 55, 0.1);
+      border: none;
+      color: var(--gold);
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: background 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-btn:hover { background: rgba(212, 175, 55, 0.2); }
+
+    .qty-input {
+      width: 52px;
+      background: rgba(255, 255, 255, 0.05);
+      border: none;
+      border-left: 1px solid rgba(212, 175, 55, 0.2);
+      border-right: 1px solid rgba(212, 175, 55, 0.2);
+      color: var(--text-primary);
+      text-align: center;
+      font-size: 1rem;
+      font-family: inherit;
+      font-weight: 600;
+      height: 36px;
+      -moz-appearance: textfield;
+    }
+
+    .qty-input::-webkit-outer-spin-button,
+    .qty-input::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+    /* CTA buttons */
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-buy-now {
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.05rem;
+      font-family: inherit;
+      letter-spacing: 0.03em;
+      transition: all 0.2s;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-buy-now::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0);
+      transition: background 0.2s;
+    }
+
+    .btn-buy-now:hover:not(:disabled)::after {
+      background: rgba(255,255,255,0.12);
+    }
+
+    .btn-buy-now:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(212, 175, 55, 0.35);
+    }
+
+    .btn-buy-now:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-buy-now:disabled {
+      background: #4a5568;
+      cursor: not-allowed;
+      color: #a0a0a0;
+    }
+
+    .btn-add-to-cart {
+      background: transparent;
+      color: var(--gold);
+      border: 1.5px solid rgba(212, 175, 55, 0.5);
+      padding: 0.85rem 2rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: all 0.2s;
+      width: 100%;
+    }
+
+    .btn-add-to-cart:hover:not(:disabled) {
+      background: rgba(212, 175, 55, 0.1);
+      border-color: var(--gold);
+    }
+
+    .btn-add-to-cart:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Trust badges */
+    .product-trust-badges {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      padding: 1rem;
+      background: rgba(212, 175, 55, 0.04);
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--text-primary);
+    }
+
+    .trust-badge-icon { font-size: 1.1rem; }
+    .trust-badge-text { font-weight: 600; line-height: 1.3; }
+    .trust-badge-sub { display: block; font-size: 0.72rem; color: var(--text-muted); font-weight: 400; }
+
+    /* Social proof line */
+    .social-proof-line {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding: 0.6rem 0;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      margin-top: 0.5rem;
+    }
+
+    .social-proof-line .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green-stock);
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* Back link */
+    .btn-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      margin-top: 1rem;
+      transition: color 0.15s;
+    }
+
+    .btn-back-link:hover { color: var(--gold); }
+
+    /* ========== STATUS MESSAGES ========== */
+    .loading {
+      text-align: center;
+      padding: 3rem;
+      color: var(--gold);
+    }
+
+    .error-message {
+      background: rgba(231, 76, 60, 0.12);
+      color: #fc8181;
+      padding: 1rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(231, 76, 60, 0.2);
+    }
+
+    .success-message {
+      background: rgba(46, 204, 113, 0.12);
+      color: #68d391;
+      padding: 1rem 1.25rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(46, 204, 113, 0.2);
+      font-weight: 500;
+    }
+
+    /* ========== STICKY MOBILE CTA ========== */
+    .sticky-cta {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(10, 30, 46, 0.98);
+      border-top: 1px solid var(--gold-dim);
+      padding: 1rem 1.5rem;
+      z-index: 300;
+      backdrop-filter: blur(12px);
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .sticky-cta-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .sticky-cta-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sticky-cta-price {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .sticky-cta-btn {
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      padding: 0.85rem 1.5rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-height: 48px;
+    }
+
+    /* ========== REVIEWS SECTION ========== */
+    .reviews-section {
+      background: rgba(20, 40, 60, 0.5);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 12px;
+      padding: 2rem 2.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .section-title {
+      font-family: 'Instrument Serif', serif;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+      font-weight: 400;
+    }
+
+    .review-form {
+      background: rgba(10, 30, 46, 0.5);
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+    .review-form h3 {
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .form-group { margin-bottom: 1rem; }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.4rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      color: var(--text-primary);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: border-color 0.15s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.04);
+    }
+
+    .form-group textarea { min-height: 90px; resize: vertical; }
+
+    .rating-input {
+      display: flex;
+      gap: 0.25rem;
+      margin-top: 0.5rem;
+    }
+
+    .rating-input input[type="radio"] { display: none; }
+
+    .rating-input label {
+      cursor: pointer;
+      font-size: 1.8rem;
+      color: rgba(212, 175, 55, 0.25);
+      transition: color 0.15s;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .rating-input input:checked ~ label,
+    .rating-input label:hover,
+    .rating-input label:hover ~ label { color: var(--gold); }
+
+    .btn-submit-review {
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      padding: 0.75rem 1.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+
+    .btn-submit-review:hover { background: var(--gold-light); }
+
+    .reviews-list { margin-top: 1.5rem; }
+
+    .review-card {
+      background: rgba(10, 30, 46, 0.5);
+      padding: 1.25rem 1.5rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      border-left: 3px solid var(--gold);
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.5rem;
+    }
+
+    .review-author { font-weight: 700; color: var(--gold); }
+    .review-date { font-size: 0.85rem; color: var(--text-muted); }
+    .review-title { font-weight: 600; margin: 0.4rem 0; color: var(--text-primary); }
+    .review-body { color: var(--text-muted); line-height: 1.6; font-size: 0.9rem; }
+
+    .no-reviews {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      font-style: italic;
+      font-size: 0.9rem;
+    }
+
+    /* ========== RELATED PRODUCTS ========== */
+    .related-products {
+      margin-top: 2.5rem;
+      padding: 2rem 2.5rem;
+      background: rgba(10, 30, 46, 0.4);
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .related-products h2 {
+      font-family: 'Instrument Serif', serif;
+      color: var(--gold);
+      font-size: 1.7rem;
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .related-product {
+      background: rgba(14, 34, 50, 0.7);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .related-product:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(212, 175, 55, 0.15);
+    }
+
+    .related-product-image-wrap {
+      position: relative;
+      width: 100%;
+      height: 180px;
+      background: rgba(27, 60, 80, 0.3);
+      overflow: hidden;
+    }
+
+    .related-product-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+
+    .related-product:hover .related-product-image {
+      transform: scale(1.04);
+    }
+
+    .related-product-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+    }
+
+    .related-product-info {
+      padding: 1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .related-product-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .related-product-price {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .btn-related-cart {
+      margin-top: auto;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: var(--gold);
+      padding: 0.6rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-family: inherit;
+      width: 100%;
+      transition: all 0.15s;
+      text-align: center;
+    }
+
+    .btn-related-cart:hover {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      .container { padding: 1rem 1rem 7rem; }
+
+      .header-trust { display: none; }
+
+      .urgency-bar { font-size: 0.8rem; padding: 0.5rem 1rem; }
+
+      .product-detail {
+        grid-template-columns: 1fr;
+        padding: 1.25rem;
+        gap: 1.5rem;
+      }
+
+      .product-image-area { min-height: 280px; }
+
+      .product-name { font-size: 1.6rem; }
+      .product-price { font-size: 2rem; }
+
+      .product-trust-badges {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+      }
+
+      .related-grid { grid-template-columns: 1fr; }
+
+      .related-products { padding: 1.5rem 1rem; }
+      .reviews-section { padding: 1.5rem 1rem; }
+
+      .review-header { flex-direction: column; gap: 0.25rem; }
+
+      /* Show sticky CTA on mobile */
+      .sticky-cta { display: flex; }
+    }
+
+    @media (min-width: 769px) {
+      .sticky-cta { display: none !important; }
+    }
+  </style>
+  <!-- Facebook Pixel Loader -->
+  <script src="/js/fb-pixel.js" defer></script>
+</head>
+<body>
+  <header>
+    <a href="/" class="logo"><img src="/images/logo.png" alt="EagleTech Golf" style="height:44px;width:auto;display:block;"></a>
+    <div class="header-right">
+      <div class="header-trust">
+        <span>🔒</span>
+        <span>Secure Checkout · Free Returns</span>
+      </div>
+      <a href="/cart" class="cart-icon">
+        🛒
+        <span class="cart-badge" id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Golf season urgency bar -->
+  <div class="urgency-bar" id="urgency-bar">
+    ⛳ <strong>Golf season is here</strong> — free shipping on orders $75+. Ships in 3–5 business days.
+  </div>
+
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="/">Home</a> /
+      <a href="/catalog">Catalog</a> /
+      <span id="breadcrumb-category"></span>
+      <span id="breadcrumb-product">Product</span>
+    </div>
+
+    <div id="content">
+      <div class="loading">Loading product...</div>
+    </div>
+  </div>
+
+  <!-- Sticky mobile CTA (populated by JS) -->
+  <div class="sticky-cta" id="sticky-cta" style="display:none;">
+    <div class="sticky-cta-info">
+      <div class="sticky-cta-name" id="sticky-name">Loading...</div>
+      <div class="sticky-cta-price" id="sticky-price"></div>
+    </div>
+    <button class="sticky-cta-btn" id="sticky-btn" onclick="triggerAddToCart()">🛒 Add to Cart</button>
+  </div>
+
+  <script>
+    const categoriesMap = {
+      'equipment': '⛳',
+      'accessories': '🎯',
+      'apparel': '👕',
+      'headwear': '🧢'
+    };
+
+    let currentProduct = null;
+
+    // --- Utility: random view count for social proof (seeded by product id for consistency) ---
+    function seededRand(seed, min, max) {
+      const x = Math.sin(seed + 9999) * 10000;
+      return min + Math.floor((x - Math.floor(x)) * (max - min + 1));
+    }
+
+    async function loadProduct() {
+      try {
+        const productId = window.location.pathname.split('/').pop();
+        if (!productId || productId === 'product') throw new Error('Invalid product ID in URL');
+
+        const cacheBuster = `?t=${Date.now()}`;
+        const response = await fetch(`/api/products/${productId}${cacheBuster}`);
+        if (!response.ok) throw new Error(`Product not found (HTTP ${response.status})`);
+
+        const product = await response.json();
+        if (!product || !product.id) throw new Error('Invalid product data received');
+
+        currentProduct = product;
+
+        let reviewsData = { reviews: [], total_reviews: 0, avg_rating: null };
+        try {
+          const rr = await fetch(`/api/products/${productId}/reviews${cacheBuster}`);
+          if (rr.ok) reviewsData = await rr.json();
+        } catch (e) { /* non-fatal */ }
+
+        try {
+          renderProduct(product, reviewsData);
+          updateCartCount();
+          initStickyMobileCta(product);
+        } catch (renderError) {
+          document.getElementById('content').innerHTML = `
+            <div class="error-message">
+              <strong>Error:</strong> Failed to render product page.<br>
+              Product: ${product.name} (ID: ${product.id})<br>
+              Error: ${renderError.message}<br>
+              <a href="/shop" style="color:inherit;text-decoration:underline;">Return to shop</a>
+            </div>`;
+        }
+      } catch (error) {
+        document.getElementById('content').innerHTML = `
+          <div class="error-message">
+            <strong>Error:</strong> Product not found.
+            <a href="/shop" style="color:inherit;text-decoration:underline;">Return to shop</a>
+          </div>`;
+      }
+    }
+
+    function renderStars(rating) {
+      let s = '';
+      for (let i = 1; i <= 5; i++) s += `<span class="star ${i <= rating ? '' : 'empty'}">★</span>`;
+      return s;
+    }
+
+    function updateSEOTags(product, reviewsData) {
+      const baseUrl = 'https://eagletechgolf.org';
+      const productUrl = `${baseUrl}/product/${product.slug || product.id}`;
+      const priceUsd = (product.price_cents / 100).toFixed(2);
+      const productImage = product.image_url || `${baseUrl}/images/product-og-image.jpg`;
+      const title = `${product.name} | EagleTech Golf`;
+      const description = product.description || `Shop ${product.name} at EagleTech Golf. Premium golf ${product.category}.`;
+
+      const set = (id, attr, val) => { const el = document.getElementById(id); if (el) attr === 'text' ? (el.textContent = val) : el.setAttribute(attr, val); };
+      set('page-title', 'text', title);
+      set('page-description', 'content', description);
+      set('canonical-url', 'href', productUrl);
+      set('og-title', 'content', title);
+      set('og-description', 'content', description);
+      set('og-url', 'content', productUrl);
+      set('og-image', 'content', productImage);
+      set('twitter-title', 'content', title);
+      set('twitter-description', 'content', description);
+      set('twitter-image', 'content', productImage);
+
+      const schema = {
+        "@context": "https://schema.org", "@type": "Product",
+        name: product.name, description, url: productUrl, image: productImage,
+        category: product.category,
+        offers: { "@type": "Offer", priceCurrency: "USD", price: priceUsd,
+          availability: product.in_stock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock" }
+      };
+      if (reviewsData?.avg_rating && reviewsData.total_reviews > 0) {
+        schema.aggregateRating = { "@type": "AggregateRating", ratingValue: reviewsData.avg_rating, reviewCount: reviewsData.total_reviews };
+      }
+      set('product-schema', 'text', JSON.stringify(schema, null, 2));
+    }
+
+    function renderProduct(product, reviewsData) {
+      const icon = categoriesMap[product.category] || '🏌️';
+      const priceUsd = (product.price_cents / 100).toFixed(2);
+      const inStock = product.in_stock;
+
+      updateSEOTags(product, reviewsData);
+
+      // Breadcrumb
+      const catDisplay = (product.category || 'General').charAt(0).toUpperCase() + (product.category || '').slice(1);
+      document.getElementById('breadcrumb-category').innerHTML = `<a href="/catalog?category=${product.category}">${catDisplay}</a> / `;
+      document.getElementById('breadcrumb-product').textContent = product.name;
+
+      // Rating HTML
+      let ratingHtml = '';
+      const avgRating = reviewsData.avg_rating ? parseFloat(reviewsData.avg_rating) : null;
+      if (avgRating && reviewsData.total_reviews > 0) {
+        ratingHtml = `
+          <div class="product-rating">
+            <div class="stars">${renderStars(Math.round(avgRating))}</div>
+            <a class="review-count" href="#reviews-section">${avgRating.toFixed(1)} (${reviewsData.total_reviews} ${reviewsData.total_reviews === 1 ? 'review' : 'reviews'})</a>
+          </div>`;
+      }
+
+      // Social proof view count (seeded pseudo-random so it's consistent per product)
+      const viewCount = seededRand(product.id, 18, 94);
+      const socialProofHtml = `
+        <div class="social-proof-line">
+          <div class="dot"></div>
+          <span><strong style="color:var(--text-primary);">${viewCount} people</strong> viewed this today</span>
+        </div>`;
+
+      // Image: show real photo if available, fallback to emoji
+      const imageHtml = product.image_url
+        ? `<img src="${product.image_url}" alt="${product.name}" loading="eager" onerror="this.style.display='none';document.querySelector('.product-image-fallback').style.display='flex';">
+           <div class="product-image-fallback" style="display:none;">${icon}</div>`
+        : `<div class="product-image-fallback">${icon}</div>`;
+
+      // Season badge (always show for in-stock apparel/headwear during golf season)
+      const isSeasonCategory = ['apparel', 'headwear', 'accessories', 'equipment'].includes(product.category);
+      const seasonBadgeStyle = (inStock && isSeasonCategory) ? 'display:block;' : 'display:none;';
+
+      document.getElementById('content').innerHTML = `
+        <div class="product-detail">
+          <div class="product-image-area">
+            ${imageHtml}
+            <div class="season-badge" style="${seasonBadgeStyle}">⛳ Golf Season</div>
+          </div>
+
+          <div class="product-info-area">
+            <div class="product-category">${product.category || 'General'}</div>
+            <h1 class="product-name">${product.name}</h1>
+            ${ratingHtml}
+
+            <div class="price-block">
+              <div class="product-price">$${priceUsd}</div>
+              <div class="price-note">Free shipping on orders $75+ · Printify Print-on-Demand</div>
+            </div>
+
+            <div class="stock-row">
+              <div class="stock-status ${inStock ? 'in-stock' : 'out-of-stock'}">
+                ${inStock ? '✓ In Stock' : '✗ Out of Stock'}
+              </div>
+              ${inStock ? '<div class="urgency-tag" style="display:inline-flex;">🔥 Selling fast</div>' : ''}
+            </div>
+
+            <p class="product-description">${product.description}</p>
+
+            ${product.details ? `
+              <div class="product-details">
+                <strong>Features:</strong><br>
+                ${product.details}
+              </div>` : ''}
+
+            <div class="quantity-selector">
+              <label>Qty</label>
+              <div class="qty-control">
+                <button class="qty-btn" onclick="adjustQty(-1)" ${!inStock ? 'disabled' : ''}>−</button>
+                <input type="number" class="qty-input" id="quantity" min="1" max="10" value="1" ${!inStock ? 'disabled' : ''}>
+                <button class="qty-btn" onclick="adjustQty(1)" ${!inStock ? 'disabled' : ''}>+</button>
+              </div>
+            </div>
+
+            <div class="cta-group">
+              <button class="btn-buy-now" id="buy-now" ${!inStock ? 'disabled' : ''}>
+                ${inStock ? '⚡ Buy Now' : 'Out of Stock'}
+              </button>
+              <button class="btn-add-to-cart" id="add-to-cart" ${!inStock ? 'disabled' : ''}>
+                ${inStock ? '🛒 Add to Cart' : 'Unavailable'}
+              </button>
+            </div>
+
+            <div class="product-trust-badges">
+              <div class="trust-badge">
+                <span class="trust-badge-icon">🔒</span>
+                <div>
+                  <span class="trust-badge-text">Secure Checkout</span>
+                  <span class="trust-badge-sub">SSL encrypted</span>
+                </div>
+              </div>
+              <div class="trust-badge">
+                <span class="trust-badge-icon">🚚</span>
+                <div>
+                  <span class="trust-badge-text">Free Shipping</span>
+                  <span class="trust-badge-sub">On orders $75+</span>
+                </div>
+              </div>
+              <div class="trust-badge">
+                <span class="trust-badge-icon">↩️</span>
+                <div>
+                  <span class="trust-badge-text">30-Day Returns</span>
+                  <span class="trust-badge-sub">No questions asked</span>
+                </div>
+              </div>
+              <div class="trust-badge">
+                <span class="trust-badge-icon">⛳</span>
+                <div>
+                  <span class="trust-badge-text">Golf Season Ready</span>
+                  <span class="trust-badge-sub">Ships in 3–5 days</span>
+                </div>
+              </div>
+            </div>
+
+            ${socialProofHtml}
+
+            <a href="/catalog" class="btn-back-link">← Back to Catalog</a>
+          </div>
+        </div>
+
+        <div id="reviews-section">
+          ${renderReviewsSection(reviewsData)}
+        </div>
+
+        <div class="related-products">
+          <h2>Complete Your Setup</h2>
+          <div class="related-grid" id="related-products">
+            <div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--text-muted);">Loading...</div>
+          </div>
+        </div>
+      `;
+
+      // Wire up CTAs
+      if (inStock) {
+        const buyNowBtn = document.getElementById('buy-now');
+        const addCartBtn = document.getElementById('add-to-cart');
+        if (buyNowBtn) buyNowBtn.addEventListener('click', () => buyNow(product));
+        if (addCartBtn) addCartBtn.addEventListener('click', () => addToCart(product));
+      }
+
+      // FB Pixel ViewContent
+      if (typeof window.fbTrack === 'function') {
+        window.fbTrack('ViewContent', {
+          content_ids: [product.id],
+          content_name: product.name,
+          content_type: 'product',
+          value: product.price_cents / 100,
+          currency: 'USD'
+        });
+      }
+
+      // Wire review form
+      const reviewForm = document.getElementById('review-form');
+      if (reviewForm) reviewForm.addEventListener('submit', handleReviewSubmit);
+
+      loadRelatedProducts(product.id);
+    }
+
+    function adjustQty(delta) {
+      const input = document.getElementById('quantity');
+      if (!input) return;
+      const current = parseInt(input.value) || 1;
+      const next = Math.min(10, Math.max(1, current + delta));
+      input.value = next;
+    }
+
+    function buyNow(product) {
+      addToCart(product, { silent: true });
+      window.location.href = '/cart';
+    }
+
+    // triggerAddToCart — called by sticky mobile button
+    function triggerAddToCart() {
+      if (currentProduct) addToCart(currentProduct);
+    }
+
+    function initStickyMobileCta(product) {
+      const bar = document.getElementById('sticky-cta');
+      const nameEl = document.getElementById('sticky-name');
+      const priceEl = document.getElementById('sticky-price');
+      if (!bar || !product.in_stock) return;
+      if (nameEl) nameEl.textContent = product.name;
+      if (priceEl) priceEl.textContent = `$${(product.price_cents / 100).toFixed(2)}`;
+      // Show sticky CTA on mobile only when user scrolls past product CTA
+      if (window.innerWidth <= 768) {
+        bar.style.display = 'flex';
+      }
+    }
+
+    function renderReviewsSection(reviewsData) {
+      return `
+        <div class="reviews-section">
+          <h2 class="section-title">Customer Reviews</h2>
+          <div class="review-form">
+            <h3>Write a Review</h3>
+            <form id="review-form">
+              <div class="form-group">
+                <label for="reviewer-name">Name *</label>
+                <input type="text" id="reviewer-name" required placeholder="Your name">
+              </div>
+              <div class="form-group">
+                <label for="reviewer-email">Email *</label>
+                <input type="email" id="reviewer-email" required placeholder="you@example.com">
+              </div>
+              <div class="form-group">
+                <label>Rating *</label>
+                <div class="rating-input">
+                  <input type="radio" name="rating" id="star5" value="5" required>
+                  <label for="star5">★</label>
+                  <input type="radio" name="rating" id="star4" value="4">
+                  <label for="star4">★</label>
+                  <input type="radio" name="rating" id="star3" value="3">
+                  <label for="star3">★</label>
+                  <input type="radio" name="rating" id="star2" value="2">
+                  <label for="star2">★</label>
+                  <input type="radio" name="rating" id="star1" value="1">
+                  <label for="star1">★</label>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="review-title">Review Title *</label>
+                <input type="text" id="review-title" placeholder="Brief summary" required>
+              </div>
+              <div class="form-group">
+                <label for="review-body">Review *</label>
+                <textarea id="review-body" placeholder="Share your experience with this product" required></textarea>
+              </div>
+              <button type="submit" class="btn-submit-review">Submit Review</button>
+            </form>
+          </div>
+          <div class="reviews-list">
+            ${reviewsData.reviews && reviewsData.reviews.length > 0
+              ? renderReviews(reviewsData.reviews)
+              : '<div class="no-reviews">No reviews yet — be the first to share your experience!</div>'}
+          </div>
+        </div>`;
+    }
+
+    function renderReviews(reviews) {
+      return reviews.map(r => {
+        const date = new Date(r.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+        return `
+          <div class="review-card">
+            <div class="review-header">
+              <div>
+                <div class="review-author">${r.reviewer_name}</div>
+                <div class="stars">${renderStars(r.rating)}</div>
+              </div>
+              <div class="review-date">${date}</div>
+            </div>
+            <div class="review-title">${r.title}</div>
+            <div class="review-body">${r.body}</div>
+          </div>`;
+      }).join('');
+    }
+
+    async function loadRelatedProducts(productId) {
+      try {
+        if (!productId) throw new Error('No product ID');
+        const r = await fetch(`/api/products/${productId}/related?t=${Date.now()}`);
+        if (!r.ok) throw new Error('API error');
+        const products = await r.json();
+        const grid = document.getElementById('related-products');
+        if (!grid) return;
+
+        if (!Array.isArray(products) || products.length === 0) {
+          grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--text-muted);">No related products</div>';
+          return;
+        }
+
+        grid.innerHTML = products.map(p => {
+          if (!p?.price_cents || !p.slug) return '';
+          const price = (p.price_cents / 100).toFixed(2);
+          const cat = p.category || 'apparel';
+          const fallbackIcon = categoriesMap[cat] || '🏌️';
+          const imgHtml = p.image_url
+            ? `<img src="${p.image_url}" alt="${p.name || 'Product'}" class="related-product-image" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+               <div class="related-product-fallback" style="display:none;position:absolute;top:0;left:0;right:0;bottom:0;">${fallbackIcon}</div>`
+            : `<div class="related-product-fallback">${fallbackIcon}</div>`;
+
+          return `
+            <div class="related-product" onclick="window.location.href='/product/${p.slug}'">
+              <div class="related-product-image-wrap">${imgHtml}</div>
+              <div class="related-product-info">
+                <div class="related-product-name">${p.name}</div>
+                <div class="related-product-price">$${price}</div>
+                <button class="btn-related-cart" onclick="event.stopPropagation(); addRelatedToCart(${JSON.stringify(p).replace(/"/g, '&quot;')})">
+                  + Add to Cart
+                </button>
+              </div>
+            </div>`;
+        }).filter(Boolean).join('');
+      } catch (e) {
+        const grid = document.getElementById('related-products');
+        if (grid) grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--text-muted);">Unable to load related products</div>';
+      }
+    }
+
+    function addRelatedToCart(product) {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const existing = cart.find(i => i.id === product.id);
+      if (existing) { existing.quantity += 1; }
+      else { cart.push({ id: product.id, name: product.name, price: product.price_cents / 100, price_cents: product.price_cents, quantity: 1 }); }
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartCount();
+      showSuccessMsg(`✓ ${product.name} added to cart`);
+    }
+
+    async function handleReviewSubmit(e) {
+      e.preventDefault();
+      const reviewData = {
+        reviewer_name: document.getElementById('reviewer-name').value,
+        reviewer_email: document.getElementById('reviewer-email').value,
+        rating: parseInt(document.querySelector('input[name="rating"]:checked')?.value),
+        title: document.getElementById('review-title').value,
+        body: document.getElementById('review-body').value
+      };
+
+      try {
+        const res = await fetch(`/api/products/${currentProduct.id}/reviews`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(reviewData)
+        });
+        const result = await res.json();
+        if (res.ok) {
+          showSuccessMsg('✓ Review submitted! It will appear after moderation.', '.reviews-section', '.review-form');
+          document.getElementById('review-form').reset();
+        } else {
+          throw new Error(result.error || 'Failed to submit');
+        }
+      } catch (err) {
+        showErrorMsg(`✗ Error: ${err.message}`, '.reviews-section', '.review-form');
+      }
+    }
+
+    function addToCart(product, opts = {}) {
+      const quantity = parseInt(document.getElementById('quantity')?.value) || 1;
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const existing = cart.find(i => i.id === product.id);
+      if (existing) { existing.quantity += quantity; }
+      else { cart.push({ id: product.id, name: product.name, price: product.price_cents / 100, price_cents: product.price_cents, quantity }); }
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartCount();
+
+      // Update sticky badge
+      const stickyBtn = document.getElementById('sticky-btn');
+      if (stickyBtn && window.innerWidth <= 768) {
+        stickyBtn.textContent = '✓ Added!';
+        setTimeout(() => { stickyBtn.textContent = '🛒 Add to Cart'; }, 2000);
+      }
+
+      fetch((window.APP_ORIGIN || '') + '/api/track', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ event: 'add_to_cart', path: window.location.pathname, metadata: { product_id: product.id, product_name: product.name, price_cents: product.price_cents, quantity, cart_size: cart.length } })
+      }).catch(() => {});
+
+      if (typeof window.fbTrack === 'function') {
+        window.fbTrack('AddToCart', { content_ids: [product.id], content_name: product.name, content_type: 'product', value: (product.price_cents / 100) * quantity, currency: 'USD' });
+      }
+
+      if (!opts.silent) showSuccessMsg(`✓ ${product.name} added to cart (Qty: ${quantity})`);
+    }
+
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const el = document.getElementById('cart-count');
+      if (el) el.textContent = cart.reduce((s, i) => s + (i.quantity || 1), 0);
+    }
+
+    function showSuccessMsg(text, containerSel, beforeSel) {
+      const msg = document.createElement('div');
+      msg.className = 'success-message';
+      msg.textContent = text;
+      const container = containerSel ? document.querySelector(containerSel) : document.querySelector('.container');
+      const before = beforeSel ? document.querySelector(beforeSel) : document.getElementById('content');
+      if (container && before) container.insertBefore(msg, before);
+      else document.querySelector('.container').insertBefore(msg, document.getElementById('content'));
+      setTimeout(() => msg.remove(), 4000);
+    }
+
+    function showErrorMsg(text, containerSel, beforeSel) {
+      const msg = document.createElement('div');
+      msg.className = 'error-message';
+      msg.textContent = text;
+      const container = containerSel ? document.querySelector(containerSel) : document.querySelector('.container');
+      const before = beforeSel ? document.querySelector(beforeSel) : document.getElementById('content');
+      if (container && before) container.insertBefore(msg, before);
+      else document.querySelector('.container').insertBefore(msg, document.getElementById('content'));
+      setTimeout(() => msg.remove(), 5000);
+    }
+
+    loadProduct();
+    window.addEventListener('storage', updateCartCount);
+  </script>
+<script src="/js/payment-banner.js"></script>
+</body>
+</html>

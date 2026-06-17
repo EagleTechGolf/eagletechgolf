@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics Dashboard | EagleTech Golf Admin</title>
+  <link rel="icon" type="image/png" href="/images/logo.png">
+  <link rel="apple-touch-icon" href="/images/logo.png">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #0a1e2e 0%, #0d2e3e 100%);
+      color: #e0e0e0;
+      min-height: 100vh;
+    }
+
+    header {
+      background: rgba(10, 30, 46, 0.95);
+      border-bottom: 2px solid #d4af37;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo { display: flex; align-items: center; gap: 8px; text-decoration: none; }
+
+    nav { display: flex; gap: 1.5rem; }
+    nav a { color: #e0e0e0; text-decoration: none; transition: color 0.3s; }
+    nav a:hover { color: #d4af37; }
+    nav a.active { color: #d4af37; font-weight: bold; }
+
+    .container { max-width: 1400px; margin: 0 auto; padding: 2rem 1rem; }
+
+    h1 {
+      color: #d4af37;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .time-filters {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .time-filters button {
+      background: rgba(20, 40, 60, 0.8);
+      border: 1px solid #d4af37;
+      color: #e0e0e0;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+
+    .time-filters button:hover,
+    .time-filters button.active {
+      background: #d4af37;
+      color: #0a1e2e;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: rgba(20, 40, 60, 0.8);
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+
+    .stat-card h3 {
+      color: #d4af37;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      letter-spacing: 1px;
+    }
+
+    .stat-value {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .stat-sub {
+      font-size: 0.9rem;
+      color: #a0a0a0;
+      margin-top: 0.25rem;
+    }
+
+    .section {
+      background: rgba(20, 40, 60, 0.8);
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .section h2 {
+      color: #d4af37;
+      margin-bottom: 1.5rem;
+      font-size: 1.3rem;
+    }
+
+    .funnel-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .funnel-step {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .funnel-bar-container {
+      flex: 1;
+      background: rgba(10, 30, 46, 0.8);
+      border-radius: 8px;
+      height: 50px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .funnel-bar {
+      height: 100%;
+      background: linear-gradient(to right, #d4af37, #e8c56a);
+      display: flex;
+      align-items: center;
+      padding: 0 1rem;
+      transition: width 0.5s ease;
+    }
+
+    .funnel-label {
+      position: absolute;
+      left: 1rem;
+      color: #0a1e2e;
+      font-weight: bold;
+      font-size: 0.95rem;
+      z-index: 10;
+    }
+
+    .funnel-value {
+      min-width: 80px;
+      text-align: right;
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #d4af37;
+    }
+
+    .funnel-rate {
+      min-width: 70px;
+      text-align: right;
+      color: #a0a0a0;
+      font-size: 0.85rem;
+    }
+
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      background: rgba(10, 30, 46, 0.8);
+      color: #d4af37;
+      text-align: left;
+      padding: 0.85rem 1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+    }
+    td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    tr:hover { background: rgba(255, 255, 255, 0.05); }
+
+    .product-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .product-thumb {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid #d4af37;
+    }
+
+    .product-name {
+      font-weight: 600;
+      color: #e0e0e0;
+    }
+
+    .product-price {
+      color: #d4af37;
+      font-size: 0.9rem;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 3rem;
+      color: #d4af37;
+      font-size: 1.2rem;
+    }
+
+    .error {
+      background: rgba(220, 53, 69, 0.2);
+      border: 1px solid #dc3545;
+      color: #ff6b7a;
+      padding: 1rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .two-col { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      header { flex-direction: column; gap: 1rem; }
+      nav { flex-wrap: wrap; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" class="logo">
+      <img src="/images/logo.png" alt="EagleTech Golf" style="height:44px;width:auto;display:block;">
+    </a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/shop">Shop</a>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/admin/analytics" class="active">Analytics</a>
+      <a href="/admin/orders">Orders</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1>📊 Analytics Dashboard</h1>
+
+    <div id="error-container"></div>
+    <div id="loading" class="loading">Loading analytics data...</div>
+
+    <div id="content" style="display: none;">
+      <!-- Key Metrics -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>Total Visits (7d)</h3>
+          <div class="stat-value" id="stat-visits-7d">0</div>
+          <div class="stat-sub" id="stat-visits-30d-label">0 in last 30 days</div>
+        </div>
+        <div class="stat-card">
+          <h3>Unique Visitors (7d)</h3>
+          <div class="stat-value" id="stat-visitors-7d">0</div>
+          <div class="stat-sub" id="stat-visitors-30d-label">0 in last 30 days</div>
+        </div>
+        <div class="stat-card">
+          <h3>Revenue (7d)</h3>
+          <div class="stat-value" id="stat-revenue-7d">$0</div>
+          <div class="stat-sub" id="stat-revenue-30d-label">$0 in last 30 days</div>
+        </div>
+        <div class="stat-card">
+          <h3>Checkout Conversion</h3>
+          <div class="stat-value" id="stat-checkout-rate">0%</div>
+          <div class="stat-sub" id="stat-checkout-detail">0 initiated → 0 completed</div>
+        </div>
+        <div class="stat-card">
+          <h3>DB Completed Orders (7d)</h3>
+          <div class="stat-value" id="stat-orders-7d">0</div>
+          <div class="stat-sub" id="stat-orders-30d-label">0 in last 30 days</div>
+        </div>
+      </div>
+
+      <!-- Two-column layout: Funnel + Checkout Conversion -->
+      <div class="two-col">
+        <!-- Cart Conversion Funnel -->
+        <div class="section">
+          <h2>E-Commerce Funnel</h2>
+          <div class="funnel-container" id="funnel-container"></div>
+        </div>
+
+        <!-- Checkout Conversion -->
+        <div class="section">
+          <h2>Checkout Conversion</h2>
+          <div style="margin-bottom: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: rgba(10,30,46,0.6); border-radius: 6px; margin-bottom: 8px;">
+              <span style="color: #a0a0a0; font-size: 0.9rem;">This Week (7d)</span>
+              <span style="font-weight: 700; font-size: 1.4rem; color: #d4af37;" id="cv-rate-7d">0%</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: #888; margin-bottom: 16px;">
+              <span id="cv-initiated-7d">0 initiated</span>
+              <span>→</span>
+              <span id="cv-completed-7d">0 completed</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: rgba(10,30,46,0.6); border-radius: 6px; margin-bottom: 8px;">
+              <span style="color: #a0a0a0; font-size: 0.9rem;">This Month (30d)</span>
+              <span style="font-weight: 700; font-size: 1.4rem; color: #d4af37;" id="cv-rate-30d">0%</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: #888; margin-bottom: 16px;">
+              <span id="cv-initiated-30d">0 initiated</span>
+              <span>→</span>
+              <span id="cv-completed-30d">0 completed</span>
+            </div>
+          </div>
+          <div style="border-top: 1px solid rgba(212,175,55,0.2); padding-top: 1rem;">
+            <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #d4af37; margin-bottom: 8px;">DB State (Orders Table)</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              <div style="background: rgba(10,30,46,0.6); padding: 12px; border-radius: 6px; text-align: center;">
+                <div style="font-size: 1.5rem; font-weight: 700; color: #fff;" id="db-orders-7d">0</div>
+                <div style="font-size: 0.75rem; color: #888;">Orders (7d)</div>
+              </div>
+              <div style="background: rgba(10,30,46,0.6); padding: 12px; border-radius: 6px; text-align: center;">
+                <div style="font-size: 1.5rem; font-weight: 700; color: #4a9d6f;" id="db-completed-7d">0</div>
+                <div style="font-size: 0.75rem; color: #888;">Completed (7d)</div>
+              </div>
+              <div style="background: rgba(10,30,46,0.6); padding: 12px; border-radius: 6px; text-align: center; grid-column: span 2;">
+                <div style="font-size: 1.5rem; font-weight: 700; color: #4a9d6f;" id="db-completed-30d">0</div>
+                <div style="font-size: 0.75rem; color: #888;">Completed (30d)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-width Top Products -->
+      <div class="section">
+        <h2>Top Viewed Products (7d)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Product</th>
+              <th>Price</th>
+              <th>Views</th>
+            </tr>
+          </thead>
+          <tbody id="top-products"></tbody>
+        </table>
+      </div>
+
+      <!-- Top Pages & Referrers -->
+      <div class="two-col">
+        <div class="section">
+          <h2>Top Pages (7d)</h2>
+          <table>
+            <thead>
+              <tr><th>Page</th><th>Views</th></tr>
+            </thead>
+            <tbody id="top-pages"></tbody>
+          </table>
+        </div>
+
+        <div class="section">
+          <h2>Traffic Sources (7d)</h2>
+          <table>
+            <thead>
+              <tr><th>Source</th><th>Sessions</th></tr>
+            </thead>
+            <tbody id="top-referrers"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function loadAnalytics() {
+      document.getElementById('loading').style.display = 'block';
+      document.getElementById('content').style.display = 'none';
+      document.getElementById('error-container').innerHTML = '';
+
+      try {
+        const response = await fetch('/api/admin/analytics');
+        if (!response.ok) throw new Error('Failed to fetch analytics data');
+
+        const data = await response.json();
+        renderAnalytics(data);
+
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('content').style.display = 'block';
+      } catch (error) {
+        console.error('Error loading analytics:', error);
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('error-container').innerHTML = `
+          <div class="error">
+            <strong>Error:</strong> Failed to load analytics data. ${error.message}
+          </div>
+        `;
+      }
+    }
+
+    function renderAnalytics(data) {
+      // Visits
+      document.getElementById('stat-visits-7d').textContent = formatNumber(data.visits['7d']);
+      document.getElementById('stat-visits-30d-label').textContent = formatNumber(data.visits['30d']) + ' in last 30 days';
+
+      // Unique visitors
+      document.getElementById('stat-visitors-7d').textContent = formatNumber(data.uniqueVisitors['7d']);
+      document.getElementById('stat-visitors-30d-label').textContent = formatNumber(data.uniqueVisitors['30d']) + ' in last 30 days';
+
+      // Revenue
+      document.getElementById('stat-revenue-7d').textContent = '$' + formatNumber(data.revenue['7d']);
+      document.getElementById('stat-revenue-30d-label').textContent = '$' + formatNumber(data.revenue['30d']) + ' in last 30 days';
+
+      // Checkout conversion
+      const cv = data.checkoutConversion || {};
+      document.getElementById('stat-checkout-rate').textContent = cv.rate_7d || '0%';
+      document.getElementById('stat-checkout-detail').textContent =
+        formatNumber(cv.initiated_7d || 0) + ' initiated → ' + formatNumber(cv.completed_7d || 0) + ' completed';
+      document.getElementById('cv-rate-7d').textContent = cv.rate_7d || '0%';
+      document.getElementById('cv-initiated-7d').textContent = formatNumber(cv.initiated_7d || 0) + ' initiated';
+      document.getElementById('cv-completed-7d').textContent = formatNumber(cv.completed_7d || 0) + ' completed';
+      document.getElementById('cv-rate-30d').textContent = cv.rate_30d || '0%';
+      document.getElementById('cv-initiated-30d').textContent = formatNumber(cv.initiated_30d || 0) + ' initiated';
+      document.getElementById('cv-completed-30d').textContent = formatNumber(cv.completed_30d || 0) + ' completed';
+      document.getElementById('db-orders-7d').textContent = formatNumber(cv.db_orders_7d || 0);
+      document.getElementById('db-completed-7d').textContent = formatNumber(cv.db_completed_7d || 0);
+      document.getElementById('db-completed-30d').textContent = formatNumber(cv.db_completed_30d || 0);
+      document.getElementById('stat-orders-7d').textContent = formatNumber(cv.db_completed_7d || 0);
+      document.getElementById('stat-orders-30d-label').textContent = formatNumber(cv.db_completed_30d || 0) + ' in last 30 days';
+
+      // Funnel
+      renderFunnel(data.eventBreakdown);
+
+      // Top products
+      renderTopProducts(data.topProducts);
+
+      // Top pages
+      renderTopPages(data.topPages);
+
+      // Top referrers
+      renderTopReferrers(data.topReferrers);
+    }
+
+    function renderFunnel(eventBreakdown) {
+      const map = {};
+      eventBreakdown.forEach(e => { map[e.event_type] = parseInt(e.count, 10); });
+
+      const steps = [
+        { key: 'product_view', label: 'Product Views', count: map['product_view'] || 0 },
+        { key: 'add_to_cart', label: 'Add to Cart', count: map['add_to_cart'] || 0 },
+        { key: 'checkout_start', label: 'Checkout Started', count: map['checkout_start'] || 0 },
+        { key: 'order_complete', label: 'Orders Completed', count: map['order_complete'] || 0 }
+      ];
+
+      const maxCount = Math.max(...steps.map(s => s.count), 1);
+      const container = document.getElementById('funnel-container');
+
+      container.innerHTML = steps.map((step, i) => {
+        const pct = ((step.count / maxCount) * 100).toFixed(1);
+        const rate = i > 0 && steps[i - 1].count > 0
+          ? ((step.count / steps[i - 1].count) * 100).toFixed(0) + '%'
+          : '—';
+        return `
+          <div class="funnel-step">
+            <div class="funnel-bar-container">
+              <div class="funnel-label">${step.label}</div>
+              <div class="funnel-bar" style="width: ${pct}%"></div>
+            </div>
+            <div class="funnel-value">${formatNumber(step.count)}</div>
+            <div class="funnel-rate">${rate}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTopProducts(products) {
+      const tbody = document.getElementById('top-products');
+      if (!products || products.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:2rem;color:#888;">No product data available</td></tr>';
+        return;
+      }
+      tbody.innerHTML = products.map((p, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td>
+            <div class="product-row">
+              <img src="${p.image || '/images/logo.png'}" alt="${p.name}" class="product-thumb" onerror="this.src='/images/logo.png'">
+              <div>
+                <div class="product-name">${p.name}</div>
+              </div>
+            </div>
+          </td>
+          <td class="product-price">$${p.price}</td>
+          <td><strong>${formatNumber(p.viewCount)}</strong></td>
+        </tr>
+      `).join('');
+    }
+
+    function renderTopPages(pages) {
+      const tbody = document.getElementById('top-pages');
+      if (!pages || pages.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="2" style="text-align:center;padding:2rem;color:#888;">No page data</td></tr>';
+        return;
+      }
+      tbody.innerHTML = pages.map(p => `
+        <tr>
+          <td><strong>${p.path}</strong></td>
+          <td>${formatNumber(p.views)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderTopReferrers(referrers) {
+      const tbody = document.getElementById('top-referrers');
+      if (!referrers || referrers.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="2" style="text-align:center;padding:2rem;color:#888;">Direct traffic only</td></tr>';
+        return;
+      }
+      tbody.innerHTML = referrers.map(r => {
+        let label = r.referrer;
+        try {
+          label = new URL(r.referrer).hostname;
+        } catch (e) { /* use as-is */ }
+        return `
+          <tr>
+            <td>${label}</td>
+            <td>${formatNumber(r.count)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function formatNumber(n) {
+      if (typeof n === 'string') return n;
+      return parseInt(n, 10).toLocaleString();
+    }
+
+    // Initialize
+    loadAnalytics();
+  </script>
+</body>
+</html>

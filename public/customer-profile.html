@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Profile - EagleTech Golf</title>
+    <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="apple-touch-icon" href="/images/logo.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Customer Profile - EagleTech Golf">
+    <meta property="og:image" content="https://pub-629428d185ca4960a0a73c850d32294b.r2.dev/company_2448/images/939fa5d9-7560-42c9-b142-9c1c9d888709.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://pub-629428d185ca4960a0a73c850d32294b.r2.dev/company_2448/images/939fa5d9-7560-42c9-b142-9c1c9d888709.png">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --green: #10B981;
+            --green-dark: #059669;
+            --green-light: #34D399;
+            --red: #EF4444;
+            --bg: #0A0A0A;
+            --bg-card: #141414;
+            --bg-card-hover: #1A1A1A;
+            --text: #F5F5F5;
+            --text-muted: #9CA3AF;
+            --border: #222;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 22px;
+            color: var(--text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--green);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .back-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 24px;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--green);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--green);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            background: var(--green-light);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .card h2 {
+            margin-bottom: 16px;
+            font-size: 18px;
+        }
+
+        .profile-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 24px;
+        }
+
+        .profile-info h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .profile-meta {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-left: 12px;
+        }
+
+        .badge-standard { background: #374151; color: #D1D5DB; }
+        .badge-premium { background: #1E3A8A; color: #93C5FD; }
+        .badge-vip { background: #581C87; color: #E9D5FF; }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+        }
+
+        .info-item {
+            padding: 16px;
+            background: var(--bg);
+            border-radius: 8px;
+        }
+
+        .info-label {
+            color: var(--text-muted);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .info-value {
+            font-size: 24px;
+            font-weight: 600;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 16px 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .status-confirmed { color: var(--green); }
+        .status-cancelled { color: var(--red); text-decoration: line-through; }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 24px;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="/" class="logo"><img src="/images/logo.png" alt="EagleTech Golf" style="height:44px;width:auto;display:block;"></a>
+        </header>
+
+        <a href="/customers" class="back-link">← Back to Customers</a>
+
+        <div id="customerProfile">
+            <div class="empty-state">
+                <h3>Loading customer profile...</h3>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const customerId = window.location.pathname.split('/').pop();
+        let customer = null;
+
+        async function loadCustomer() {
+            try {
+                const response = await fetch(`/api/customers/${customerId}`);
+                customer = await response.json();
+                renderProfile();
+            } catch (err) {
+                document.getElementById('customerProfile').innerHTML = `
+                    <div class="empty-state">
+                        <h3>Customer not found</h3>
+                        <p>The customer you're looking for doesn't exist</p>
+                    </div>
+                `;
+            }
+        }
+
+        function renderProfile() {
+            const container = document.getElementById('customerProfile');
+
+            container.innerHTML = `
+                <div class="card">
+                    <div class="profile-header">
+                        <div class="profile-info">
+                            <h1>
+                                ${customer.name}
+                                <span class="badge badge-${customer.membership_tier}">${customer.membership_tier}</span>
+                            </h1>
+                            <div class="profile-meta">
+                                ${customer.email || 'No email'} • ${customer.phone || 'No phone'}
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary" onclick="editCustomer()">Edit Customer</button>
+                    </div>
+
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-label">Total Visits</div>
+                            <div class="info-value">${customer.total_visits || 0}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Total Spent</div>
+                            <div class="info-value">$${((customer.total_spent_cents || 0) / 100).toFixed(2)}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Last Visit</div>
+                            <div class="info-value" style="font-size: 16px; margin-top: 4px;">
+                                ${customer.last_visit_at ? new Date(customer.last_visit_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Never'}
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Member Since</div>
+                            <div class="info-value" style="font-size: 16px; margin-top: 4px;">
+                                ${new Date(customer.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                            </div>
+                        </div>
+                    </div>
+
+                    ${customer.notes ? `
+                        <div style="margin-top: 24px; padding: 16px; background: var(--bg); border-radius: 8px;">
+                            <div class="info-label">Notes</div>
+                            <p style="margin-top: 8px; line-height: 1.6;">${customer.notes}</p>
+                        </div>
+                    ` : ''}
+                </div>
+
+                <div class="card">
+                    <h2>Booking History (${customer.bookings.length})</h2>
+
+                    ${customer.bookings.length === 0 ? `
+                        <div class="empty-state">
+                            <h3>No bookings yet</h3>
+                            <p>This customer hasn't made any bookings</p>
+                        </div>
+                    ` : `
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Bay</th>
+                                    <th>Price</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${customer.bookings.map(booking => {
+                                    const startDate = new Date(booking.start_time);
+                                    const endDate = new Date(booking.end_time);
+                                    return `
+                                        <tr>
+                                            <td>${startDate.toLocaleDateString()}</td>
+                                            <td>${startDate.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})} - ${endDate.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</td>
+                                            <td>Bay ${booking.bay_number}</td>
+                                            <td>$${(booking.price_cents / 100).toFixed(2)}</td>
+                                            <td class="status-${booking.status}">${booking.status}</td>
+                                        </tr>
+                                    `;
+                                }).join('')}
+                            </tbody>
+                        </table>
+                    `}
+                </div>
+            `;
+        }
+
+        function editCustomer() {
+            const name = prompt('Name:', customer.name);
+            if (!name) return;
+
+            const email = prompt('Email:', customer.email || '');
+            const phone = prompt('Phone:', customer.phone || '');
+            const tier = prompt('Membership tier (standard/premium/vip):', customer.membership_tier);
+            const notes = prompt('Notes:', customer.notes || '');
+
+            fetch(`/api/customers/${customerId}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name,
+                    email: email || null,
+                    phone: phone || null,
+                    membershipTier: tier,
+                    notes: notes || ''
+                })
+            })
+            .then(() => loadCustomer())
+            .catch(err => alert('Failed to update customer'));
+        }
+
+        // Initial load
+        loadCustomer();
+    </script>
+<script src="/js/payment-banner.js"></script>
+</body>
+</html>

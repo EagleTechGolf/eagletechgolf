@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discount Codes Management | EagleTech Golf Admin</title>
+    <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="apple-touch-icon" href="/images/logo.png">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #0a1e2e 0%, #0d2e3e 100%);
+      color: #e0e0e0;
+      min-height: 100vh;
+    }
+
+    header {
+      background: rgba(10, 30, 46, 0.95);
+      border-bottom: 2px solid #d4af37;
+      padding: 1rem 2rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    h1 {
+      color: #d4af37;
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      color: #d4af37;
+      margin-bottom: 1rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: rgba(20, 50, 70, 0.6);
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      color: #d4af37;
+      min-width: 120px;
+    }
+
+    select, input {
+      background: rgba(20, 50, 70, 0.6);
+      border: 1px solid #d4af37;
+      color: #e0e0e0;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      flex: 1;
+      min-width: 150px;
+    }
+
+    select:focus, input:focus {
+      outline: none;
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+    }
+
+    button {
+      background: #d4af37;
+      color: #0a1e2e;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: rgba(212, 175, 55, 0.2);
+      color: #d4af37;
+      border: 1px solid #d4af37;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(212, 175, 55, 0.3);
+    }
+
+    .btn-danger {
+      background: #e74c3c;
+      color: white;
+      padding: 0.4rem 0.8rem;
+      font-size: 0.85rem;
+    }
+
+    .btn-danger:hover {
+      background: #c0392b;
+    }
+
+    .table-container {
+      background: rgba(20, 50, 70, 0.6);
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead {
+      background: rgba(212, 175, 55, 0.1);
+      border-bottom: 2px solid #d4af37;
+    }
+
+    th {
+      padding: 1rem;
+      text-align: left;
+      color: #d4af37;
+      font-weight: 600;
+    }
+
+    td {
+      padding: 1rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    tr:hover {
+      background: rgba(212, 175, 55, 0.05);
+    }
+
+    .status-active {
+      color: #2ecc71;
+      font-weight: 600;
+    }
+
+    .status-inactive {
+      color: #e74c3c;
+      font-weight: 600;
+    }
+
+    .status-toggle {
+      cursor: pointer;
+      padding: 0.3rem 0.8rem;
+      border-radius: 4px;
+      border: 1px solid #d4af37;
+      background: transparent;
+      color: #d4af37;
+      transition: all 0.3s;
+    }
+
+    .status-toggle:hover {
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: rgba(20, 50, 70, 0.6);
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #d4af37;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      color: #a0a0a0;
+      font-size: 0.9rem;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 2rem;
+      color: #d4af37;
+    }
+
+    .error {
+      background: rgba(231, 76, 60, 0.1);
+      border: 1px solid #e74c3c;
+      color: #e74c3c;
+      padding: 1rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+
+    .success {
+      background: rgba(46, 204, 113, 0.1);
+      border: 1px solid #2ecc71;
+      color: #2ecc71;
+      padding: 1rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+
+    .nav-links {
+      margin-bottom: 2rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #d4af37;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border: 1px solid #d4af37;
+      border-radius: 4px;
+      transition: all 0.3s;
+    }
+
+    .nav-links a:hover {
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .expiry-warning {
+      color: #f39c12;
+    }
+
+    .expiry-expired {
+      color: #e74c3c;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><img src="/images/logo.png" alt="EagleTech Golf" style="height:40px;width:auto;display:block;"><span style="color:#d4af37;font-size:0.8rem;margin-left:8px;">Admin</span></div>
+  </header>
+
+  <main>
+    <h1>Discount Code Management</h1>
+
+    <div class="nav-links">
+      <a href="/admin/products">Products</a>
+      <a href="/admin/orders">Orders</a>
+      <a href="/admin/subscribers">Subscribers</a>
+      <a href="/admin/metrics">Metrics</a>
+      <a href="/admin/blog">Blog</a>
+      <a href="/admin/discounts" style="border-color: #2ecc71; color: #2ecc71;">Discounts</a>
+    </div>
+
+    <div id="message"></div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-value" id="total-codes">0</div>
+        <div class="stat-label">Total Codes</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="active-codes">0</div>
+        <div class="stat-label">Active Codes</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="total-uses">0</div>
+        <div class="stat-label">Total Uses</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Create New Discount Code</h2>
+      <div class="form-group">
+        <label for="new-code">Code:</label>
+        <input type="text" id="new-code" placeholder="e.g., SAVE20" style="flex: 1;">
+      </div>
+      <div class="form-group">
+        <label for="new-type">Type:</label>
+        <select id="new-type" style="flex: 1;">
+          <option value="percentage">Percentage (%)</option>
+          <option value="fixed">Fixed ($)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="new-value">Value:</label>
+        <input type="number" id="new-value" placeholder="e.g., 10" style="flex: 1;">
+      </div>
+      <div class="form-group">
+        <label for="new-min-order">Min Order ($):</label>
+        <input type="number" id="new-min-order" placeholder="Optional minimum order" style="flex: 1;">
+      </div>
+      <div class="form-group">
+        <label for="new-max-uses">Max Uses:</label>
+        <input type="number" id="new-max-uses" placeholder="Leave empty for unlimited" style="flex: 1;">
+      </div>
+      <div class="form-group">
+        <label for="new-expires">Expires (ISO):</label>
+        <input type="datetime-local" id="new-expires" style="flex: 1;">
+      </div>
+      <button onclick="createCode()">Create Discount Code</button>
+    </div>
+
+    <div class="card">
+      <h2>All Discount Codes</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Type</th>
+              <th>Value</th>
+              <th>Min Order</th>
+              <th>Max Uses</th>
+              <th>Uses</th>
+              <th>Status</th>
+              <th>Expires</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="discounts-table">
+            <tr>
+              <td colspan="9" class="loading">Loading discount codes...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let allDiscounts = [];
+
+    async function loadDiscounts() {
+      try {
+        const response = await fetch('/api/admin/discounts');
+        if (!response.ok) throw new Error('Failed to load discounts');
+        allDiscounts = await response.json();
+        renderDiscounts();
+        updateStats();
+      } catch (err) {
+        showMessage('Error loading discount codes: ' + err.message, 'error');
+        console.error('Error:', err);
+      }
+    }
+
+    function renderDiscounts() {
+      const tbody = document.getElementById('discounts-table');
+      if (allDiscounts.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; padding: 2rem;">No discount codes yet</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = allDiscounts.map(discount => {
+        const isActive = discount.active;
+        const isExpired = discount.expires_at && new Date(discount.expires_at) < new Date();
+        const expiresDate = discount.expires_at ? new Date(discount.expires_at).toLocaleDateString() : 'Never';
+
+        return `
+          <tr>
+            <td><strong>${discount.code}</strong></td>
+            <td>${discount.type === 'percentage' ? '%' : '$'}</td>
+            <td>${discount.value}${discount.type === 'percentage' ? '%' : ''}</td>
+            <td>$${(discount.min_order_cents / 100).toFixed(2)}</td>
+            <td>${discount.max_uses ? discount.max_uses : 'Unlimited'}</td>
+            <td>${discount.used_count}</td>
+            <td>
+              <span class="${isActive && !isExpired ? 'status-active' : 'status-inactive'}">
+                ${isExpired ? 'EXPIRED' : (isActive ? 'ACTIVE' : 'INACTIVE')}
+              </span>
+            </td>
+            <td class="${isExpired ? 'expiry-expired' : 'expiry-warning'}">
+              ${expiresDate}
+            </td>
+            <td>
+              <button class="btn-secondary" onclick="toggleStatus(${discount.id}, ${isActive})">
+                ${isActive ? 'Deactivate' : 'Activate'}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function createCode() {
+      const code = document.getElementById('new-code').value.trim().toUpperCase();
+      const type = document.getElementById('new-type').value;
+      const value = parseInt(document.getElementById('new-value').value);
+      const minOrder = parseInt(document.getElementById('new-min-order').value) || 0;
+      const maxUses = parseInt(document.getElementById('new-max-uses').value) || null;
+      const expires = document.getElementById('new-expires').value;
+
+      if (!code || !value) {
+        showMessage('Please fill in required fields (code, value)', 'error');
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/admin/discounts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            code,
+            type,
+            value,
+            min_order_cents: minOrder * 100,
+            max_uses: maxUses,
+            expires_at: expires ? new Date(expires).toISOString() : null
+          })
+        });
+
+        if (!response.ok) {
+          const error = await response.json();
+          throw new Error(error.error);
+        }
+
+        showMessage(`Discount code "${code}" created successfully!`, 'success');
+        document.getElementById('new-code').value = '';
+        document.getElementById('new-value').value = '';
+        document.getElementById('new-min-order').value = '';
+        document.getElementById('new-max-uses').value = '';
+        document.getElementById('new-expires').value = '';
+
+        await loadDiscounts();
+      } catch (err) {
+        showMessage('Error creating code: ' + err.message, 'error');
+      }
+    }
+
+    async function toggleStatus(id, currentActive) {
+      try {
+        const response = await fetch(`/api/admin/discounts/${id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ active: !currentActive })
+        });
+
+        if (!response.ok) throw new Error('Failed to update status');
+
+        await loadDiscounts();
+        showMessage(`Code status updated!`, 'success');
+      } catch (err) {
+        showMessage('Error updating code: ' + err.message, 'error');
+      }
+    }
+
+    function updateStats() {
+      const totalCodes = allDiscounts.length;
+      const activeCodes = allDiscounts.filter(d => d.active && (!d.expires_at || new Date(d.expires_at) > new Date())).length;
+      const totalUses = allDiscounts.reduce((sum, d) => sum + d.used_count, 0);
+
+      document.getElementById('total-codes').textContent = totalCodes;
+      document.getElementById('active-codes').textContent = activeCodes;
+      document.getElementById('total-uses').textContent = totalUses;
+    }
+
+    function showMessage(text, type) {
+      const msgDiv = document.getElementById('message');
+      msgDiv.className = type;
+      msgDiv.textContent = text;
+      setTimeout(() => msgDiv.textContent = '', 5000);
+    }
+
+    // Load discounts on page load
+    loadDiscounts();
+
+    // Refresh every 30 seconds
+    setInterval(loadDiscounts, 30000);
+  </script>
+</body>
+</html>

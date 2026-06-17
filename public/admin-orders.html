@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders Management | EagleTech Golf Admin</title>
+    <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="apple-touch-icon" href="/images/logo.png">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #0a1e2e 0%, #0d2e3e 100%);
+      color: #e0e0e0;
+      min-height: 100vh;
+    }
+
+    header {
+      background: rgba(10, 30, 46, 0.95);
+      border-bottom: 2px solid #d4af37;
+      padding: 1rem 2rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    h1 {
+      color: #d4af37;
+      margin-bottom: 2rem;
+    }
+
+    .filters {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    select, input {
+      background: rgba(20, 50, 70, 0.6);
+      border: 1px solid #d4af37;
+      color: #e0e0e0;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+    }
+
+    select:focus, input:focus {
+      outline: none;
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+    }
+
+    .table-container {
+      background: rgba(20, 50, 70, 0.6);
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead {
+      background: rgba(10, 30, 46, 0.8);
+      border-bottom: 2px solid #d4af37;
+    }
+
+    th {
+      padding: 1rem;
+      text-align: left;
+      color: #d4af37;
+      font-weight: bold;
+    }
+
+    td {
+      padding: 1rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    tr:hover {
+      background: rgba(212, 175, 55, 0.05);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    .status-pending {
+      background: rgba(255, 193, 7, 0.2);
+      color: #ffc107;
+    }
+
+    .status-paid {
+      background: rgba(40, 167, 69, 0.2);
+      color: #28a745;
+    }
+
+    .status-fulfilled {
+      background: rgba(23, 162, 184, 0.2);
+      color: #17a2b8;
+    }
+
+    .status-cancelled {
+      background: rgba(139, 0, 0, 0.2);
+      color: #ff6b6b;
+    }
+
+    .action-cell {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn-sm {
+      padding: 0.4rem 0.8rem;
+      background: #d4af37;
+      color: #0a1e2e;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.85rem;
+    }
+
+    .btn-sm:hover {
+      background: #e6c547;
+    }
+
+    .btn-danger {
+      background: #8b0000;
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #a00000;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: #999;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background: rgba(10, 30, 46, 0.95);
+      border: 2px solid #d4af37;
+      border-radius: 8px;
+      padding: 2rem;
+      max-width: 600px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid #d4af37;
+      padding-bottom: 1rem;
+    }
+
+    .modal-header h2 {
+      color: #d4af37;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      color: #d4af37;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      color: #e0e0e0;
+    }
+
+    .order-detail {
+      margin-bottom: 1rem;
+    }
+
+    .order-detail-label {
+      color: #d4af37;
+      font-weight: bold;
+      margin-bottom: 0.25rem;
+    }
+
+    .order-detail-value {
+      color: #b0b0b0;
+      padding-left: 1rem;
+    }
+
+    .items-list {
+      background: rgba(20, 50, 70, 0.5);
+      border: 1px solid #d4af37;
+      border-radius: 4px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .item-row:last-child {
+      border-bottom: none;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      border-top: 2px solid #d4af37;
+      padding-top: 1rem;
+    }
+
+    .btn-modal {
+      flex: 1;
+      padding: 0.75rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .btn-modal-primary {
+      background: #d4af37;
+      color: #0a1e2e;
+    }
+
+    .btn-modal-danger {
+      background: #8b0000;
+      color: white;
+    }
+
+    @media (max-width: 768px) {
+      table {
+        font-size: 0.9rem;
+      }
+
+      th, td {
+        padding: 0.75rem;
+      }
+
+      .action-cell {
+        flex-direction: column;
+      }
+
+      .btn-sm {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><img src="/images/logo.png" alt="EagleTech Golf" style="height:40px;width:auto;display:block;"><span style="color:#d4af37;font-size:0.8rem;margin-left:8px;">Admin</span></div>
+  </header>
+
+  <main>
+    <h1>Order Management</h1>
+
+    <div class="filters">
+      <div class="filter-group">
+        <label>Status:</label>
+        <select id="statusFilter">
+          <option value="">All Orders</option>
+          <option value="pending">Pending</option>
+          <option value="paid">Paid</option>
+          <option value="fulfilled">Fulfilled</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table id="ordersTable">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer Email</th>
+            <th>Customer Name</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="ordersBody">
+          <!-- Orders loaded here -->
+        </tbody>
+      </table>
+      <div class="empty-state" id="emptyState" style="display: none;">
+        No orders found
+      </div>
+    </div>
+  </main>
+
+  <!-- Order Details Modal -->
+  <div class="modal" id="orderModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Order Details</h2>
+        <button class="close-modal" onclick="closeOrderModal()">✕</button>
+      </div>
+      <div class="modal-body" id="orderDetails">
+        <!-- Order details loaded here -->
+      </div>
+      <div class="modal-actions">
+        <button class="btn-modal btn-modal-primary" onclick="updateOrderStatus()">Update Status</button>
+        <button class="btn-modal btn-modal-danger" onclick="cancelOrder()">Cancel Order</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let orders = [];
+    let selectedOrder = null;
+
+    // Load orders
+    async function loadOrders() {
+      try {
+        const response = await fetch('/api/admin/orders');
+        orders = await response.json();
+        renderOrders();
+      } catch (err) {
+        console.error('Failed to load orders:', err);
+        document.getElementById('emptyState').style.display = 'block';
+      }
+    }
+
+    // Render orders table
+    function renderOrders() {
+      const statusFilter = document.getElementById('statusFilter').value;
+      const filtered = statusFilter
+        ? orders.filter(o => o.status === statusFilter)
+        : orders;
+
+      const tbody = document.getElementById('ordersBody');
+      const emptyState = document.getElementById('emptyState');
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        emptyState.style.display = 'block';
+      } else {
+        tbody.innerHTML = filtered.map(order => {
+          const total = (order.total_cents / 100).toFixed(2);
+          const date = new Date(order.created_at).toLocaleDateString();
+          const statusClass = `status-${order.status}`;
+
+          return `
+            <tr>
+              <td>#${order.id}</td>
+              <td>${order.customer_email}</td>
+              <td>${order.customer_name || '-'}</td>
+              <td>$${total}</td>
+              <td><span class="status-badge ${statusClass}">${order.status}</span></td>
+              <td>${date}</td>
+              <td class="action-cell">
+                <button class="btn-sm" onclick="viewOrder(${order.id})">View</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+        emptyState.style.display = 'none';
+      }
+    }
+
+    // View order details
+    function viewOrder(orderId) {
+      selectedOrder = orders.find(o => o.id === orderId);
+      if (!selectedOrder) return;
+
+      const items = Array.isArray(selectedOrder.items) ? selectedOrder.items : [];
+      const total = (selectedOrder.total_cents / 100).toFixed(2);
+      const date = new Date(selectedOrder.created_at).toLocaleString();
+
+      const itemsHtml = items.length > 0
+        ? items.map(item => `
+            <div class="item-row">
+              <span>${item.name} x${item.quantity}</span>
+              <span>$${(item.price * item.quantity).toFixed(2)}</span>
+            </div>
+          `).join('')
+        : '<div class="item-row">No items</div>';
+
+      document.getElementById('orderDetails').innerHTML = `
+        <div class="order-detail">
+          <div class="order-detail-label">Order ID</div>
+          <div class="order-detail-value">#${selectedOrder.id}</div>
+        </div>
+        <div class="order-detail">
+          <div class="order-detail-label">Customer Email</div>
+          <div class="order-detail-value">${selectedOrder.customer_email}</div>
+        </div>
+        <div class="order-detail">
+          <div class="order-detail-label">Customer Name</div>
+          <div class="order-detail-value">${selectedOrder.customer_name || 'Not provided'}</div>
+        </div>
+        <div class="order-detail">
+          <div class="order-detail-label">Date</div>
+          <div class="order-detail-value">${date}</div>
+        </div>
+        <div class="order-detail">
+          <div class="order-detail-label">Status</div>
+          <div class="order-detail-value">
+            <span class="status-badge status-${selectedOrder.status}">${selectedOrder.status}</span>
+          </div>
+        </div>
+        <div class="order-detail">
+          <div class="order-detail-label">Items</div>
+          <div class="items-list">${itemsHtml}</div>
+        </div>
+        <div class="order-detail">
+          <div class="order-detail-label">Total</div>
+          <div class="order-detail-value">$${total}</div>
+        </div>
+      `;
+
+      document.getElementById('orderModal').classList.add('open');
+    }
+
+    // Close modal
+    function closeOrderModal() {
+      document.getElementById('orderModal').classList.remove('open');
+      selectedOrder = null;
+    }
+
+    // Update order status
+    async function updateOrderStatus() {
+      if (!selectedOrder) return;
+
+      const newStatus = prompt('Enter new status (pending/paid/completed/fulfilled/cancelled):', selectedOrder.status);
+      if (!newStatus || !['pending', 'paid', 'completed', 'fulfilled', 'cancelled'].includes(newStatus)) {
+        alert('Invalid status');
+        return;
+      }
+
+      try {
+        const response = await fetch(`/api/admin/orders/${selectedOrder.id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: newStatus })
+        });
+
+        if (response.ok) {
+          selectedOrder = await response.json();
+          loadOrders();
+          closeOrderModal();
+          alert('Order status updated');
+        } else {
+          alert('Failed to update order');
+        }
+      } catch (err) {
+        console.error('Error updating order:', err);
+        alert('Error updating order');
+      }
+    }
+
+    // Cancel order
+    async function cancelOrder() {
+      if (!selectedOrder || !confirm('Are you sure you want to cancel this order?')) return;
+
+      try {
+        const response = await fetch(`/api/admin/orders/${selectedOrder.id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: 'cancelled' })
+        });
+
+        if (response.ok) {
+          loadOrders();
+          closeOrderModal();
+          alert('Order cancelled');
+        } else {
+          alert('Failed to cancel order');
+        }
+      } catch (err) {
+        console.error('Error cancelling order:', err);
+        alert('Error cancelling order');
+      }
+    }
+
+    // Filter change
+    document.getElementById('statusFilter').addEventListener('change', renderOrders);
+
+    // Initialize
+    loadOrders();
+  </script>
+</body>
+</html>

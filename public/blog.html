@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EagleTech Golf Blog - Tips, Guides & Equipment Reviews</title>
+    <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="apple-touch-icon" href="/images/logo.png">
+  <meta name="description" content="Expert golf tips, buying guides, and equipment reviews from the EagleTech team. Master your game with in-depth golf articles and tutorials.">
+  <meta name="keywords" content="golf blog, golf tips, golf guides, golf equipment, golf tutorials">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph Tags for Social Sharing -->
+  <meta property="og:title" content="EagleTech Golf Blog - Expert Tips & Guides">
+  <meta property="og:description" content="Master your golf game with expert tips, buying guides, and equipment reviews from EagleTech.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://eagletechgolf.org/blog">
+  <meta property="og:image" content="https://pub-629428d185ca4960a0a73c850d32294b.r2.dev/company_2448/images/939fa5d9-7560-42c9-b142-9c1c9d888709.png">
+
+  <!-- Twitter Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EagleTech Golf Blog">
+  <meta name="twitter:description" content="Expert golf tips, guides, and equipment reviews.">
+  <meta name="twitter:image" content="https://pub-629428d185ca4960a0a73c850d32294b.r2.dev/company_2448/images/939fa5d9-7560-42c9-b142-9c1c9d888709.png">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: #0a0e27;
+      color: #f0f0f0;
+      line-height: 1.6;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+      border-bottom: 2px solid #d4af37;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    nav a {
+      color: #f0f0f0;
+      text-decoration: none;
+      margin-left: 2rem;
+      transition: color 0.3s;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover, nav a.active {
+      color: #d4af37;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(26, 31, 58, 0.5) 100%);
+      padding: 4rem 2rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      color: #d4af37;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #b0b0b0;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .blog-card {
+      background: #1a1f3a;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .blog-card:hover {
+      border-color: #d4af37;
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .blog-card-header {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, transparent 100%);
+      padding: 1.5rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .blog-card h2 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      color: #d4af37;
+      line-height: 1.4;
+    }
+
+    .blog-card-meta {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: #888;
+      margin-top: 0.5rem;
+    }
+
+    .blog-card-content {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .blog-card p {
+      color: #b0b0b0;
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+
+    .blog-card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .tag {
+      background: rgba(212, 175, 55, 0.1);
+      color: #d4af37;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .read-more {
+      color: #d4af37;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: gap 0.3s;
+    }
+
+    .blog-card:hover .read-more {
+      gap: 0.8rem;
+    }
+
+    .read-more::after {
+      content: '→';
+    }
+
+    .blog-card-footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: #888;
+    }
+
+    .read-time {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .author {
+      color: #d4af37;
+      font-weight: 500;
+    }
+
+    .footer {
+      background: #1a1f3a;
+      border-top: 2px solid #d4af37;
+      padding: 2rem;
+      text-align: center;
+      color: #888;
+      margin-top: 3rem;
+    }
+
+    .footer a {
+      color: #d4af37;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer a:hover {
+      color: #f0f0f0;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 3rem;
+      color: #888;
+    }
+
+    .spinner {
+      border: 2px solid rgba(212, 175, 55, 0.2);
+      border-top: 2px solid #d4af37;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 1rem;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      nav {
+        width: 100%;
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      nav a {
+        margin-left: 0;
+      }
+
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .blog-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .blog-card-meta {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-content">
+      <a href="/" class="logo"><img src="/images/logo.png" alt="EagleTech Golf" style="height:44px;width:auto;display:block;"></a>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/shop">Shop</a>
+        <a href="/blog" class="active">Blog</a>
+        <a href="/corporate">Corporate Orders</a>
+        <a href="/dashboard">Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Golf Blog</h1>
+    <p>Master your game with expert tips, buying guides, and equipment reviews.</p>
+  </section>
+
+  <div class="container">
+    <div id="blog-grid" class="blog-grid">
+      <div class="loading">
+        <div class="spinner"></div>
+        <p>Loading articles...</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2026 EagleTech Golf. All rights reserved. | <a href="/">Home</a> | <a href="/shop">Shop</a></p>
+  </footer>
+
+  <script>
+    async function loadBlogArticles() {
+      try {
+        const response = await fetch((window.APP_ORIGIN || '') + '/api/blog/articles');
+        const articles = await response.json();
+
+        const grid = document.getElementById('blog-grid');
+        grid.innerHTML = '';
+
+        if (articles.length === 0) {
+          grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center;">No articles yet. Check back soon!</p>';
+          return;
+        }
+
+        articles.forEach(article => {
+          const date = new Date(article.publishedDate);
+          const formattedDate = date.toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+          });
+
+          const card = document.createElement('article');
+          card.className = 'blog-card';
+          card.innerHTML = `
+            <div class="blog-card-header">
+              <h2>${escapeHtml(article.title)}</h2>
+              <div class="blog-card-meta">
+                <span class="author">${escapeHtml(article.author)}</span>
+                <span>${formattedDate}</span>
+              </div>
+            </div>
+            <div class="blog-card-content">
+              <p>${escapeHtml(article.excerpt)}</p>
+              <div class="blog-card-tags">
+                ${article.keywords.slice(0, 3).map(tag =>
+                  `<span class="tag">${escapeHtml(tag)}</span>`
+                ).join('')}
+              </div>
+              <a href="/blog/${article.slug}" class="read-more">Read Article</a>
+            </div>
+            <div class="blog-card-footer">
+              <span class="read-time">📖 ${article.readTime}</span>
+              <span>${article.keywords.length} topics</span>
+            </div>
+          `;
+
+          card.addEventListener('click', () => {
+            window.location.href = `/blog/${article.slug}`;
+          });
+
+          grid.appendChild(card);
+        });
+      } catch (err) {
+        console.error('Error loading blog articles:', err);
+        document.getElementById('blog-grid').innerHTML =
+          '<p style="grid-column: 1/-1; text-align: center; color: #e74c3c;">Failed to load articles. Please try again later.</p>';
+      }
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Load articles when page loads
+    document.addEventListener('DOMContentLoaded', loadBlogArticles);
+
+    // Also try loading immediately if DOM is already ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', loadBlogArticles);
+    } else {
+      loadBlogArticles();
+    }
+  </script>
+<script src="/js/payment-banner.js"></script>
+</body>
+</html>

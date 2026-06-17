@@ -1,0 +1,13 @@
+# EagleTech Golf — Polsia Platform Config
+
+[[crons]]
+name = "verify-payments"
+schedule = "*/15 * * * *"
+command = "curl -s -X POST https://eagletechos.polsia.app/api/cron/verify-payments"
+description = "Verify pending Stripe payments every 15 minutes — marks completed orders and auto-expires stale pending orders (30+ days, no real Stripe session)."
+
+[[crons]]
+name = "abandoned-cart-emails"
+schedule = "0 9 * * *"
+command = "curl -s -X POST https://eagletechos.polsia.app/api/cron/recovery-emails"
+description = "Send abandoned cart recovery emails to customers who left items in cart without checking out."

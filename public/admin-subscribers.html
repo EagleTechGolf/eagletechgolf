@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subscribers Management | EagleTech Golf Admin</title>
+    <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="apple-touch-icon" href="/images/logo.png">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #0a1e2e 0%, #0d2e3e 100%);
+      color: #e0e0e0;
+      min-height: 100vh;
+    }
+
+    header {
+      background: rgba(10, 30, 46, 0.95);
+      border-bottom: 2px solid #d4af37;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      color: #a0a0a0;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #d4af37;
+    }
+
+    main {
+      max-width: 1400px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .page-header {
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      color: #d4af37;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      color: #a0a0a0;
+      font-size: 0.95rem;
+    }
+
+    /* Stats Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: rgba(20, 50, 70, 0.6);
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+
+    .stat-label {
+      color: #a0a0a0;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-value {
+      color: #d4af37;
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    .stat-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    select, input {
+      background: rgba(20, 50, 70, 0.6);
+      border: 1px solid #d4af37;
+      color: #e0e0e0;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+    }
+
+    select:focus, input:focus {
+      outline: none;
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+    }
+
+    /* Table */
+    .table-container {
+      background: rgba(20, 50, 70, 0.6);
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead {
+      background: rgba(10, 30, 46, 0.8);
+      border-bottom: 2px solid #d4af37;
+    }
+
+    th {
+      padding: 1rem;
+      text-align: left;
+      color: #d4af37;
+      font-weight: bold;
+    }
+
+    td {
+      padding: 1rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    tr:hover {
+      background: rgba(212, 175, 55, 0.05);
+    }
+
+    .source-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      background: rgba(212, 175, 55, 0.2);
+      color: #d4af37;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 3rem;
+      color: #d4af37;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: #a0a0a0;
+    }
+
+    .export-btn {
+      background: #d4af37;
+      color: #0a1e2e;
+      border: none;
+      padding: 0.5rem 1.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .export-btn:hover {
+      background: #e6c547;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .filters {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      table {
+        font-size: 0.85rem;
+      }
+
+      th, td {
+        padding: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><img src="/images/logo.png" alt="EagleTech Golf" style="height:40px;width:auto;display:block;"><span style="color:#d4af37;font-size:0.8rem;margin-left:8px;">Admin</span></div>
+    <nav class="nav-links">
+      <a href="/dashboard">Dashboard</a>
+      <a href="/admin/orders">Orders</a>
+      <a href="/admin/products">Products</a>
+      <a href="/admin/subscribers" class="active">Subscribers</a>
+      <a href="/analytics">Analytics</a>
+      <a href="/">← Back to Site</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <h1>Email Subscribers</h1>
+      <p class="subtitle">Manage discount subscribers and email list</p>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">📧</div>
+        <div class="stat-label">Total Subscribers</div>
+        <div class="stat-value" id="totalSubscribers">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📈</div>
+        <div class="stat-label">Last 7 Days</div>
+        <div class="stat-value" id="recentSubscribers">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🎯</div>
+        <div class="stat-label">Top Source</div>
+        <div class="stat-value" id="topSource" style="font-size: 1.2rem;">-</div>
+      </div>
+    </div>
+
+    <!-- Filters & Actions -->
+    <div class="filters">
+      <div class="filter-group">
+        <label>Source:</label>
+        <select id="sourceFilter">
+          <option value="">All Sources</option>
+          <option value="landing_hero_discount">Landing Hero</option>
+          <option value="shop_footer_discount">Shop Footer</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Search:</label>
+        <input type="text" id="searchInput" placeholder="Search by email or name...">
+      </div>
+
+      <button class="export-btn" onclick="exportSubscribers()">📥 Export CSV</button>
+    </div>
+
+    <!-- Subscribers Table -->
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Email</th>
+            <th>Name</th>
+            <th>Source</th>
+            <th>Subscribed Date</th>
+          </tr>
+        </thead>
+        <tbody id="subscribersTable">
+          <tr>
+            <td colspan="4" class="loading">Loading subscribers...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    let allSubscribers = [];
+
+    async function loadStats() {
+      try {
+        const response = await fetch('/api/subscribers/stats');
+        const stats = await response.json();
+
+        document.getElementById('totalSubscribers').textContent = stats.total.toLocaleString();
+        document.getElementById('recentSubscribers').textContent = stats.recentWeek.toLocaleString();
+
+        if (stats.bySource && stats.bySource.length > 0) {
+          const topSource = stats.bySource[0];
+          document.getElementById('topSource').textContent = formatSource(topSource.source);
+        } else {
+          document.getElementById('topSource').textContent = 'N/A';
+        }
+      } catch (error) {
+        console.error('Error loading stats:', error);
+      }
+    }
+
+    async function loadSubscribers() {
+      try {
+        const response = await fetch('/api/subscribers');
+        allSubscribers = await response.json();
+        renderSubscribers(allSubscribers);
+      } catch (error) {
+        console.error('Error loading subscribers:', error);
+        document.getElementById('subscribersTable').innerHTML = '<tr><td colspan="4" class="empty-state">Failed to load subscribers</td></tr>';
+      }
+    }
+
+    function renderSubscribers(subscribers) {
+      const tbody = document.getElementById('subscribersTable');
+
+      if (subscribers.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" class="empty-state">No subscribers found</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = subscribers.map(sub => `
+        <tr>
+          <td>${sub.email}</td>
+          <td>${sub.name || '-'}</td>
+          <td><span class="source-badge">${formatSource(sub.source)}</span></td>
+          <td>${formatDate(sub.subscribed_at)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function formatSource(source) {
+      const sourceMap = {
+        'landing_hero_discount': 'Landing Hero',
+        'shop_footer_discount': 'Shop Footer',
+        'landing_page': 'Landing Page',
+        'shop_page': 'Shop Page'
+      };
+      return sourceMap[source] || source;
+    }
+
+    function formatDate(dateString) {
+      const date = new Date(dateString);
+      const options = { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+      return date.toLocaleDateString('en-US', options);
+    }
+
+    function filterSubscribers() {
+      const source = document.getElementById('sourceFilter').value;
+      const search = document.getElementById('searchInput').value.toLowerCase();
+
+      let filtered = allSubscribers;
+
+      if (source) {
+        filtered = filtered.filter(sub => sub.source === source);
+      }
+
+      if (search) {
+        filtered = filtered.filter(sub =>
+          sub.email.toLowerCase().includes(search) ||
+          (sub.name && sub.name.toLowerCase().includes(search))
+        );
+      }
+
+      renderSubscribers(filtered);
+    }
+
+    function exportSubscribers() {
+      const csv = ['Email,Name,Source,Subscribed Date'];
+
+      allSubscribers.forEach(sub => {
+        const row = [
+          sub.email,
+          sub.name || '',
+          formatSource(sub.source),
+          formatDate(sub.subscribed_at)
+        ];
+        csv.push(row.map(field => `"${field}"`).join(','));
+      });
+
+      const blob = new Blob([csv.join('\n')], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `subscribers_${new Date().toISOString().split('T')[0]}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Event listeners
+    document.getElementById('sourceFilter').addEventListener('change', filterSubscribers);
+    document.getElementById('searchInput').addEventListener('input', filterSubscribers);
+
+    // Initial load
+    loadStats();
+    loadSubscribers();
+  </script>
+</body>
+</html>

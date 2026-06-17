@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart | EagleTech Golf</title>
+    <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="apple-touch-icon" href="/images/logo.png">
+  <meta name="description" content="Review your cart and checkout with secure payment processing.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Your Cart | EagleTech Golf">
+  <meta property="og:image" content="https://pub-629428d185ca4960a0a73c850d32294b.r2.dev/company_2448/images/939fa5d9-7560-42c9-b142-9c1c9d888709.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://pub-629428d185ca4960a0a73c850d32294b.r2.dev/company_2448/images/939fa5d9-7560-42c9-b142-9c1c9d888709.png">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #0a1e2e 0%, #0d2e3e 100%);
+      color: #e0e0e0;
+      min-height: 100vh;
+    }
+
+    header {
+      background: rgba(10, 30, 46, 0.95);
+      border-bottom: 2px solid #d4af37;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .cart-icon {
+      position: relative;
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: #d4af37;
+      text-decoration: none;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #d4af37;
+      color: #0a1e2e;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+
+    .page-title {
+      font-size: 2.5rem;
+      color: #d4af37;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .cart-content {
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 2rem;
+    }
+
+    .cart-items {
+      background: rgba(20, 40, 60, 0.8);
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      padding: 2rem;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 80px 1fr auto auto;
+      gap: 1rem;
+      align-items: center;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .item-icon {
+      font-size: 3rem;
+      text-align: center;
+    }
+
+    .item-details h3 {
+      font-size: 1.2rem;
+      color: #e0e0e0;
+      margin-bottom: 0.5rem;
+    }
+
+    .item-price {
+      font-size: 1rem;
+      color: #d4af37;
+      font-weight: bold;
+    }
+
+    .item-quantity {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .quantity-input {
+      width: 60px;
+      padding: 0.5rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid #d4af37;
+      color: #e0e0e0;
+      border-radius: 4px;
+      text-align: center;
+      font-size: 1rem;
+    }
+
+    .btn-remove {
+      background: transparent;
+      border: none;
+      color: #d96767;
+      cursor: pointer;
+      font-size: 1.5rem;
+      padding: 0.5rem;
+      transition: transform 0.2s;
+    }
+
+    .btn-remove:hover {
+      transform: scale(1.2);
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 3rem;
+      color: #a0a0a0;
+    }
+
+    .empty-cart-icon {
+      font-size: 5rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn-continue-shopping {
+      background: #d4af37;
+      color: #0a1e2e;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1.1rem;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 1rem;
+      transition: all 0.2s;
+    }
+
+    .btn-continue-shopping:hover {
+      background: #e8c547;
+      transform: scale(1.02);
+    }
+
+    .cart-summary {
+      background: rgba(20, 40, 60, 0.8);
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      padding: 2rem;
+      height: fit-content;
+      position: sticky;
+      top: 2rem;
+    }
+
+    .summary-title {
+      font-size: 1.5rem;
+      color: #d4af37;
+      margin-bottom: 1.5rem;
+    }
+
+    .discount-section {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .discount-input {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .discount-input input {
+      flex: 1;
+      padding: 0.75rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid #d4af37;
+      color: #e0e0e0;
+      border-radius: 4px;
+      font-size: 1rem;
+    }
+
+    .btn-apply-discount {
+      background: transparent;
+      border: 2px solid #d4af37;
+      color: #d4af37;
+      padding: 0.75rem 1.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.2s;
+    }
+
+    .btn-apply-discount:hover {
+      background: #d4af37;
+      color: #0a1e2e;
+    }
+
+    .discount-message {
+      font-size: 0.9rem;
+      padding: 0.5rem;
+      border-radius: 4px;
+      margin-top: 0.5rem;
+    }
+
+    .discount-message.success {
+      background: rgba(74, 157, 111, 0.2);
+      color: #4a9d6f;
+    }
+
+    .discount-message.error {
+      background: rgba(217, 103, 103, 0.2);
+      color: #d96767;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+
+    .summary-line.discount {
+      color: #4a9d6f;
+    }
+
+    .summary-line.total {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #d4af37;
+      padding-top: 1rem;
+      border-top: 2px solid #d4af37;
+      margin-top: 1rem;
+    }
+
+    .btn-checkout {
+      background: #d4af37;
+      color: #0a1e2e;
+      border: none;
+      padding: 1.2rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1.2rem;
+      width: 100%;
+      transition: all 0.2s;
+      margin-top: 1.5rem;
+    }
+
+    .btn-checkout:hover:not(:disabled) {
+      background: #e8c547;
+      transform: scale(1.02);
+    }
+
+    .btn-checkout:disabled {
+      background: #999;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .trust-badges {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: #a0a0a0;
+    }
+
+    .trust-badge-icon {
+      font-size: 1.2rem;
+    }
+
+    @media (max-width: 768px) {
+      .cart-content {
+        grid-template-columns: 1fr;
+      }
+
+      .cart-item {
+        grid-template-columns: 60px 1fr auto;
+        gap: 0.75rem;
+      }
+
+      .item-quantity {
+        grid-column: 2;
+      }
+
+      .btn-remove {
+        grid-column: 3;
+        grid-row: 1;
+      }
+    }
+  </style>
+  <!-- Facebook Pixel Loader -->
+  <script src="/js/fb-pixel.js" defer></script>
+</head>
+<body>
+  <header>
+    <a href="/" class="logo"><img src="/images/logo.png" alt="EagleTech Golf" style="height:44px;width:auto;display:block;"></a>
+    <a href="/cart" class="cart-icon">
+      🛒
+      <span class="cart-badge" id="cart-count">0</span>
+    </a>
+  </header>
+
+  <div class="container">
+    <h1 class="page-title">Your Cart</h1>
+
+    <div id="cart-display">
+      <div class="loading">Loading cart...</div>
+    </div>
+  </div>
+
+  <script>
+    let appliedDiscount = null;
+
+    function loadCart() {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const cartDisplay = document.getElementById('cart-display');
+      const cartCount = document.getElementById('cart-count');
+
+      cartCount.textContent = cart.length;
+
+      if (cart.length === 0) {
+        cartDisplay.innerHTML = `
+          <div class="cart-items">
+            <div class="empty-cart">
+              <div class="empty-cart-icon">🛒</div>
+              <h2>Your cart is empty</h2>
+              <p>Start adding some premium golf gear!</p>
+              <a href="/shop" class="btn-continue-shopping">Continue Shopping</a>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+      cartDisplay.innerHTML = `
+        <div class="cart-content">
+          <div class="cart-items">
+            ${cart.map((item, index) => `
+              <div class="cart-item">
+                <div class="item-icon">🏌️</div>
+                <div class="item-details">
+                  <h3>${item.name}</h3>
+                  <div class="item-price">$${item.price.toFixed(2)} each</div>
+                </div>
+                <div class="item-quantity">
+                  <input
+                    type="number"
+                    class="quantity-input"
+                    value="${item.quantity}"
+                    min="1"
+                    max="10"
+                    data-index="${index}"
+                    onchange="updateQuantity(${index}, this.value)"
+                  >
+                </div>
+                <button class="btn-remove" onclick="removeItem(${index})" title="Remove from cart">✕</button>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="cart-summary">
+            <h2 class="summary-title">Order Summary</h2>
+
+            <div class="discount-section">
+              <div style="margin-bottom: 0.75rem;">
+                <div style="font-size: 12px; color: #d4af37; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">Have a discount code?</div>
+              </div>
+              <div class="discount-input">
+                <input
+                  type="text"
+                  id="discount-code"
+                  placeholder="Enter code"
+                  ${appliedDiscount ? 'disabled' : ''}
+                >
+                <button
+                  class="btn-apply-discount"
+                  onclick="applyDiscount()"
+                  ${appliedDiscount ? 'disabled' : ''}
+                >
+                  Apply
+                </button>
+              </div>
+              <div id="discount-message"></div>
+            </div>
+
+            <div class="summary-line">
+              <span>Subtotal:</span>
+              <span>$${subtotal.toFixed(2)}</span>
+            </div>
+
+            ${appliedDiscount ? `
+              <div class="summary-line discount">
+                <span>Discount (${appliedDiscount.code}):</span>
+                <span>-$${appliedDiscount.discount_amount.toFixed(2)}</span>
+              </div>
+            ` : ''}
+
+            <div class="summary-line total">
+              <span>Total:</span>
+              <span id="cart-total">$${(appliedDiscount ? subtotal - appliedDiscount.discount_amount : subtotal).toFixed(2)}</span>
+            </div>
+
+            <div class="checkout-fields">
+              <label for="checkout-email" style="display:block; margin-bottom:0.3rem; color:#a0a0a0; font-size:0.9rem;">Email *</label>
+              <input type="email" id="checkout-email" placeholder="you@example.com" required
+                style="width:100%; padding:0.75rem; background:rgba(255,255,255,0.1); border:1px solid #d4af37; color:#e0e0e0; border-radius:4px; font-size:1rem; margin-bottom:0.75rem;">
+              <label for="checkout-name" style="display:block; margin-bottom:0.3rem; color:#a0a0a0; font-size:0.9rem;">Name *</label>
+              <input type="text" id="checkout-name" placeholder="Your name" required
+                style="width:100%; padding:0.75rem; background:rgba(255,255,255,0.1); border:1px solid #d4af37; color:#e0e0e0; border-radius:4px; font-size:1rem; margin-bottom:0.25rem;">
+              <div id="checkout-field-error" style="color:#d96767; font-size:0.85rem; min-height:1.2rem; margin-bottom:0.5rem;"></div>
+            </div>
+
+            <button class="btn-checkout" onclick="proceedToCheckout()">
+              Proceed to Checkout
+            </button>
+
+            <div class="trust-badges">
+              <div class="trust-badge">
+                <span class="trust-badge-icon">🔒</span>
+                <span>Secure Checkout</span>
+              </div>
+              <div class="trust-badge">
+                <span class="trust-badge-icon">🚚</span>
+                <span>Free Shipping on $75+</span>
+              </div>
+              <div class="trust-badge">
+                <span class="trust-badge-icon">↩️</span>
+                <span>30-Day Returns</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateQuantity(index, newQuantity) {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const quantity = parseInt(newQuantity);
+
+      if (quantity < 1 || quantity > 10) {
+        alert('Quantity must be between 1 and 10');
+        loadCart();
+        return;
+      }
+
+      cart[index].quantity = quantity;
+      localStorage.setItem('cart', JSON.stringify(cart));
+      loadCart();
+    }
+
+    function removeItem(index) {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const item = cart[index];
+
+      if (confirm(`Remove ${item.name} from cart?`)) {
+        cart.splice(index, 1);
+        localStorage.setItem('cart', JSON.stringify(cart));
+        loadCart();
+      }
+    }
+
+    async function applyDiscount() {
+      const codeInput = document.getElementById('discount-code');
+      const code = codeInput.value.trim().toUpperCase();
+      const messageEl = document.getElementById('discount-message');
+
+      if (!code) {
+        messageEl.className = 'discount-message error';
+        messageEl.textContent = 'Please enter a discount code';
+        return;
+      }
+
+      try {
+        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        const subtotalCents = Math.round(subtotal * 100);
+
+        const response = await fetch((window.APP_ORIGIN || '') + '/api/discount/validate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code, order_total_cents: subtotalCents })
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+          // Server returns flat object with discount data, not nested
+          appliedDiscount = {
+            code: result.code,
+            discount_amount: parseFloat(result.discount_amount_usd),
+            description: `${result.value}${result.type === 'percentage' ? '%' : '$'} off`
+          };
+          messageEl.className = 'discount-message success';
+          messageEl.textContent = `✓ Discount applied: ${appliedDiscount.description}`;
+          loadCart();
+        } else {
+          messageEl.className = 'discount-message error';
+          messageEl.textContent = `✗ ${result.error}`;
+        }
+      } catch (error) {
+        console.error('Error applying discount:', error);
+        messageEl.className = 'discount-message error';
+        messageEl.textContent = '✗ Failed to apply discount code';
+      }
+    }
+
+    async function proceedToCheckout() {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+
+      if (cart.length === 0) {
+        alert('Your cart is empty');
+        return;
+      }
+
+      const emailInput = document.getElementById('checkout-email');
+      const nameInput = document.getElementById('checkout-name');
+      const fieldError = document.getElementById('checkout-field-error');
+      const email = (emailInput ? emailInput.value : '').trim();
+      const name = (nameInput ? nameInput.value : '').trim();
+
+      // Validate inline fields — no more window.prompt()
+      if (!email || !email.includes('@')) {
+        if (fieldError) fieldError.textContent = 'Please enter a valid email address.';
+        if (emailInput) emailInput.focus();
+        return;
+      }
+      if (!name) {
+        if (fieldError) fieldError.textContent = 'Please enter your name.';
+        if (nameInput) nameInput.focus();
+        return;
+      }
+      if (fieldError) fieldError.textContent = '';
+
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const totalCents = Math.round((appliedDiscount ? subtotal - appliedDiscount.discount_amount : subtotal) * 100);
+
+      // Track checkout_start event
+      fetch((window.APP_ORIGIN || '') + '/api/track', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          event: 'checkout_start',
+          path: window.location.pathname,
+          metadata: {
+            cart_size: cart.length,
+            subtotal: subtotal,
+            total: totalCents / 100,
+            discount_code: appliedDiscount?.code || null
+          }
+        })
+      }).catch(err => console.warn('[analytics] Track failed:', err.message));
+
+      // Facebook Pixel: InitiateCheckout
+      if (typeof window.fbTrack === 'function') {
+        window.fbTrack('InitiateCheckout', {
+          content_ids: cart.map(item => item.id),
+          num_items: cart.reduce((sum, item) => sum + item.quantity, 0),
+          value: totalCents / 100,
+          currency: 'USD'
+        });
+      }
+
+      const checkoutBtn = document.querySelector('.btn-checkout');
+      try {
+        checkoutBtn.disabled = true;
+        checkoutBtn.textContent = 'Processing...';
+
+        // 1. Create order in database
+        const orderResponse = await fetch((window.APP_ORIGIN || '') + '/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            customer_email: email,
+            customer_name: name,
+            items: cart,
+            total_cents: totalCents
+          })
+        });
+
+        const order = await orderResponse.json();
+        if (!orderResponse.ok) {
+          throw new Error(order.error || 'Failed to create order');
+        }
+
+        // 2. Create Stripe checkout session (with discount if applied)
+        const checkoutResponse = await fetch((window.APP_ORIGIN || '') + '/api/orders/' + order.id + '/checkout', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            discount_code: appliedDiscount ? appliedDiscount.code : undefined
+          })
+        });
+
+        const checkoutSession = await checkoutResponse.json();
+        if (!checkoutResponse.ok) {
+          throw new Error(checkoutSession.error || 'Failed to create checkout session');
+        }
+
+        // 3. Store pending purchase in localStorage for cross-session persistence
+        const pendingPurchase = {
+          order_id: order.id,
+          email: email,
+          name: name,
+          total_cents: totalCents,
+          total_usd: checkoutSession.final_total_usd || (totalCents / 100).toFixed(2),
+          checkout_url: checkoutSession.checkoutUrl,
+          timestamp: Date.now()
+        };
+        localStorage.setItem('pending_purchase', JSON.stringify(pendingPurchase));
+
+        // 4. Open Stripe in NEW TAB (critical — don't redirect away!)
+        const stripeWindow = window.open(checkoutSession.checkoutUrl, '_blank');
+
+        if (!stripeWindow) {
+          // Popup blocked (mobile) — redirect to intermediary checkout page
+          localStorage.removeItem('cart');
+          window.location.href = '/checkout/pay?order_id=' + order.id;
+          return;
+        }
+
+        // Clear cart after successful checkout initiation
+        localStorage.removeItem('cart');
+        loadCart();
+
+        // Show confirmation instructions
+        alert('A Stripe payment window has opened. Complete your payment there, then return here to confirm.');
+
+        checkoutBtn.disabled = false;
+        checkoutBtn.textContent = 'Proceed to Checkout';
+      } catch (err) {
+        alert('Checkout failed: ' + err.message);
+        checkoutBtn.disabled = false;
+        checkoutBtn.textContent = 'Proceed to Checkout';
+      }
+    }
+
+    // Initial load
+    loadCart();
+    window.addEventListener('storage', loadCart);
+  </script>
+  <script src="/js/payment-banner.js"></script>
+</body>
+</html>

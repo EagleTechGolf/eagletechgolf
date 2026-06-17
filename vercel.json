@@ -1,6 +1,9 @@
 {
-  "framework": "nextjs",
-  "buildCommand": "npm run build",
+  "buildCommand": "npm install && npm run build",
+  "outputDirectory": "public",
   "installCommand": "npm install",
-  "outputDirectory": ".next"
+  "routes": [
+    { "src": "/api/(.*)", "dest": "vercel-server.js" },
+    { "src": "/(.*)", "dest": "vercel-server.js" }
+  ]
 }

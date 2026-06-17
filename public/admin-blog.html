@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Blog Posts | EagleTech Golf Admin</title>
+  <link rel="icon" type="image/png" href="/images/logo.png">
+  <link rel="apple-touch-icon" href="/images/logo.png">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: #0a0e27;
+      color: #e8e8e8;
+    }
+
+    .admin-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #d4af37;
+    }
+
+    .admin-header h1 {
+      color: #d4af37;
+      font-size: 2rem;
+    }
+
+    .btn {
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: #d4af37;
+      color: #0a0e27;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: #e8d156;
+    }
+
+    .btn-secondary {
+      background: #1a1f3a;
+      color: #d4af37;
+      border: 1px solid #d4af37;
+    }
+
+    .btn-secondary:hover {
+      background: #2a2f4a;
+    }
+
+    .btn-danger {
+      background: #e74c3c;
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #c0392b;
+    }
+
+    .blog-list {
+      background: #1a1f3a;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .blog-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+      transition: background 0.3s;
+    }
+
+    .blog-item:hover {
+      background: rgba(212, 175, 55, 0.05);
+    }
+
+    .blog-item:last-child {
+      border-bottom: none;
+    }
+
+    .blog-item-info {
+      flex: 1;
+    }
+
+    .blog-item-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #d4af37;
+      margin-bottom: 0.3rem;
+    }
+
+    .blog-item-meta {
+      font-size: 0.9rem;
+      color: #888;
+    }
+
+    .blog-item-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      background: rgba(212, 175, 55, 0.1);
+      color: #d4af37;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .info-box {
+      background: rgba(52, 152, 219, 0.1);
+      border: 1px solid #3498db;
+      border-radius: 4px;
+      padding: 1rem;
+      margin-bottom: 2rem;
+      color: #5dade2;
+    }
+
+    .info-box strong {
+      color: #3498db;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: #888;
+    }
+
+    .empty-state p {
+      margin-bottom: 1rem;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #1a1f3a;
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      padding: 2rem;
+      max-width: 600px;
+      width: 100%;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .modal-header h2 {
+      color: #d4af37;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: #d4af37;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.3rem;
+      color: #d4af37;
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.8rem;
+      background: #0a0e27;
+      color: #e8e8e8;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    .form-group textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #d4af37;
+      background: #0a0e27;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .success {
+      background: rgba(46, 204, 113, 0.1);
+      border: 1px solid #2ecc71;
+      color: #27ae60;
+      padding: 0.8rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+
+    .error {
+      background: rgba(231, 76, 60, 0.1);
+      border: 1px solid #e74c3c;
+      color: #c0392b;
+      padding: 0.8rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 2rem;
+      color: #888;
+    }
+
+    .spinner {
+      border: 2px solid rgba(212, 175, 55, 0.2);
+      border-top: 2px solid #d4af37;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 1rem;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 768px) {
+      .admin-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .blog-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .blog-item-actions {
+        width: 100%;
+      }
+
+      .blog-item-actions button {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header style="background:#0a0e27;border-bottom:2px solid #d4af37;padding:1rem 2rem;display:flex;align-items:center;">
+    <img src="/images/logo.png" alt="EagleTech Golf" style="height:40px;width:auto;display:block;">
+    <span style="color:#d4af37;font-size:0.8rem;margin-left:8px;">Admin</span>
+  </header>
+  <div class="admin-container">
+    <div class="admin-header">
+      <h1>🦅 Blog Management</h1>
+      <button class="btn btn-primary" onclick="openArticleModal()">+ New Article</button>
+    </div>
+
+    <div class="info-box">
+      📝 <strong>Tip:</strong> Blog articles are currently managed in server.js code. This interface shows the published articles. To add new articles, they must be added to the BLOG_ARTICLES array in server.js and redeployed.
+    </div>
+
+    <div id="articles-container" class="blog-list">
+      <div class="loading">
+        <div class="spinner"></div>
+        <p>Loading articles...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Article Modal -->
+  <div id="article-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Add Article (Developer Required)</h2>
+        <button class="close-btn" onclick="closeArticleModal()">×</button>
+      </div>
+      <div class="info-box">
+        <strong>Note:</strong> To add articles, please contact your development team. Articles are stored in the BLOG_ARTICLES array in server.js and require deployment to go live.
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-secondary" onclick="closeArticleModal()">Close</button>
+        <a href="https://github.com/Polsia-Inc/eagletechos" target="_blank" class="btn btn-primary">View Repository</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function loadArticles() {
+      try {
+        const response = await fetch('/api/blog/articles');
+        const articles = await response.json();
+
+        const container = document.getElementById('articles-container');
+        container.innerHTML = '';
+
+        if (articles.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <p>No articles published yet.</p>
+              <button class="btn btn-primary" onclick="openArticleModal()">Create First Article</button>
+            </div>
+          `;
+          return;
+        }
+
+        articles.forEach(article => {
+          const date = new Date(article.publishedDate);
+          const formattedDate = date.toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+          });
+
+          const item = document.createElement('div');
+          item.className = 'blog-item';
+          item.innerHTML = `
+            <div class="blog-item-info">
+              <div class="blog-item-title">${escapeHtml(article.title)}</div>
+              <div class="blog-item-meta">
+                Published ${formattedDate} by ${escapeHtml(article.author)} • ${article.readTime}
+              </div>
+              <div style="margin-top: 0.5rem;">
+                ${article.keywords.slice(0, 3).map(tag =>
+                  `<span class="badge">${escapeHtml(tag)}</span>`
+                ).join(' ')}
+              </div>
+            </div>
+            <div class="blog-item-actions">
+              <a href="/blog/${article.slug}" target="_blank" class="btn btn-secondary" style="margin: 0;">View</a>
+            </div>
+          `;
+          container.appendChild(item);
+        });
+      } catch (err) {
+        console.error('Error loading articles:', err);
+        document.getElementById('articles-container').innerHTML =
+          '<p style="padding: 2rem; text-align: center; color: #e74c3c;">Failed to load articles. Please try again later.</p>';
+      }
+    }
+
+    function openArticleModal() {
+      document.getElementById('article-modal').classList.add('active');
+    }
+
+    function closeArticleModal() {
+      document.getElementById('article-modal').classList.remove('active');
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('article-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'article-modal') {
+        closeArticleModal();
+      }
+    });
+
+    // Load articles on page load
+    document.addEventListener('DOMContentLoaded', loadArticles);
+  </script>
+</body>
+</html>

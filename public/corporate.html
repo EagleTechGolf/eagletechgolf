@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corporate & Event Orders — EagleTech Golf | Custom Golf Gear for Teams, Tournaments & Pro Shops</title>
+  <meta name="description" content="Outfit your tournament, corporate outing, or pro shop with custom-branded EagleTech Golf gear. Bulk orders of 25+ receive custom pricing. Request a quote today.">
+  <link rel="icon" type="image/png" href="/images/logo.png">
+  <link rel="apple-touch-icon" href="/images/logo.png">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Corporate & Event Orders — EagleTech Golf">
+  <meta property="og:description" content="Custom golf gear for tournaments, corporate outings, and pro shops. Bulk pricing available.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://eagletechgolf.org/corporate">
+  <meta property="og:image" content="https://pub-629428d185ca4960a0a73c850d32294b.r2.dev/company_2448/images/939fa5d9-7560-42c9-b142-9c1c9d888709.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Corporate & Event Orders — EagleTech Golf">
+  <meta name="twitter:description" content="Custom golf gear for tournaments, corporate outings, and pro shops.">
+  <meta name="twitter:image" content="https://pub-629428d185ca4960a0a73c850d32294b.r2.dev/company_2448/images/939fa5d9-7560-42c9-b142-9c1c9d888709.png">
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --green: #1B5E20;
+      --green-light: #2E8B57;
+      --gold: #D4A574;
+      --white: #FFFFFF;
+      --bg: #0F1419;
+      --bg-light: #1A1F2E;
+      --text: #E8E8E8;
+      --text-muted: #A8A8A8;
+      --border: #2A3640;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ========== NAVIGATION ========== */
+    header {
+      padding: 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      background: rgba(15, 20, 25, 0.95);
+      z-index: 100;
+    }
+
+    .logo { display: flex; align-items: center; gap: 12px; }
+    .logo img { height: 48px; width: auto; }
+
+    .nav-links { display: flex; gap: 32px; align-items: center; }
+    .nav-links a { font-size: 14px; color: var(--text-muted); transition: color 0.3s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a.active { color: var(--gold); font-weight: 600; }
+
+    .cart-icon {
+      position: relative; font-size: 24px; color: var(--gold);
+      cursor: pointer; transition: all 0.3s; margin-left: 16px;
+    }
+    .cart-icon:hover { color: var(--white); transform: scale(1.1); }
+    .cart-badge {
+      position: absolute; top: -8px; right: -8px;
+      background: var(--gold); color: var(--bg);
+      border-radius: 50%; width: 20px; height: 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: bold;
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      padding: 80px 0 60px;
+      background: linear-gradient(180deg, rgba(27, 94, 32, 0.12) 0%, var(--bg) 100%);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 820px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 8px 16px;
+      border-radius: 24px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 56px);
+      line-height: 1.1;
+      margin-bottom: 24px;
+      color: var(--white);
+    }
+
+    .hero h1 .highlight { color: var(--gold); }
+
+    .hero p {
+      font-size: 19px;
+      color: var(--text-muted);
+      max-width: 640px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--green), var(--green-light));
+      color: var(--white);
+      padding: 16px 32px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 15px;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(27, 94, 32, 0.3);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      padding: 14px 30px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 15px;
+      transition: all 0.3s;
+      cursor: pointer;
+      display: inline-block;
+    }
+    .btn-secondary:hover {
+      background: rgba(212, 165, 116, 0.1);
+      transform: translateY(-3px);
+    }
+
+    .trust-line {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 20px;
+    }
+    .trust-line span { margin: 0 8px; }
+
+    /* ========== BULK PRICING BANNER ========== */
+    .bulk-banner {
+      background: linear-gradient(135deg, rgba(27, 94, 32, 0.2), rgba(212, 165, 116, 0.1));
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 28px 40px;
+      margin: 48px 0;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .bulk-banner-icon {
+      font-size: 48px;
+      flex-shrink: 0;
+    }
+
+    .bulk-banner-content { flex: 1; }
+
+    .bulk-banner h3 {
+      font-size: 22px;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .bulk-banner p {
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .bulk-banner .promo-tag {
+      display: inline-block;
+      background: rgba(212, 165, 116, 0.15);
+      border: 1px dashed var(--gold);
+      color: var(--gold);
+      font-family: 'Courier New', monospace;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 6px 16px;
+      border-radius: 6px;
+      margin-top: 8px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ========== USE CASES ========== */
+    .section { margin-bottom: 80px; }
+
+    .section-label {
+      font-size: 12px; color: var(--gold); text-transform: uppercase;
+      letter-spacing: 0.1em; font-weight: 700; margin-bottom: 12px; display: block;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(30px, 4vw, 42px);
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    .use-cases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .use-case-card {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 28px;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .use-case-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--green), var(--gold));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .use-case-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+    .use-case-card:hover::before { opacity: 1; }
+
+    .use-case-icon { font-size: 40px; margin-bottom: 16px; }
+
+    .use-case-card h3 {
+      font-size: 20px;
+      color: var(--white);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .use-case-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .use-case-tag {
+      display: inline-block;
+      background: rgba(27, 94, 32, 0.15);
+      color: #7FD8BE;
+      padding: 4px 12px;
+      border-radius: 16px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* ========== PRODUCT SHOWCASE ========== */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .product-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+
+    .product-image {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: rgba(27, 94, 32, 0.08);
+    }
+
+    .product-info { padding: 20px; }
+
+    .product-info h4 {
+      font-size: 17px;
+      color: var(--white);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .product-price {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .product-tag {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.1);
+      color: var(--gold);
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .bulk-note {
+      text-align: center;
+      margin-top: 28px;
+      padding: 16px;
+      background: rgba(212, 165, 116, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .bulk-note strong { color: var(--gold); }
+
+    /* ========== INQUIRY FORM ========== */
+    .inquiry-section {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 60px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .inquiry-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .inquiry-header h2 {
+      font-size: 36px;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .inquiry-header p {
+      font-size: 16px;
+      color: var(--text-muted);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-group { display: flex; flex-direction: column; }
+    .form-group.full-width { grid-column: 1 / -1; }
+
+    .form-group label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 14px 18px;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      transition: all 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.12);
+    }
+
+    .form-group textarea { min-height: 120px; resize: vertical; }
+
+    .form-group select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23A8A8A8' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      padding-right: 40px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--green), var(--green-light));
+      color: var(--white);
+      padding: 18px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 700;
+      font-size: 17px;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 8px;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(27, 94, 32, 0.35);
+    }
+
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .form-message {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: center;
+      display: none;
+    }
+
+    .form-message.success {
+      background: rgba(46, 139, 87, 0.2);
+      color: #7FD8BE;
+      display: block;
+    }
+
+    .form-message.error {
+      background: rgba(211, 47, 47, 0.2);
+      color: #FF9A9A;
+      display: block;
+    }
+
+    /* ========== CONTACT CTA ========== */
+    .contact-cta {
+      text-align: center;
+      padding: 80px 40px;
+      background: linear-gradient(135deg, rgba(27, 94, 32, 0.12), rgba(212, 165, 116, 0.08));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .contact-cta-icon { font-size: 56px; margin-bottom: 20px; }
+
+    .contact-cta h2 {
+      font-size: 32px;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .contact-cta p {
+      font-size: 17px;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+
+    .contact-cta a {
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 16px;
+      transition: color 0.3s;
+    }
+
+    .contact-cta a:hover { color: var(--white); }
+
+    .email-link {
+      display: inline-block;
+      background: var(--bg-light);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 16px 32px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 16px;
+      transition: all 0.3s;
+    }
+
+    .email-link:hover {
+      background: rgba(212, 165, 116, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 48px 0 32px;
+      margin-top: 80px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 32px;
+    }
+
+    .footer-brand img {
+      height: 44px;
+      width: auto;
+      margin-bottom: 12px;
+    }
+
+    .footer-brand p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .footer-section h4 {
+      font-size: 12px;
+      color: var(--white);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-section ul { list-style: none; }
+    .footer-section ul li { margin-bottom: 8px; }
+    .footer-section ul li a {
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: color 0.3s;
+    }
+    .footer-section ul li a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .footer-bottom a { color: var(--gold); transition: color 0.3s; }
+    .footer-bottom a:hover { color: var(--white); }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 1024px) {
+      .use-cases-grid { grid-template-columns: 1fr; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-content { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+
+      .hero { padding: 60px 0 40px; }
+      .hero h1 { font-size: 32px; }
+      .hero p { font-size: 16px; }
+
+      .bulk-banner { flex-direction: column; padding: 24px; gap: 16px; }
+
+      .products-grid { grid-template-columns: 1fr; }
+
+      .inquiry-section { padding: 32px 20px; }
+      .form-grid { grid-template-columns: 1fr; }
+
+      .contact-cta { padding: 48px 24px; }
+
+      .footer-content { grid-template-columns: 1fr; }
+
+      .section { margin-bottom: 60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="container">
+    <a href="/" class="logo">
+      <img src="/images/logo.png" alt="EagleTech Golf">
+    </a>
+    <nav class="nav-links">
+      <a href="/">Home</a>
+      <a href="/shop">Shop</a>
+      <a href="/catalog">Catalog</a>
+      <a href="/blog">Blog</a>
+      <a href="/corporate" class="active">Corporate Orders</a>
+      <a href="/catalog" class="cart-icon" title="View Cart">
+        🛒
+        <span class="cart-badge" id="cart-count">0</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-eyebrow">🏢 Corporate & Event Orders</div>
+        <h1>Custom Golf Gear for Your <span class="highlight">Tournament, Corporate Outing, or Pro Shop</span></h1>
+        <p>EagleTech Golf makes it easy to outfit your group with premium branded apparel and accessories. Whether you're sponsoring a charity event, planning a team outing, or stocking a pro shop — we have the products, pricing, and fulfillment to make it happen.</p>
+
+        <div class="hero-actions">
+          <a href="#inquiry-form" class="btn-primary" style="font-size:16px;padding:18px 36px;">
+            Request a Quote →
+          </a>
+          <a href="#use-cases" class="btn-secondary">
+            See Use Cases
+          </a>
+        </div>
+
+        <div class="trust-line">
+          <span>✓ Orders of 25+ receive custom bulk pricing</span>
+          <span>•</span>
+          <span>✓ Custom embroidery & branding available</span>
+          <span>•</span>
+          <span>✓ Ships within 5–7 business days</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- BULK PRICING BANNER -->
+    <div class="bulk-banner">
+      <div class="bulk-banner-icon">💰</div>
+      <div class="bulk-banner-content">
+        <h3>Bulk Orders of 25+ Items Receive Custom Pricing</h3>
+        <p>Every order is unique. Tell us what you need and we'll build a quote around your quantity, timeline, and branding requirements.</p>
+        <div class="promo-tag">SPRING20 — 20% off any bulk order</div>
+      </div>
+    </div>
+
+    <!-- USE CASES -->
+    <section id="use-cases" class="section">
+      <div class="section-header">
+        <span class="section-label">How We Help</span>
+        <h2>Three Ways EagleTech Golf Works for You</h2>
+        <p>Whether you're planning a one-day tournament or ongoing pro shop supply, we have a solution that scales with your needs.</p>
+      </div>
+
+      <div class="use-cases-grid">
+        <div class="use-case-card">
+          <div class="use-case-icon">🏆</div>
+          <h3>Tournament & Charity Event Sponsorship</h3>
+          <p>We donate embroidered gear for player gift bags and raffle prizes — polos, caps, gloves, and more. It's a high-value, low-cost way to get your brand in front of engaged golfers all day long.</p>
+          <span class="use-case-tag">Tournament</span>
+        </div>
+
+        <div class="use-case-card">
+          <div class="use-case-icon">👔</div>
+          <h3>Corporate Outings & Team Building</h3>
+          <p>Custom-branded polos, caps, and accessories for your group. Coordinate your company's look for the day — or order in bulk for recurring events. We handle the design, production, and fulfillment.</p>
+          <span class="use-case-tag">Corporate</span>
+        </div>
+
+        <div class="use-case-card">
+          <div class="use-case-icon">🏪</div>
+          <h3>Pro Shop Wholesale</h3>
+          <p>Stock EagleTech Golf in your pro shop with competitive wholesale pricing. We offer reliable inventory, fast reorders, and products your members will actually want to buy — not just generic merch.</p>
+          <span class="use-case-tag">Wholesale</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT SHOWCASE -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-label">Most Requested for Bulk Orders</span>
+        <h2>Popular B2B Products</h2>
+        <p>These are the items our corporate and wholesale clients order most often. All can be customized with your logo or branding.</p>
+      </div>
+
+      <div class="products-grid" id="showcase-products">
+        <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-muted);">
+          <p>Loading products...</p>
+        </div>
+      </div>
+
+      <div class="bulk-note">
+        Want something not listed? We carry the full EagleTech Golf catalog. <strong>Email us at <a href="mailto:eagletech-golf@polsia.app" style="color:var(--gold);">eagletech-golf@polsia.app</a></strong> for a custom quote on any product.
+      </div>
+    </section>
+
+    <!-- INQUIRY FORM -->
+    <section id="inquiry-form" class="section">
+      <div class="inquiry-section">
+        <div class="inquiry-header">
+          <span class="section-label">Let's Talk</span>
+          <h2>Get Your Custom Quote</h2>
+          <p>Fill out the form below and we'll get back to you within 1–2 business days with pricing, timelines, and options.</p>
+        </div>
+
+        <form id="corporate-inquiry-form" onsubmit="handleInquirySubmit(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="name">Full Name *</label>
+              <input type="text" id="name" name="name" placeholder="John Smith" required>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="john@acmecorp.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="company">Company / Organization *</label>
+              <input type="text" id="company" name="company" placeholder="Acme Corp" required>
+            </div>
+
+            <div class="form-group">
+              <label for="quantity">Estimated Quantity</label>
+              <input type="text" id="quantity" name="estimated_quantity" placeholder="e.g. 50 polos, 100 caps">
+            </div>
+
+            <div class="form-group full-width">
+              <label for="inquiry_type">What kind of order is this?</label>
+              <select id="inquiry_type" name="inquiry_type">
+                <option value="tournament">Tournament / Charity Event Sponsorship</option>
+                <option value="corporate_outing">Corporate Outing / Team Building</option>
+                <option value="pro_shop">Pro Shop Wholesale</option>
+                <option value="other">Other (describe in message)</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="message">Tell Us More (Optional)</label>
+              <textarea id="message" name="message" placeholder="Any details about your event, timeline, branding requirements, or specific products you're interested in..."></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit" id="submit-btn">
+            Request Quote →
+          </button>
+          <div id="form-message" class="form-message"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- DIRECT CONTACT CTA -->
+    <section class="section">
+      <div class="contact-cta">
+        <div class="contact-cta-icon">📧</div>
+        <h2>Prefer to Email?</h2>
+        <p>If you'd rather not use the form, reach out directly and we can work out the details via email.</p>
+        <a href="mailto:eagletech-golf@polsia.app?subject=Custom Bulk Order Inquiry" class="email-link">
+          📩 Email Us — eagletech-golf@polsia.app
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="container">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <a href="/">
+          <img src="/images/logo.png" alt="EagleTech Golf">
+        </a>
+        <p>Premium golf apparel, gear, and accessories for golfers of all levels. Quality you can trust, style you'll love.</p>
+      </div>
+
+      <div class="footer-section">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="/catalog">All Products</a></li>
+          <li><a href="/catalog?category=apparel">Apparel</a></li>
+          <li><a href="/catalog?category=equipment">Equipment</a></li>
+          <li><a href="/catalog?category=accessories">Accessories</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/corporate">Corporate Orders</a></li>
+          <li><a href="/admin/products">Admin</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 EagleTech Golf. Farmingdale, NY. | <a href="/">Home</a> | <a href="/admin/products">Admin</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Update cart count
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const cartBadge = document.getElementById('cart-count');
+      if (cartBadge) {
+        cartBadge.textContent = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+      }
+    }
+
+    // Load showcase products
+    async function loadShowcaseProducts() {
+      try {
+        const response = await fetch((window.APP_ORIGIN || '') + '/api/corporate/showcase');
+        const products = await response.json();
+
+        const grid = document.getElementById('showcase-products');
+        grid.innerHTML = '';
+
+        if (products.length === 0) {
+          grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">Contact us for custom bulk orders — we carry the full catalog.</p>';
+          return;
+        }
+
+        products.forEach(product => {
+          const priceUsd = (product.price_cents / 100).toFixed(2);
+          const card = document.createElement('div');
+          card.className = 'product-card';
+          card.onclick = () => window.location.href = '/product/' + product.slug;
+          card.innerHTML = `
+            <img src="${escapeHtml(product.image_url)}" alt="${escapeHtml(product.name)}" class="product-image" loading="lazy">
+            <div class="product-info">
+              <h4>${escapeHtml(product.name)}</h4>
+              <div class="product-price">$${priceUsd}</div>
+              <span class="product-tag">${escapeHtml(product.category)}</span>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      } catch (err) {
+        console.error('Error loading showcase products:', err);
+        document.getElementById('showcase-products').innerHTML =
+          '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">Contact us for custom bulk orders — we carry the full catalog.</p>';
+      }
+    }
+
+    // Handle form submission
+    async function handleInquirySubmit(event) {
+      event.preventDefault();
+
+      const submitBtn = document.getElementById('submit-btn');
+      const messageEl = document.getElementById('form-message');
+      const form = event.target;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+      messageEl.className = 'form-message';
+      messageEl.style.display = 'none';
+
+      const data = {
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        company: form.company.value.trim(),
+        estimated_quantity: form.estimated_quantity.value.trim() || null,
+        inquiry_type: form.inquiry_type.value,
+        message: form.message.value.trim() || null
+      };
+
+      try {
+        const response = await fetch((window.APP_ORIGIN || '') + '/api/corporate/inquiry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+          messageEl.textContent = result.message || 'Thank you! We will be in touch within 1-2 business days.';
+          messageEl.className = 'form-message success';
+          messageEl.style.display = 'block';
+          form.reset();
+          submitBtn.textContent = '✓ Submitted!';
+        } else {
+          messageEl.textContent = result.error || 'Something went wrong. Please try again or email us.';
+          messageEl.className = 'form-message error';
+          messageEl.style.display = 'block';
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Request Quote →';
+        }
+      } catch (err) {
+        messageEl.textContent = 'Network error. Please try again or email us directly at eagletech-golf@polsia.app';
+        messageEl.className = 'form-message error';
+        messageEl.style.display = 'block';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Request Quote →';
+      }
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Init
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        loadShowcaseProducts();
+        updateCartCount();
+      });
+    } else {
+      loadShowcaseProducts();
+      updateCartCount();
+    }
+
+    // Track page view
+    fetch('/api/track', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        event: 'page_view',
+        path: '/corporate',
+        metadata: { source: 'corporate_page' }
+      })
+    }).catch(() => {});
+  </script>
+  <script src="/js/payment-banner.js"></script>
+</body>
+</html>

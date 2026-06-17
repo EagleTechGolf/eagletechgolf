@@ -1,0 +1,61 @@
+node_modules/
+.env
+.DS_Store
+
+# Polsia test fixtures (auto-injected, do not commit)
+test-fixtures/
+# Polsia safety (auto-injected, do not commit)
+.env.*
+.claude/
+projects/
+*.jsonl
+
+# Polsia agent runtime state (do not commit — causes push conflicts)
+debug/
+shell-snapshots/
+todos/
+.claude.json
+.claude.json.backup.*
+stats-cache.json
+
+# Polsia safety (auto-injected)
+.env
+.env.*
+.claude/
+projects/
+*.jsonl
+
+# Polsia safety (auto-injected)
+.env
+.env.*
+.claude/
+projects/
+*.jsonl
+
+# Polsia safety (auto-injected)
+.env
+.env.*
+.claude/
+projects/
+*.jsonl
+
+# Polsia safety (auto-injected)
+.env
+.env.*
+.claude/
+projects/
+*.jsonl
+
+# Polsia safety (auto-injected)
+.env
+.env.*
+.claude/
+projects/
+*.jsonl
+
+# Polsia safety (auto-injected)
+.env
+.env.*
+.claude/
+projects/
+*.jsonl

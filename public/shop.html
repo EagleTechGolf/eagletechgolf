@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Premium Golf Equipment | EagleTech Golf</title>
+    <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="apple-touch-icon" href="/images/logo.png">
+  <meta name="description" content="Browse our collection of premium golf equipment, apparel, and accessories. Top-quality golf gear for serious players and enthusiasts.">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://eagletechgolf.org/shop">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Shop Premium Golf Equipment | EagleTech Golf">
+  <meta property="og:description" content="Browse our collection of premium golf equipment, apparel, and accessories. Top-quality golf gear for serious players.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://eagletechgolf.org/shop">
+  <meta property="og:image" content="https://pub-629428d185ca4960a0a73c850d32294b.r2.dev/company_2448/images/939fa5d9-7560-42c9-b142-9c1c9d888709.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shop Premium Golf Equipment | EagleTech Golf">
+  <meta name="twitter:description" content="Browse our collection of premium golf equipment, apparel, and accessories.">
+  <meta name="twitter:image" content="https://pub-629428d185ca4960a0a73c850d32294b.r2.dev/company_2448/images/939fa5d9-7560-42c9-b142-9c1c9d888709.png">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #0a1e2e 0%, #0d2e3e 100%);
+      color: #e0e0e0;
+      min-height: 100vh;
+    }
+
+    header {
+      background: rgba(10, 30, 46, 0.95);
+      border-bottom: 2px solid #d4af37;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .cart-icon {
+      position: relative;
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: #d4af37;
+      text-decoration: none;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #d4af37;
+      color: #0a1e2e;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+
+    .page-title {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #d4af37;
+    }
+
+    .page-title h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .shop-wrapper {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 2rem;
+    }
+
+    /* Filters */
+    .filters {
+      background: rgba(20, 40, 60, 0.8);
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      padding: 1.5rem;
+      height: fit-content;
+      position: sticky;
+      top: 100px;
+    }
+
+    .filter-title {
+      color: #d4af37;
+      font-weight: bold;
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+
+    .filter-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-group label {
+      display: flex;
+      align-items: center;
+      padding: 0.5rem 0;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .filter-group label:hover {
+      color: #d4af37;
+    }
+
+    .filter-group input[type="radio"] {
+      margin-right: 0.5rem;
+      cursor: pointer;
+      accent-color: #d4af37;
+    }
+
+    /* Product Grid */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .product-card {
+      background: rgba(20, 40, 60, 0.8);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      border-color: #d4af37;
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+      transform: translateY(-5px);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, #1a3a4a 0%, #0d2e3e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #d4af37;
+      font-size: 3rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .product-info {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-category {
+      font-size: 0.8rem;
+      color: #d4af37;
+      text-transform: uppercase;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-name {
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+      color: #e0e0e0;
+    }
+
+    .product-description {
+      font-size: 0.9rem;
+      color: #a0a0a0;
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      padding-top: 1rem;
+    }
+
+    .product-price {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #d4af37;
+    }
+
+    .btn-details {
+      background: #d4af37;
+      color: #0a1e2e;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-details:hover {
+      background: #e8c547;
+      transform: scale(1.05);
+    }
+
+    .stock-indicator {
+      font-size: 0.8rem;
+      color: #4a9d6f;
+      margin-bottom: 0.5rem;
+    }
+
+    .stock-indicator.out-of-stock {
+      color: #d96767;
+    }
+
+    .featured-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #d4af37;
+      color: #0a1e2e;
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+
+    .product-card {
+      position: relative;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 2rem;
+      color: #d4af37;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 2rem;
+      color: #a0a0a0;
+      grid-column: 1 / -1;
+    }
+
+    /* ========== FOOTER EMAIL CAPTURE ========== */
+    footer {
+      background: rgba(10, 30, 46, 0.95);
+      border-top: 2px solid #d4af37;
+      margin-top: 4rem;
+      padding: 3rem 2rem 2rem;
+    }
+
+    .footer-email-capture {
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(27, 94, 32, 0.15), rgba(212, 165, 116, 0.1));
+      border: 2px solid #d4af37;
+      border-radius: 12px;
+      padding: 2rem;
+    }
+
+    .footer-email-capture h3 {
+      font-size: 1.5rem;
+      color: #d4af37;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-email-capture p {
+      color: #a0a0a0;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .footer-subscribe-form {
+      display: flex;
+      gap: 0.75rem;
+      max-width: 450px;
+      margin: 0 auto;
+    }
+
+    .footer-subscribe-form input {
+      flex: 1;
+      background: rgba(10, 30, 46, 0.8);
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      color: #e0e0e0;
+      padding: 0.875rem 1rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      transition: all 0.3s;
+    }
+
+    .footer-subscribe-form input:focus {
+      outline: none;
+      border-color: #d4af37;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+    }
+
+    .footer-subscribe-form button {
+      background: linear-gradient(135deg, #1B5E20, #2E8B57);
+      color: white;
+      border: none;
+      padding: 0.875rem 1.5rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      white-space: nowrap;
+    }
+
+    .footer-subscribe-form button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(27, 94, 32, 0.4);
+    }
+
+    .footer-subscribe-form button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .footer-form-message {
+      margin-top: 1rem;
+      padding: 0.75rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .footer-form-message.success {
+      background: rgba(46, 139, 87, 0.25);
+      color: #7FD8BE;
+      display: block;
+    }
+
+    .footer-form-message.error {
+      background: rgba(211, 47, 47, 0.25);
+      color: #FF9A9A;
+      display: block;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      color: #7a7a7a;
+      font-size: 0.85rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .footer-bottom a {
+      color: #d4af37;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-bottom a:hover {
+      color: #e8c547;
+    }
+
+    @media (max-width: 768px) {
+      .shop-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .filters {
+        position: static;
+        display: flex;
+        gap: 1rem;
+      }
+
+      .filter-group {
+        margin: 0;
+      }
+
+      .products {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      }
+
+      .footer-email-capture {
+        padding: 1.5rem 1rem;
+      }
+
+      .footer-subscribe-form {
+        flex-direction: column;
+      }
+
+      .footer-subscribe-form input,
+      .footer-subscribe-form button {
+        width: 100%;
+      }
+    }
+  </style>
+  <!-- Facebook Pixel Loader -->
+  <script src="/js/fb-pixel.js" defer></script>
+</head>
+<body>
+  <header>
+    <a href="/" class="logo"><img src="/images/logo.png" alt="EagleTech Golf" style="height:44px;width:auto;display:block;"></a>
+    <a href="/cart" class="cart-icon">
+      🛒
+      <span class="cart-badge" id="cart-count">0</span>
+    </a>
+  </header>
+
+  <div class="container">
+    <div class="page-title">
+      <h1>Shop</h1>
+      <p>Premium Golf Equipment & Apparel</p>
+    </div>
+
+    <div class="shop-wrapper">
+      <!-- Filters -->
+      <aside class="filters">
+        <div class="filter-title">Category</div>
+        <div class="filter-group">
+          <label>
+            <input type="radio" name="category" value="" checked>
+            All Products
+          </label>
+          <label>
+            <input type="radio" name="category" value="equipment">
+            Equipment
+          </label>
+          <label>
+            <input type="radio" name="category" value="accessories">
+            Accessories
+          </label>
+          <label>
+            <input type="radio" name="category" value="apparel">
+            Apparel
+          </label>
+        </div>
+      </aside>
+
+      <!-- Products Grid -->
+      <main>
+        <div id="products" class="products">
+          <div class="loading">Loading products...</div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Footer with Email Capture -->
+  <footer>
+    <div class="footer-email-capture">
+      <h3>🎁 Get 10% Off Your First Order</h3>
+      <p>Join our community and receive an exclusive discount code</p>
+      <form id="footerSubscribeForm" class="footer-subscribe-form">
+        <input type="email" id="footerEmail" name="email" placeholder="Enter your email" required>
+        <button type="submit">Get Discount</button>
+      </form>
+      <div id="footerFormMessage" class="footer-form-message"></div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 EagleTech Golf. Premium Golf Equipment & Apparel | <a href="/">Home</a> | <a href="/dashboard">Admin</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const categoriesMap = {
+      'equipment': '⛳',
+      'accessories': '🎯',
+      'apparel': '👕'
+    };
+
+    let allProducts = [];
+
+    async function loadProducts() {
+      try {
+        const response = await fetch((window.APP_ORIGIN || '') + '/api/products');
+        allProducts = await response.json();
+        renderProducts(allProducts);
+        updateCartCount();
+      } catch (error) {
+        console.error('Error loading products:', error);
+        document.getElementById('products').innerHTML = '<div class="empty-state">Failed to load products. Please try again.</div>';
+      }
+    }
+
+    function renderProducts(products) {
+      const container = document.getElementById('products');
+
+      if (!products || products.length === 0) {
+        container.innerHTML = '<div class="empty-state">No products found.</div>';
+        return;
+      }
+
+      container.innerHTML = products.map(product => `
+        <div class="product-card">
+          ${product.featured ? '<div class="featured-badge">⭐ Featured</div>' : ''}
+          <div class="product-image">
+            ${categoriesMap[product.category] || '🏌️'}
+          </div>
+          <div class="product-info">
+            <div class="product-category">${product.category || 'General'}</div>
+            <div class="product-name">${product.name}</div>
+            <div class="stock-indicator ${product.in_stock ? '' : 'out-of-stock'}">
+              ${product.in_stock ? '✓ In Stock' : '✗ Out of Stock'}
+            </div>
+            <div class="product-description">${product.description}</div>
+            <div class="product-footer">
+              <div class="product-price">$${(product.price_cents / 100).toFixed(2)}</div>
+              <a href="/product/${product.slug}" class="btn-details">Details</a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterByCategory() {
+      const selectedCategory = document.querySelector('input[name="category"]:checked').value;
+
+      if (selectedCategory === '') {
+        renderProducts(allProducts);
+      } else {
+        const filtered = allProducts.filter(p => p.category === selectedCategory);
+        renderProducts(filtered);
+      }
+    }
+
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      document.getElementById('cart-count').textContent = cart.length;
+    }
+
+    // Event listeners
+    document.querySelectorAll('input[name="category"]').forEach(radio => {
+      radio.addEventListener('change', filterByCategory);
+    });
+
+    // Initial load
+    loadProducts();
+
+    // Update cart count on storage change
+    window.addEventListener('storage', updateCartCount);
+
+    // Footer email capture form submission
+    async function handleFooterSubscribe(event) {
+      event.preventDefault();
+
+      const messageDiv = document.getElementById('footerFormMessage');
+      const submitBtn = event.target.querySelector('button');
+      const emailInput = document.getElementById('footerEmail');
+
+      const formData = {
+        email: emailInput.value,
+        source: 'shop_footer_discount'
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Subscribing...';
+
+      try {
+        const response = await fetch((window.APP_ORIGIN || '') + '/api/subscribers', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formData)
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          messageDiv.textContent = data.message || '✓ Success! Check your email for your discount code.';
+          messageDiv.classList.remove('error');
+          messageDiv.classList.add('success');
+          emailInput.value = '';
+        } else {
+          messageDiv.textContent = data.error || 'Failed to subscribe. Please try again.';
+          messageDiv.classList.remove('success');
+          messageDiv.classList.add('error');
+        }
+      } catch (err) {
+        messageDiv.textContent = 'Error subscribing. Please try again.';
+        messageDiv.classList.remove('success');
+        messageDiv.classList.add('error');
+        console.error('Error:', err);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Get Discount';
+      }
+    }
+
+    // Attach event listener to footer form
+    document.getElementById('footerSubscribeForm').addEventListener('submit', handleFooterSubscribe);
+  </script>
+<script src="/js/payment-banner.js"></script>
+</body>
+</html>

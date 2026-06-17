@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin: Customer Management - EagleTech Golf</title>
+    <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="apple-touch-icon" href="/images/logo.png">
+    <meta name="robots" content="noindex, nofollow">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --green: #10B981;
+            --green-dark: #059669;
+            --green-light: #34D399;
+            --red: #EF4444;
+            --bg: #0A0A0A;
+            --bg-card: #141414;
+            --bg-card-hover: #1A1A1A;
+            --text: #F5F5F5;
+            --text-muted: #9CA3AF;
+            --border: #222;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 22px;
+            color: var(--text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--green);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 24px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--green);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--green);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            background: var(--green-light);
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .card h2 {
+            margin-bottom: 16px;
+            font-size: 18px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        input, select {
+            padding: 10px 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 14px;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--green);
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 16px 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tr:hover {
+            background: var(--bg-card-hover);
+            cursor: pointer;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .badge-standard { background: #374151; color: #D1D5DB; }
+        .badge-premium { background: #1E3A8A; color: #93C5FD; }
+        .badge-vip { background: #581C87; color: #E9D5FF; }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 24px;
+            color: var(--text-muted);
+        }
+
+        .empty-state h3 {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div style="display: flex; align-items: center; gap: 32px;">
+                <a href="/" class="logo"><img src="/images/logo.png" alt="EagleTech Golf" style="height:44px;width:auto;display:block;"></a>
+                <nav>
+                    <a href="/dashboard">Bookings</a>
+                    <a href="/customers" class="active">Customers</a>
+                </nav>
+            </div>
+            <button class="btn btn-primary" onclick="createCustomer()">+ New Customer</button>
+        </header>
+
+        <div class="card">
+            <h2>Customers</h2>
+
+            <div class="filters">
+                <input type="text" id="searchInput" class="search-input" placeholder="Search by name, email, or phone...">
+                <select id="tierFilter">
+                    <option value="">All Tiers</option>
+                    <option value="standard">Standard</option>
+                    <option value="premium">Premium</option>
+                    <option value="vip">VIP</option>
+                </select>
+                <select id="sortBy">
+                    <option value="name">Sort by Name</option>
+                    <option value="visits">Most Visits</option>
+                    <option value="spent">Highest Spent</option>
+                    <option value="recent">Most Recent</option>
+                </select>
+            </div>
+
+            <div id="customersTable">
+                <div class="empty-state">
+                    <h3>Loading customers...</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let customers = [];
+
+        async function loadCustomers() {
+            const search = document.getElementById('searchInput').value;
+            const tier = document.getElementById('tierFilter').value;
+            const sort = document.getElementById('sortBy').value;
+
+            const params = new URLSearchParams();
+            if (search) params.append('search', search);
+            if (tier) params.append('membershipTier', tier);
+            if (sort) params.append('sortBy', sort);
+
+            const response = await fetch(`/api/customers?${params}`);
+            customers = await response.json();
+            renderCustomers();
+        }
+
+        function renderCustomers() {
+            const container = document.getElementById('customersTable');
+
+            if (customers.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h3>No customers found</h3>
+                        <p>Try adjusting your filters or create a new customer</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Tier</th>
+                            <th>Visits</th>
+                            <th>Total Spent</th>
+                            <th>Last Visit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${customers.map(customer => `
+                            <tr onclick="viewCustomer(${customer.id})">
+                                <td><strong>${customer.name}</strong></td>
+                                <td>${customer.email || '-'}</td>
+                                <td>${customer.phone || '-'}</td>
+                                <td><span class="badge badge-${customer.membership_tier}">${customer.membership_tier}</span></td>
+                                <td>${customer.total_visits || 0}</td>
+                                <td>$${((customer.total_spent_cents || 0) / 100).toFixed(2)}</td>
+                                <td>${customer.last_visit_at ? new Date(customer.last_visit_at).toLocaleDateString() : 'Never'}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        function viewCustomer(id) {
+            window.location.href = `/customer/${id}`;
+        }
+
+        function createCustomer() {
+            const name = prompt('Customer name:');
+            if (!name) return;
+
+            const email = prompt('Email (optional):');
+            const phone = prompt('Phone (optional):');
+
+            fetch('/api/customers', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, email, phone })
+            })
+            .then(() => loadCustomers())
+            .catch(err => alert('Failed to create customer'));
+        }
+
+        // Event listeners
+        document.getElementById('searchInput').addEventListener('input', () => {
+            clearTimeout(window.searchTimeout);
+            window.searchTimeout = setTimeout(loadCustomers, 300);
+        });
+        document.getElementById('tierFilter').addEventListener('change', loadCustomers);
+        document.getElementById('sortBy').addEventListener('change', loadCustomers);
+
+        // Initial load
+        loadCustomers();
+    </script>
+</body>
+</html>
